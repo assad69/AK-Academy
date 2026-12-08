@@ -135,26 +135,51 @@ footer {
     margin-top: 3rem;
 }
 /* تنسيق قسم نبذة عني */
+/* تنسيق قسم نبذة عني المحدث */
 .about-section {
-    background-color: #ffffff;
-    padding: 4rem 5%;
+    background-color: #f4f7f9;
+    padding: 5rem 5%;
     border-bottom: 1px solid #e1e8ed;
 }
 
 .about-container {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
-    background: #f9fbfd;
-    padding: 2.5rem;
-    border-radius: 10px;
-    border-right: 5px solid #27ae60;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 12px;
+    border-right: 6px solid #27ae60;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-logo-box {
+    flex: 0 0 220px;
+    text-align: center;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.about-badge {
+    max-width: 180px;
+    height: auto;
+}
+
+.about-text {
+    flex: 1;
 }
 
 .about-text .tag {
     background: #e8f4f8;
     color: #1e3a5f;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 4px;
     font-size: 0.85rem;
     font-weight: bold;
@@ -164,30 +189,68 @@ footer {
 
 .about-text h2 {
     color: #1e3a5f;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
 }
 
-.about-text p {
-    color: #444;
-    margin-bottom: 1rem;
-    font-size: 1.05rem;
-}
-
-.highlights {
-    list-style-type: none;
-    margin-top: 1.5rem;
-}
-
-.highlights li {
-    padding: 6px 0;
-    color: #1e3a5f;
-    font-weight: 500;
-}
-
-.highlights li::before {
-    content: "✔ ";
+.about-text .subtitle {
     color: #27ae60;
+    font-size: 1.15rem;
     font-weight: bold;
-    margin-left: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.about-text .bio {
+    color: #4a5568;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+}
+
+.exp-card {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s;
+}
+
+.exp-card:hover {
+    transform: translateY(-3px);
+    border-color: #27ae60;
+}
+
+.exp-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.exp-card h4 {
+    color: #1e3a5f;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.exp-card p {
+    color: #718096;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .about-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .about-logo-box {
+        flex: 0 0 auto;
+    }
 }

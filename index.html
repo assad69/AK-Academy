@@ -8,16 +8,21 @@
 </head>
 <body>
 
-    <!-- القائمة العلوية -->
+<!-- الهيدر العلوى -->
     <header>
-        <div class="logo">أكاديمية المعرفة والتطبيق</div>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto; object-fit: contain;">
+            <div class="site-titles" style="display: flex; flex-direction: column;">
+                <span class="site-name" style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span class="site-sub" style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
         <nav>
             <a href="#about">نبذة عني</a>
             <a href="#courses">المسارات التدريبية</a>
             <a href="#contact">تواصل للاستشارة</a>
         </nav>
     </header>
-
     <!-- القسم الترحيبي -->
     <section class="hero">
         <h1>منصة متكاملة للتأهيل الأكاديمي والهندسي والتطبيقي</h1>
@@ -61,25 +66,40 @@
         </div>
     </section>
 <!-- قسم نبذة عني -->
+    <!-- قسم نبذة عني -->
     <section id="about" class="about-section">
         <div class="about-container">
-            <div class="about-text">
-                <span class="tag">المدرب والمشرف الأكاديمي</span>
-                <h2>نبذة عني</h2>
-                <p>أهلاً بكم في منصتي التعليمية. أعمل في مجالات البحث العلمي والهندسة التطبيقية، وأسعى من خلال هذه الأكاديمية إلى نقل الخبرات العملية والأكاديمية للطلاب والباحثين الجدد ورواد الأعمال.</p>
-                <p>تجمع خبرتي بين التأهيل البحثي الرصين، التصميم الهندسي والمحاكاة باستخدام الأوتوكاد، تصميم وتصنيع المعدات والآلات الزراعية، بالإضافة إلى التخطيط والإدارة الفنية لمشاريع إنتاج دجاج اللحم.</p>
-                <ul class="highlights">
-                    <li>إشراف وتدريب على منهجية البحث العلمي والنشر في المجلات المحكمة.</li>
-                    <li>تصميم النماذج الهندسية والمحاكاة وبناء الآلات الزراعية.</li>
-                    <li>دراسات جدوى وتصميم وإدارة مشاريع الدواجن الحديثة.</li>
-                </ul>
+            <div class="about-flex">
+                <div class="about-logo-box">
+                    <img src="logo.png" alt="شعار الأكاديمية" class="about-badge">
+                </div>
+                <div class="about-text">
+                    <span class="tag">المدرب والمشرف الأكاديمي</span>
+                    <h2>أ.د. أسعد يوسف خضير</h2>
+                    <p class="subtitle">أستاذ جامعي وخبير بحث أكاديمي وتصميم هندسي</p>
+                    
+                    <p class="bio">
+                        أستاذ جامعي وخبير بحثي وأكاديمي متخصص في <strong>تصميم وتصنيع الآلات المتخصصة في الإنتاج الحيواني وهندسة بيئة الدجاج</strong>. أجمع في مسيرتي العلمية والعملية بين التدريب الأكاديمي الرصين والتطبيق الهندسي الميداني، ساعياً من خلال هذه الأكاديمية إلى نقل الخبرات التخصصية للطلاب والباحثين والمستثمرين في القطاع الزراعي والحيواني.
+                    </p>
+                    
+                    <div class="expertise-grid">
+                        <div class="exp-card">
+                            <span class="exp-icon">🎓</span>
+                            <h4>البحث العلمي الأكاديمي</h4>
+                            <p>الإشراف على الأبحاث، النشر في المجلات المحكمة (Scopus)، ومنهجيات البحث العلمي الدقيق.</p>
+                        </div>
+                        <div class="exp-card">
+                            <span class="exp-icon">⚙️</span>
+                            <h4>تصميم الآلات الزراعية</h4>
+                            <p>التصميم الهندسي والمحاكاة وبناء الآلات والمعدات المتخصصة في الإنتاج الحيواني.</p>
+                        </div>
+                        <div class="exp-card">
+                            <span class="exp-icon">🐔</span>
+                            <h4>بيئة الدجاج والإنتاج الداجني</h4>
+                            <p>تخطيط وإدارة مشاريع إنتاج دجاج اللحم، تهوية وعزل الحظائر، ودراسات الجدوى الفنية.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-    <!-- التذييل -->
-    <footer id="contact">
-        <p>للاستشارات البحثية والهندسية والتدريب: info@youracademy.com</p>
-    </footer>
-
-</body>
-</html>
