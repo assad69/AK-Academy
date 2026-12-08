@@ -134,3 +134,60 @@ footer {
     padding: 1.5rem;
     margin-top: 3rem;
 }
+/* تنسيق قسم نبذة عني */
+.about-section {
+    background-color: #ffffff;
+    padding: 4rem 5%;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #f9fbfd;
+    padding: 2.5rem;
+    border-radius: 10px;
+    border-right: 5px solid #27ae60;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.about-text .tag {
+    background: #e8f4f8;
+    color: #1e3a5f;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.about-text h2 {
+    color: #1e3a5f;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.about-text p {
+    color: #444;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.highlights {
+    list-style-type: none;
+    margin-top: 1.5rem;
+}
+
+.highlights li {
+    padding: 6px 0;
+    color: #1e3a5f;
+    font-weight: 500;
+}
+
+.highlights li::before {
+    content: "✔ ";
+    color: #27ae60;
+    font-weight: bold;
+    margin-left: 8px;
+}
