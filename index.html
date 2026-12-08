@@ -104,3 +104,106 @@
             </div>
         </div>
     </section>
+    <!-- قسم التواصل والتسجيل في الدورات -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-header">
+                <span class="tag">التسجيل والاستشارات</span>
+                <h2>التسجيل في الدورات وطلب الاستشارات</h2>
+                <p>للتسجيل في أحد المسارات التدريبية الأربعة أو طلب استشارة أكاديمية وهندسية متخصصة، يرجى تعبئة البيانات أدناه أو التواصل المباشر.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- عمود معلومات التواصل المباشر -->
+                <div class="contact-info-box">
+                    <h3>قنوات التواصل المباشر</h3>
+                    <p class="info-desc">يسعدني استقبال استفسارات طلبة الدراسات العليا، الباحثين، والمستثمرين في مشاريع الإنتاج الحيواني والدواجن.</p>
+                    
+                    <div class="info-item">
+                        <span class="info-icon">👨‍🏫</span>
+                        <div>
+                            <strong>المشرف الأكاديمي:</strong>
+                            <p>أ.د. أسعد يوسف خضير</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <strong>التخصص الدقيق:</strong>
+                            <p>تصميم آلات الإنتاج الحيواني وهندسة بيئة الدجاج</p>
+                        </div>
+                    </div>
+
+                    <div class="direct-buttons">
+                        <!-- استبدل 9647XXXXXXXXX برقم الواتساب الخاص بك مع مفتاح الدولة بدون أصفار أو + -->
+                        <a href="https://wa.me/9647705558378?text=السلام%20عليكم%20دكتور%20أسعد،%20أرغب%20في%20الاستفسار%20عن%20الدورات%20التدريبية" target="_blank" class="btn-whatsapp">
+                            💬 تواصل مباشر عبر واتساب
+                        </a>
+                        <!-- استبدل your-email@example.com ببريدك الإلكتروني -->
+                        <a href="mailto:asadyousif60@gmail.com" class="btn-email">
+                            ✉️ المراسلة عبر البريد الإلكتروني
+                        </a>
+                    </div>
+                </div>
+
+                <!-- عمود نموذج التسجيل الذكي -->
+                <div class="contact-form-box">
+                    <h3>نموذج التسجيل والاستفسار</h3>
+                    <form id="registrationForm" onsubmit="sendToWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="fullName">الاسم الكامل واللقب العلمي / المهني *</label>
+                            <input type="text" id="fullName" placeholder="مثال: م. أحمد علي / طالب دراسات عليا" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseSelect">اختر المسار التدريبي أو نوع الاستشارة *</label>
+                            <select id="courseSelect" required>
+                                <option value="" disabled selected>-- اختر من القائمة --</option>
+                                <option value="منهجية البحث العلمي والنشر الأكاديمي">1. منهجية البحث العلمي والنشر الأكاديمي</option>
+                                <option value="التصميم الهندسي السحابي والمحاكاة (CAD & CAE)">2. التصميم الهندسي السحابي والمحاكاة (CAD & CAE)</option>
+                                <option value="تصميم الآلات الزراعية والإنتاج الحيواني">3. تصميم الآلات الزراعية والإنتاج الحيواني</option>
+                                <option value="هندسة بيئة الدجاج وإدارة مشاريع دجاج اللحم">4. هندسة بيئة الدجاج وإدارة مشاريع دجاج اللحم</option>
+                                <option value="طلب استشارة بحثية أو هندسية خاصة">5. طلب استشارة بحثية أو هندسية خاصة</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userPhone">رقم الهاتف / الواتساب للتواصل *</label>
+                            <input type="tel" id="userPhone" placeholder="مثال: 07700000000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userNotes">ملاحظات أو تفاصيل الاستفسار (اختياري)</label>
+                            <textarea id="userNotes" rows="3" placeholder="اكتب تفاصيل استفسارك أو الهدف من الدورة..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">إرسال طلب التسجيل عبر واتساب ⬅️</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كود برمجي لتحويل بيانات النموذج إلى رسالة واتساب منظمة تلقائياً -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            // ضع رقم هاتفك هنا بصيغة دولية بدون + أو أصفار في البداية (مثال للعراق: 9647701234567)
+            const doctorPhone = "9647705558378"; 
+            
+            const name = document.getElementById("fullName").value;
+            const course = document.getElementById("courseSelect").value;
+            const phone = document.getElementById("userPhone").value;
+            const notes = document.getElementById("userNotes").value || "لا توجد ملاحظات إضافية";
+
+            const message = `*طلب تسجيل / استشارة جديد - أكاديمية المعرفة والتطبيق*%0A%0A` +
+                            `👤 *الاسم:* ${encodeURIComponent(name)}%0A` +
+                            `📚 *المسار المطلوب:* ${encodeURIComponent(course)}%0A` +
+                            `📱 *رقم المتقدم:* ${encodeURIComponent(phone)}%0A` +
+                            `📝 *ملاحظات:* ${encodeURIComponent(notes)}`;
+
+            window.open(`https://wa.me/${doctorPhone}?text=${message}`, '_blank');
+        }
+    </script>
