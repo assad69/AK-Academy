@@ -57,73 +57,73 @@
         </div>
     </section>
 
-    <!-- قسم الحاسبات الهندسية والاقتصادية التفاعلية -->
-    <section id="calculators" class="calc-section">
+    <!-- Engineering & Economic Calculators (English LTR) -->
+    <section id="calculators" class="calc-section" dir="ltr" style="text-align: left;">
         <div class="calc-container">
             <div class="calc-header">
-                <span class="tag">أدوات تطبيقية مجانية</span>
-                <h2>الحاسبة الهندسية والاقتصادية لمشاريع دجاج اللحم</h2>
-                <p>أداة علمية مساعدة لتقدير متطلبات التهوية والتبريد في الحظائر المغلقة وحساب المؤشرات الاقتصادية للدورة الإنتاجية.</p>
+                <span class="tag">Free Applied Tools</span>
+                <h2>Broiler House Engineering & Economic Calculators</h2>
+                <p>Scientific tools to estimate closed-house ventilation & evaporative cooling requirements, and evaluate production cycle economics.</p>
             </div>
 
             <div class="calc-grid">
-                <!-- 1. الحاسبة الهندسية للتهوية والتبريد -->
+                <!-- 1. Ventilation & Cooling Calculator -->
                 <div class="calc-card">
-                    <h3>🌬️ حاسبة التهوية والتبريد التبخيري</h3>
+                    <h3>🌬️ Ventilation & Cooling Calculator</h3>
                     <div class="form-group">
-                        <label>عدد الطيور في الحظيرة (طير):</label>
+                        <label>Number of Birds in House (birds):</label>
                         <input type="number" id="birdCountVent" value="10000" min="100">
                     </div>
                     <div class="form-group">
-                        <label>متوسط الوزن التسويقي المستهدف (كغم):</label>
+                        <label>Target Market Body Weight (kg):</label>
                         <input type="number" id="targetWeight" value="2.2" step="0.1" min="0.5">
                     </div>
                     <div class="form-group">
-                        <label>قدرة مروحة السحب الواحدة (م<sup>3</sup>/ساعة):</label>
+                        <label>Single Exhaust Fan Capacity (m<sup>3</sup>/h):</label>
                         <input type="number" id="fanCapacity" value="36000" step="1000">
                     </div>
-                    <button type="button" onclick="calculateVentilation()" class="btn-calc">احسب المتطلبات الهندسية</button>
+                    <button type="button" onclick="calculateVentilation()" class="btn-calc">Calculate Engineering Requirements</button>
 
-                    <div id="ventResults" class="calc-results" style="display: none;">
-                        <p>🔹 <strong>الكتلة الحية الإجمالية:</strong> <span id="resBiomass"></span> كغم</p>
-                        <p>🔹 <strong>التهوية القصوى صيفاً (7 م<sup>3</sup>/ساعة لكل كغم):</strong> <span id="resMaxVent"></span> م<sup>3</sup>/ساعة</p>
-                        <p>🔹 <strong>التهوية الدنيا شتاءً (0.7 م<sup>3</sup>/ساعة لكل كغم):</strong> <span id="resMinVent"></span> م<sup>3</sup>/ساعة</p>
-                        <p>🔹 <strong>عدد مراوح السحب المطلوبة:</strong> <span id="resFans"></span> مروحة</p>
-                        <p>🔹 <strong>مساحة ألواح التبريد التبخيري (سرعة 1.8 م/ث):</strong> <span id="resPads"></span> م<sup>2</sup></p>
+                    <div id="ventResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Total Live Biomass:</strong> <span id="resBiomass"></span> kg</p>
+                        <p>🔹 <strong>Max Summer Ventilation (7 m<sup>3</sup>/h per kg):</strong> <span id="resMaxVent"></span> m<sup>3</sup>/h</p>
+                        <p>🔹 <strong>Min Winter Ventilation (0.7 m<sup>3</sup>/h per kg):</strong> <span id="resMinVent"></span> m<sup>3</sup>/h</p>
+                        <p>🔹 <strong>Required Exhaust Fans:</strong> <span id="resFans"></span> fans</p>
+                        <p>🔹 <strong>Evaporative Cooling Pad Area (at 1.8 m/s):</strong> <span id="resPads"></span> m<sup>2</sup></p>
                     </div>
                 </div>
 
-                <!-- 2. الحاسبة الاقتصادية لدورة الإنتاج -->
+                <!-- 2. Economic Feasibility Calculator -->
                 <div class="calc-card">
-                    <h3>📊 حاسبة الجدوى الاقتصادية للدورة</h3>
+                    <h3>📊 Economic Feasibility Calculator</h3>
                     <div class="form-group">
-                        <label>عدد الصيصان المرباة (طير):</label>
+                        <label>Initial Number of Chicks (birds):</label>
                         <input type="number" id="chickCount" value="10000" min="100">
                     </div>
                     <div class="form-group">
-                        <label>نسبة النفوق المتوقعة (%):</label>
+                        <label>Expected Mortality Rate (%):</label>
                         <input type="number" id="mortalityRate" value="5" step="0.5" min="0" max="100">
                     </div>
                     <div class="form-group">
-                        <label>معامل التحويل الغذائي (FCR):</label>
+                        <label>Feed Conversion Ratio (FCR):</label>
                         <input type="number" id="fcrValue" value="1.65" step="0.05" min="1">
                     </div>
                     <div class="form-group">
-                        <label>سعر طن العلف ($ أو ما يعادله):</label>
+                        <label>Feed Price per Ton ($):</label>
                         <input type="number" id="feedPrice" value="550" step="10">
                     </div>
                     <div class="form-group">
-                        <label>سعر بيع الكيلو الحي ($ أو ما يعادله):</label>
+                        <label>Live Bird Selling Price per kg ($):</label>
                         <input type="number" id="meatPrice" value="1.8" step="0.05">
                     </div>
-                    <button type="button" onclick="calculateEconomics()" class="btn-calc btn-green">احسب المؤشرات الاقتصادية</button>
+                    <button type="button" onclick="calculateEconomics()" class="btn-calc btn-green">Calculate Economic Indicators</button>
 
-                    <div id="econResults" class="calc-results" style="display: none;">
-                        <p>🔸 <strong>عدد الطيور المسوقة:</strong> <span id="resLiveBirds"></span> طير</p>
-                        <p>🔸 <strong>إجمالي الوزن الحي المنتج (بوزن 2.2 كغم):</strong> <span id="resTotalMeat"></span> كغم</p>
-                        <p>🔸 <strong>كمية العلف المستهلكة:</strong> <span id="resTotalFeed"></span> طن</p>
-                        <p>🔸 <strong>تكلفة العلف الإجمالية:</strong> <span id="resFeedCost"></span></p>
-                        <p>🔸 <strong>إجمالي الإيرادات المتوقعة:</strong> <span id="resRevenue"></span></p>
+                    <div id="econResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Marketed Live Birds:</strong> <span id="resLiveBirds"></span> birds</p>
+                        <p>🔸 <strong>Total Live Meat Produced (at 2.2 kg):</strong> <span id="resTotalMeat"></span> kg</p>
+                        <p>🔸 <strong>Total Feed Consumed:</strong> <span id="resTotalFeed"></span> tons</p>
+                        <p>🔸 <strong>Total Feed Cost:</strong> $<span id="resFeedCost"></span></p>
+                        <p>🔸 <strong>Expected Gross Revenue:</strong> $<span id="resRevenue"></span></p>
                     </div>
                 </div>
             </div>
@@ -142,9 +142,9 @@
             const fansNeeded = Math.ceil(maxVent / fanCap);
             const padArea = ((maxVent / 3600) / 1.8).toFixed(1);
 
-            document.getElementById('resBiomass').innerText = biomass.toLocaleString();
-            document.getElementById('resMaxVent').innerText = Math.round(maxVent).toLocaleString();
-            document.getElementById('resMinVent').innerText = Math.round(minVent).toLocaleString();
+            document.getElementById('resBiomass').innerText = biomass.toLocaleString('en-US');
+            document.getElementById('resMaxVent').innerText = Math.round(maxVent).toLocaleString('en-US');
+            document.getElementById('resMinVent').innerText = Math.round(minVent).toLocaleString('en-US');
             document.getElementById('resFans').innerText = fansNeeded;
             document.getElementById('resPads').innerText = padArea;
             document.getElementById('ventResults').style.display = 'block';
@@ -164,11 +164,11 @@
             const feedCost = totalFeedTons * feedPriceTon;
             const totalRevenue = totalMeatKg * meatPriceKg;
 
-            document.getElementById('resLiveBirds').innerText = liveBirds.toLocaleString();
-            document.getElementById('resTotalMeat').innerText = Math.round(totalMeatKg).toLocaleString();
+            document.getElementById('resLiveBirds').innerText = liveBirds.toLocaleString('en-US');
+            document.getElementById('resTotalMeat').innerText = Math.round(totalMeatKg).toLocaleString('en-US');
             document.getElementById('resTotalFeed').innerText = totalFeedTons.toFixed(2);
-            document.getElementById('resFeedCost').innerText = Math.round(feedCost).toLocaleString();
-            document.getElementById('resRevenue').innerText = Math.round(totalRevenue).toLocaleString();
+            document.getElementById('resFeedCost').innerText = Math.round(feedCost).toLocaleString('en-US');
+            document.getElementById('resRevenue').innerText = Math.round(totalRevenue).toLocaleString('en-US');
             document.getElementById('econResults').style.display = 'block';
         }
     </script>
