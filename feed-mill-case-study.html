@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دراسة حالة هندسية: تصميم خط تصنيع العلف المحبب | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1080px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #27ae60;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #219150;
+        }
+        .flow-banner {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-right: 5px solid #1e3a5f;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #0f172a;
+        }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #1e3a5f;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.65;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 11px 9px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .stage-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid #27ae60;
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .stage-card h3 {
+            color: #1e3a5f;
+            font-size: 1.12rem;
+            margin-bottom: 0.6rem;
+        }
+        .stage-card ul {
+            margin: 0;
+            padding-right: 1.2rem;
+            color: #334155;
+            line-height: 1.75;
+            font-size: 0.94rem;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .stage-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="machinery.html">العودة لمسار تصميم الآلات</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">دراسة حالة تطبيقية شاملة — المسار الثالث</span>
+                <h1>التصميم الهندسي المتكامل لخط تصنيع العلف المحبب (Pre-Grind Batch System)</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — تطبيق عملي على الحاسبات الهندسية لتجهيز احتياج مشروع دجاج لحم</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <div class="flow-banner">
+            <strong>التسلسل الصناعي المعتمد في الدراسة (من الخامة إلى المنتج النهائي):</strong><br>
+            1. سايلوات التخزين &rarr; 2. نواقل السحب وميزان الدفعات التناسبي (<span class="unit-ltr">Batch Weighing</span>) &rarr; 3. المطحنة المطرقية (<span class="unit-ltr">Hammer Mill</span>) &rarr; 4. الخلاط وإضافة البريمكس والأدوية والزيوت (<span class="unit-ltr">Mixing & Micro-Dosing</span>) &rarr; 5. المكيف البخاري والمكبس (<span class="unit-ltr">Conditioning & Pelleting</span>) &rarr; 6. المبرد التياري المعاكس (<span class="unit-ltr">Counterflow Cooler</span>) &rarr; 7. وحدة الوزن والتعبئة الآلية (<span class="unit-ltr">Bagging</span>).
+        </div>
+
+        <!-- المعطيات الأساسية والتركيبة -->
+        <div class="section-block">
+            <h2>1. معطيات المشروع واحتياج العليقة (تركيبة علف نامي دجاج لحم)</h2>
+            <p class="desc">المطلوب تصميم خط تصنيع علف محبب لتغطية احتياج مشروع دواجن (35,000 طير) يستهلك <strong>8.0 أطنان يومياً</strong>، بحيث يعمل المصنع بمعدل <strong>4 ساعات تشغيل صافية يومياً</strong> (أي بطاقة خط قياسية قدرها <strong><span class="unit-ltr">2.0 ton/h</span></strong>) وحجم دفعة خلط واحدة <strong><span class="unit-ltr">500 kg/batch</span></strong> (4 دفعات في الساعة).</p>
+            
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>مكونات العليقة</th>
+                            <th>النسبة في العليقة (%)</th>
+                            <th>وزن الخامة في الدفعة (<span class="unit-ltr" style="color:#fff;">500 kg</span>)</th>
+                            <th>الاستهلاك اليومي (<span class="unit-ltr" style="color:#fff;">8 ton</span>)</th>
+                            <th>مسار الدخول في خط الإنتاج</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ذرة صفراء (سايلو 1)</td>
+                            <td>60.0%</td>
+                            <td>300.0 كغم</td>
+                            <td>4,800 كغم</td>
+                            <td>ميزان الدفعات &rarr; المطحنة المطرقية &rarr; الخلاط</td>
+                        </tr>
+                        <tr>
+                            <td>كسبة فول صويا 48% (سايلو 2)</td>
+                            <td>31.0%</td>
+                            <td>155.0 كغم</td>
+                            <td>2,480 كغم</td>
+                            <td>ميزان الدفعات &rarr; المطحنة المطرقية &rarr; الخلاط</td>
+                        </tr>
+                        <tr>
+                            <td>حجر جيري / فوسفات ثنائي الكالسيوم (خزان 3)</td>
+                            <td>2.5%</td>
+                            <td>12.5 كغم</td>
+                            <td>200 كغم</td>
+                            <td>ميزان الدفعات &rarr; الخلاط مباشرة (لا يُطحن)</td>
+                        </tr>
+                        <tr>
+                            <td>بريمكس فيتامينات + أدوية وقائية + ملح</td>
+                            <td>3.5%</td>
+                            <td>17.5 كغم</td>
+                            <td>280 كغم</td>
+                            <td>إضافة يدوية/دقيقة مباشرة إلى الخلاط</td>
+                        </tr>
+                        <tr>
+                            <td>زيت نباتي / دهن (خزان سوائل)</td>
+                            <td>3.0%</td>
+                            <td>15.0 كغم</td>
+                            <td>240 كغم</td>
+                            <td>رش سائل داخل الخلاط بعد الخلط الجاف</td>
+                        </tr>
+                        <tr style="background:#e2e8f0; font-weight:bold;">
+                            <td>المجموع الكلي</td>
+                            <td>100.0%</td>
+                            <td>500.0 كغم</td>
+                            <td>8,000 كغم</td>
+                            <td>سعة الخط التصميمية: <span class="unit-ltr">2.0 ton/h</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- الحسابات التفصيلية لكل مرحلة -->
+        <div class="section-block">
+            <h2>2. التطبيق المتسلسل للحاسبات الهندسية على مراحل الخط</h2>
+
+            <div class="stage-card">
+                <h3>المرحلة الأولى: السايلوات ونواقل التغذية إلى ميزان الدفعات (الحاسبة 1: Screw Conveyor)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> سحب الذرة وكسبة الصويا من السايلوات إلى قادوس الميزان التناسبي بسرعة كافية لإنهاء وزن الدفعة (<span class="unit-ltr">455 kg</span> حبوب وكسبة) خلال 3 دقائق لتفادي تأخير الخط.</li>
+                    <li><strong>مدخلات الحاسبة:</strong> قطر البريمة <span class="unit-ltr">D = 150 mm</span>، الخطوة <span class="unit-ltr">S = 150 mm</span>، السرعة <span class="unit-ltr">N = 180 rpm</span>، الطول <span class="unit-ltr">L = 8 m</span>، الكثافة <span class="unit-ltr">600 kg/m<sup>3</sup></span>.</li>
+                    <li><strong>نتائج التصميم:</strong> سعة النقل <span class="unit-ltr">5.72 m<sup>3</sup>/h</span> (<span class="unit-ltr">3.43 ton/h</span>)؛ أي يتم وزن مكونات الدفعة خلال <strong>8 دقائق</strong>، وقدرة المحرك المطلوبة <span class="unit-ltr">0.55 kW (0.75 HP)</span> لكل ناقل سحب مع بوابة تحكم ثنائية السرعة (سريع/بطيء) لدقة الوزن.</li>
+                </ul>
+            </div>
+
+            <div class="stage-card">
+                <h3>المرحلة الثانية: طحن الدفعة الموزونة في المطحنة المطرقية (الحاسبة 2: Hammer Mill)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> جرش الذرة وكسبة الصويا الموزونة عبر غربال بفتحات <span class="unit-ltr">3.5 – 4.0 mm</span> بمعدل خط <span class="unit-ltr">2.0 ton/h</span> (مع هامش أمان <span class="unit-ltr">2.4 ton/h</span> لتعويض زمن التفريغ).</li>
+                    <li><strong>مدخلات الحاسبة:</strong> السعة <span class="unit-ltr">2.4 ton/h</span>، الطاقة النوعية للذرة المتوسطة <span class="unit-ltr">8.5 kWh/ton</span>، قطر الدوار <span class="unit-ltr">500 mm</span>، السرعة <span class="unit-ltr">2900 rpm</span>.</li>
+                    <li><strong>نتائج التصميم:</strong> السرعة الطرفية للمطارق <span class="unit-ltr">75.9 m/s</span> (مثالية ضمن النطاق <span class="unit-ltr">55–85 m/s</span>)، قدرة محرك المطحنة <span class="unit-ltr">25.5 kW (~35 HP)</span>، مساحة الغربال المفتوحة الدنيا <span class="unit-ltr">1,920 cm<sup>2</sup></span>، وعدد المطارق الموصى به <strong>44 مطرقة</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="stage-card">
+                <h3>المرحلة الثالثة: الخلط وإضافة البريمكس والأدوية والزيوت (الحاسبة 3: Batch Mixer)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> استقبال الناتج المطحون وإضافة الحجر الجيري والبريمكس والأدوية البيطرية ثم رش الزيت النباتي (<span class="unit-ltr">15 kg</span>) في منتصف زمن الخلط لتحقيق تجانس <span class="unit-ltr">CV &le; 7%</span>.</li>
+                    <li><strong>مدخلات الحاسبة:</strong> الاحتياج اليومي <span class="unit-ltr">8 ton/day</span>، ساعات التشغيل <span class="unit-ltr">4 h</span>، زمن دورة الخلط <span class="unit-ltr">15 min</span> (4 دفعات/ساعة)، الكثافة <span class="unit-ltr">580 kg/m<sup>3</sup></span>.</li>
+                    <li><strong>نتائج التصميم:</strong> وزن الدفعة الواحدة <span class="unit-ltr">500 kg</span>، الحجم الفعال لغرفة الخلاط الأفقي (عند 75% امتلاء) <span class="unit-ltr">1.15 m<sup>3</sup></span>، وقدرة محرك الخلاط <span class="unit-ltr">4.5 kW (6.0 HP)</span>.</li>
+                </ul>
+            </div>
+
+            <div class="stage-card">
+                <h3>المرحلة الرابعة: الطبخ البخاري والكبس الحراري (الحاسبة 4: Steam Conditioning & Pellet Mill)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> تعقيم العلف بالبخار، جلتنة النشا لرفع معامل الهضم، وكبس الخلطة عبر قالب بفتحات <span class="unit-ltr">4.0 mm</span> بمعدل <span class="unit-ltr">2.0 ton/h</span>.</li>
+                    <li><strong>مدخلات الحاسبة:</strong> السعة <span class="unit-ltr">2.0 ton/h</span>، حرارة الخلطة الابتدائية <span class="unit-ltr">25°C</span>، حرارة الطبخ المستهدفة <span class="unit-ltr">82°C</span>، الطاقة النوعية لعلف اللحم <span class="unit-ltr">14 kWh/ton</span>.</li>
+                    <li><strong>نتائج التصميم:</strong> تدفق البخار الجاف المطلوب <span class="unit-ltr">110 kg/h</span> (بنسبة <span class="unit-ltr">5.51%</span> من وزن العلف)، مما يرفع رطوبة الخلطة بمقدار <span class="unit-ltr">+5.51%</span> لتصل إلى <span class="unit-ltr">~16.5%</span> قبل الكبس، وقدرة محرك المكبس الرئيسي <span class="unit-ltr">35.0 kW (~47 HP)</span>، وتخرج المصبعات بحرارة <span class="unit-ltr">~88°C</span>.</li>
+                </ul>
+            </div>
+
+            <div class="stage-card">
+                <h3>المرحلة الخامسة: التبريد وإزالة الرطوبة الزائدة (الحاسبة 5: Counterflow Cooler)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> خفض حرارة المصبعات الخارجة من المكبس (<span class="unit-ltr">88°C</span>) وتجفيف الرطوبة المضافة من البخار لمنع التعفن أثناء التخزين.</li>
+                    <li><strong>مدخلات الحاسبة:</strong> السعة <span class="unit-ltr">2.0 ton/h</span>، حرارة الجو المحيط <span class="unit-ltr">30°C</span>، زمن المكوث <span class="unit-ltr">12 min</span>، كثافة المحبب <span class="unit-ltr">650 kg/m<sup>3</sup></span>.</li>
+                    <li><strong>نتائج التصميم:</strong> حرارة العلف المبرد الخارج <span class="unit-ltr">35°C</span> (برطوبة نهائية <span class="unit-ltr">&le; 12.5%</span>)، حجم غرفة المبرد <span class="unit-ltr">0.77 m<sup>3</sup></span>، تدفق هواء التبريد <span class="unit-ltr">2,400 m<sup>3</sup>/h</span>، وقدرة مروحة السحب <span class="unit-ltr">1.85 kW (2.5 HP)</span>.</li>
+                </ul>
+            </div>
+
+            <div class="stage-card">
+                <h3>المرحلة السادسة: الوزن والتعبئة الآلية (الحاسبة 6: Automatic Bagging Line)</h3>
+                <ul>
+                    <li><strong>الوظيفة الهندسية:</strong> استقبال العلف المبرد في صومعة انتظار مؤقتة وتعبئته في أكياس قياسية سعة <span class="unit-ltr">50 kg</span> وخياطتها آلياً.</li>
+                    <li><strong>مدخلات الحاسبة:</strong> السعة <span class="unit-ltr">2.0 ton/h</span>، وزن الكيس <span class="unit-ltr">50 kg</span>، زمن خزان الانتظار <span class="unit-ltr">30 min</span>، الكثافة <span class="unit-ltr">650 kg/m<sup>3</sup></span>.</li>
+                    <li><strong>نتائج التصميم:</strong> سرعة التعبئة المطلوبة <strong>40 كيس/ساعة</strong> (<span class="unit-ltr">0.7 bags/min</span> بمعدل كيس كل <span class="unit-ltr">90 ثانية</span>)، حجم صومعة الانتظار فوق الميزان <span class="unit-ltr">1.77 m<sup>3</sup></span>، ويكفي استخدام ميزان تعبئة أحادي القادوس (<span class="unit-ltr">Single-Hopper Gross Weigher</span>).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- جدول ملخص المواصفات والقدرة الكلية -->
+        <div class="section-block">
+            <h2>3. الملخص التنفيذي للمعدات والقدرة الكهربائية الكلية للخط (<span class="unit-ltr">2.0 ton/h</span>)</h2>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>المعدة / المرحلة</th>
+                            <th>المواصفة التصميمية الأساسية</th>
+                            <th>القدرة الكهربائية (<span class="unit-ltr" style="color:#fff;">kW</span>)</th>
+                            <th>القدرة بالحصان (<span class="unit-ltr" style="color:#fff;">HP</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>نواقل سحب السايلوات إلى الميزان (عدد 2)</td>
+                            <td>قطر <span class="unit-ltr">150 mm</span> — سعة <span class="unit-ltr">3.43 ton/h</span></td>
+                            <td>1.10 kW</td>
+                            <td>1.50 HP</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>المطحنة المطرقية (<span class="unit-ltr">Hammer Mill</span>)</td>
+                            <td>دوار <span class="unit-ltr">500 mm</span> — سرعة <span class="unit-ltr">75.9 m/s</span></td>
+                            <td>25.50 kW</td>
+                            <td>35.00 HP</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>الخلاط الأفقي (<span class="unit-ltr">Horizontal Batch Mixer</span>)</td>
+                            <td>سعة دفعة <span class="unit-ltr">500 kg</span> — حجم <span class="unit-ltr">1.15 m<sup>3</sup></span></td>
+                            <td>4.50 kW</td>
+                            <td>6.00 HP</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>مكبس الأعلاف والمكيف البخاري (<span class="unit-ltr">Pellet Mill</span>)</td>
+                            <td>بخار <span class="unit-ltr">110 kg/h</span> — حرارة <span class="unit-ltr">82°C</span></td>
+                            <td>35.00 kW</td>
+                            <td>47.00 HP</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>مبرد العلف ومروحة السحب (<span class="unit-ltr">Counterflow Cooler</span>)</td>
+                            <td>هواء <span class="unit-ltr">2,400 m<sup>3</sup>/h</span> — مكوث <span class="unit-ltr">12 min</span></td>
+                            <td>1.85 kW</td>
+                            <td>2.50 HP</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>نواقل وسيور ووحدة التعبئة الآلية (<span class="unit-ltr">Bagging</span>)</td>
+                            <td>40 كيس/ساعة (<span class="unit-ltr">50 kg</span>) + خياطة</td>
+                            <td>2.20 kW</td>
+                            <td>3.00 HP</td>
+                        </tr>
+                        <tr style="background:#e2e8f0; font-weight:bold;">
+                            <td colspan="3">إجمالي القدرة المركبة للخط (Total Connected Power)</td>
+                            <td>70.15 kW</td>
+                            <td>95.00 HP</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
