@@ -59,6 +59,122 @@
 
     <footer>
         <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+        <!-- قسم الحاسبات الهندسية والاقتصادية التفاعلية -->
+    <section id="calculators" class="calc-section">
+        <div class="calc-container">
+            <div class="calc-header">
+                <span class="tag">أدوات تطبيقية مجانية</span>
+                <h2>الحاسبة الهندسية والاقتصادية لمشاريع دجاج اللحم</h2>
+                <p>أداة علمية مساعدة لتقدير متطلبات التهوية والتبريد في الحظائر المغلقة وحساب المؤشرات الاقتصادية للدورة الإنتاجية.</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- 1. الحاسبة الهندسية للتهوية والتبريد -->
+                <div class="calc-card">
+                    <h3>🌬️ حاسبة التهوية والتبريد التبخيري</h3>
+                    <div class="form-group">
+                        <label>عدد الطيور في الحظيرة (طير):</label>
+                        <input type="number" id="birdCountVent" value="10000" min="100">
+                    </div>
+                    <div class="form-group">
+                        <label>متوسط الوزن التسويقي المستهدف (كغم):</label>
+                        <input type="number" id="targetWeight" value="2.2" step="0.1" min="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>قدرة مروحة السحب الواحدة ($\text{m}^3/\text{h}$):</label>
+                        <input type="number" id="fanCapacity" value="36000" step="1000">
+                    </div>
+                    <button type="button" onclick="calculateVentilation()" class="btn-calc">احسب المتطلبات الهندسية</button>
+
+                    <div id="ventResults" class="calc-results" style="display: none;">
+                        <p>🔹 <strong>الكتلة الحية الإجمالية:</strong> <span id="resBiomass"></span> كغم</p>
+                        <p>🔹 <strong>التهوية القصوى صيفاً (7 $\text{m}^3/\text{h}$ لكل كغم):</strong> <span id="resMaxVent"></span> $\text{m}^3/\text{h}$</p>
+                        <p>🔹 <strong>التهوية الدنيا شتاءً (0.7 $\text{m}^3/\text{h}$ لكل كغم):</strong> <span id="resMinVent"></span> $\text{m}^3/\text{h}$</p>
+                        <p>🔹 <strong>عدد مراوح السحب المطلوبة:</strong> <span id="resFans"></span> مروحة</p>
+                        <p>🔹 <strong>مساحة ألواح التبريد التبخيري (سرعة 1.8 م/ث):</strong> <span id="resPads"></span> $\text{m}^2$</p>
+                    </div>
+                </div>
+
+                <!-- 2. الحاسبة الاقتصادية لدورة الإنتاج -->
+                <div class="calc-card">
+                    <h3>📊 حاسبة الجدوى الاقتصادية للدورة</h3>
+                    <div class="form-group">
+                        <label>عدد الصيصان المرباة (طير):</label>
+                        <input type="number" id="chickCount" value="10000" min="100">
+                    </div>
+                    <div class="form-group">
+                        <label>نسبة النفوق المتوقعة (%):</label>
+                        <input type="number" id="mortalityRate" value="5" step="0.5" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>معامل التحويل الغذائي (FCR):</label>
+                        <input type="number" id="fcrValue" value="1.65" step="0.05" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>سعر طن العلف ($ أو ما يعادله):</label>
+                        <input type="number" id="feedPrice" value="550" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>سعر بيع الكيلو الحي ($ أو ما يعادله):</label>
+                        <input type="number" id="meatPrice" value="1.8" step="0.05">
+                    </div>
+                    <button type="button" onclick="calculateEconomics()" class="btn-calc btn-green">احسب المؤشرات الاقتصادية</button>
+
+                    <div id="econResults" class="calc-results" style="display: none;">
+                        <p>🔸 <strong>عدد الطيور المسوقة:</strong> <span id="resLiveBirds"></span> طير</p>
+                        <p>🔸 <strong>إجمالي الوزن الحي المنتج (بوزن 2.2 كغم):</strong> <span id="resTotalMeat"></span> كغم</p>
+                        <p>🔸 <strong>كمية العلف المستهلكة:</strong> <span id="resTotalFeed"></span> طن</p>
+                        <p>🔸 <strong>تكلفة العلف الإجمالية:</strong> <span id="resFeedCost"></span></p>
+                        <p>🔸 <strong>إجمالي الإيرادات المتوقعة:</strong> <span id="resRevenue"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calculateVentilation() {
+            const birds = parseFloat(document.getElementById('birdCountVent').value) || 0;
+            const weight = parseFloat(document.getElementById('targetWeight').value) || 0;
+            const fanCap = parseFloat(document.getElementById('fanCapacity').value) || 36000;
+
+            const biomass = birds * weight;
+            const maxVent = biomass * 7; // المعيار الصيفي 7 م3/ساعة لكل كغم وزن حي
+            const minVent = biomass * 0.7; // المعيار الشتوي الأدنى
+            const fansNeeded = Math.ceil(maxVent / fanCap);
+            // مساحة ألواح التبريد = معدل التهوية (م3/ثانية) / سرعة الهواء المثالية (1.8 م/ثانية)
+            const padArea = ((maxVent / 3600) / 1.8).toFixed(1);
+
+            document.getElementById('resBiomass').innerText = biomass.toLocaleString();
+            document.getElementById('resMaxVent').innerText = Math.round(maxVent).toLocaleString();
+            document.getElementById('resMinVent').innerText = Math.round(minVent).toLocaleString();
+            document.getElementById('resFans').innerText = fansNeeded;
+            document.getElementById('resPads').innerText = padArea;
+            document.getElementById('ventResults').style.display = 'block';
+        }
+
+        function calculateEconomics() {
+            const chicks = parseFloat(document.getElementById('chickCount').value) || 0;
+            const mortality = parseFloat(document.getElementById('mortalityRate').value) || 0;
+            const fcr = parseFloat(document.getElementById('fcrValue').value) || 1.65;
+            const feedPriceTon = parseFloat(document.getElementById('feedPrice').value) || 0;
+            const meatPriceKg = parseFloat(document.getElementById('meatPrice').value) || 0;
+            const avgWeight = 2.2;
+
+            const liveBirds = Math.round(chicks * (1 - mortality / 100));
+            const totalMeatKg = liveBirds * avgWeight;
+            const totalFeedTons = (totalMeatKg * fcr) / 1000;
+            const feedCost = totalFeedTons * feedPriceTon;
+            const totalRevenue = totalMeatKg * meatPriceKg;
+
+            document.getElementById('resLiveBirds').innerText = liveBirds.toLocaleString();
+            document.getElementById('resTotalMeat').innerText = Math.round(totalMeatKg).toLocaleString();
+            document.getElementById('resTotalFeed').innerText = totalFeedTons.toFixed(2);
+            document.getElementById('resFeedCost').innerText = Math.round(feedCost).toLocaleString();
+            document.getElementById('resRevenue').innerText = Math.round(totalRevenue).toLocaleString();
+            document.getElementById('econResults').style.display = 'block';
+        }
+    </script>
     </footer>
 </body>
 </html>
