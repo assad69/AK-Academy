@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل البحث العلمي وتصميم التجارب والتحليل الإحصائي | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1080px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #27ae60;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #219150;
+        }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #1e3a5f;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.65;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 11px 9px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .rule-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #27ae60;
+            padding: 1.25rem;
+            border-radius: 8px;
+        }
+        .rule-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        .rule-card p {
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .rule-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="research.html">العودة لمسار البحث العلمي</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">حقيبة تدريبية مرجعية — المسار الأول</span>
+                <h1>الدليل التطبيقي لتصميم التجارب العلمية والتحليل الإحصائي والنشر الأكاديمي</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — منهجية البحث العلمي والإحصاء التطبيقي</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <!-- القسم الأول: اختيار التصميم التجريبي -->
+        <div class="section-block">
+            <h2>1. شجرة القرار لاختيار التصميم التجريبي المناسب (Experimental Designs)</h2>
+            <p class="desc">يعتمد اختيار التصميم التجريبي على درجة تجانس الوحدات التجريبية (الطيور، الحظائر، قطع الأرض، أو الظروف المخبرية) وعدد العوامل المدروسة.</p>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>التصميم التجريبي</th>
+                            <th>متى يُستخدم؟</th>
+                            <th>النموذج الرياضي (<span class="unit-ltr" style="color:#fff;">Linear Model</span>)</th>
+                            <th>مثال تطبيقي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>التصميم العشوائي الكامل (<span class="unit-ltr">CRD</span>)</strong></td>
+                            <td>عندما تكون الوحدات التجريبية والظروف البيئية متجانسة تماماً (داخل حظيرة مغلقة أو مختبر).</td>
+                            <td><span class="unit-ltr">Y<sub>ij</sub> = &mu; + T<sub>i</sub> + e<sub>ij</sub></span></td>
+                            <td>مقارنة 4 إضافات علفية في أقفاص متماثلة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>القطاعات العشوائية الكاملة (<span class="unit-ltr">RCBD</span>)</strong></td>
+                            <td>عند وجود مصدر تباين واحد معروف (مثل اختلاف موقع الحظائر أو اتجاه التهوية أو الوزن الابتدائي).</td>
+                            <td><span class="unit-ltr">Y<sub>ij</sub> = &mu; + T<sub>i</sub> + B<sub>j</sub> + e<sub>ij</sub></span></td>
+                            <td>تجربة حقلية مقسمة إلى 4 قطاعات حسب موقع المراوح.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>التجارب العاملية (<span class="unit-ltr">Factorial Design</span>)</strong></td>
+                            <td>لدراسة تأثير عاملين أو أكثر في آنٍ واحد وقياس التداخل بينهما (<span class="unit-ltr">Interaction A &times; B</span>).</td>
+                            <td><span class="unit-ltr">Y<sub>ijk</sub> = &mu; + A<sub>i</sub> + B<sub>j</sub> + (AB)<sub>ij</sub> + e<sub>ijk</sub></span></td>
+                            <td>تأثير 3 مستويات بروتين &times; 2 حجم حبيبات علف.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: اختيار الاختبار الإحصائي -->
+        <div class="section-block">
+            <h2>2. دليل اختيار الاختبار الإحصائي ومقارنة المتوسطات</h2>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>هدف التحليل الإحصائي</th>
+                            <th>البيانات المعلمية (<span class="unit-ltr" style="color:#fff;">Normal Distribution</span>)</th>
+                            <th>البيانات اللامعلمية (<span class="unit-ltr" style="color:#fff;">Non-Parametric</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>مقارنة متوسطين مستقلين</td>
+                            <td>اختبار ت لعينتين مستقلتين (<span class="unit-ltr">Independent t-test</span>)</td>
+                            <td>اختبار مان-ويتني (<span class="unit-ltr">Mann-Whitney U</span>)</td>
+                        </tr>
+                        <tr>
+                            <td>مقارنة قياسين لنفس المجموعة (قبل/بعد)</td>
+                            <td>اختبار ت المزدوج (<span class="unit-ltr">Paired t-test</span>)</td>
+                            <td>اختبار ويلكوكسون (<span class="unit-ltr">Wilcoxon Signed-Rank</span>)</td>
+                        </tr>
+                        <tr>
+                            <td>مقارنة 3 معاملات فأكثر</td>
+                            <td>تحليل التباين (<span class="unit-ltr">One-Way ANOVA</span>)</td>
+                            <td>اختبار كروسكال-واليس (<span class="unit-ltr">Kruskal-Wallis</span>)</td>
+                        </tr>
+                        <tr>
+                            <td>المقارنات البعدية (<span class="unit-ltr">Post-Hoc Tests</span>)</td>
+                            <td>اختبار دنكن (<span class="unit-ltr">Duncan</span>) أو توكي (<span class="unit-ltr">Tukey HSD</span>) أو <span class="unit-ltr">LSD</span></td>
+                            <td>اختبار دن (<span class="unit-ltr">Dunn's Test</span>)</td>
+                        </tr>
+                        <tr>
+                            <td>العلاقة والتنبؤ بين متغيرين كميين</td>
+                            <td>ارتباط بيرسون (<span class="unit-ltr">Pearson r</span>) والانحدار الخطي</td>
+                            <td>ارتباط سبيرمان الرتبي (<span class="unit-ltr">Spearman &rho;</span>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: قواعد النشر العلمي المحكم -->
+        <div class="section-block">
+            <h2>3. معايير عرض البيانات الإحصائية في الأبحاث والرسائل الجامعية</h2>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>الوحدة التجريبية (<span class="unit-ltr">Experimental Unit</span>)</h4>
+                    <p>في تجارب الدواجن الأرضية، يُعد <strong>القاطع/الحظيرة الفرعية (<span class="unit-ltr">Pen</span>)</strong> هو الوحدة التجريبية وليس الطير الفردي؛ لذا تُدخل متوسطات الأقلام في برنامج التحليل الإحصائي.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>عرض المتوسطات والتشتت في الجداول</h4>
+                    <p>يُفضل عرض متوسطات المعاملات متبوعة بالحروف الإنجليزية الصغيرة (<span class="unit-ltr">a, b, c</span>) للدلالة على الفروق المعنوية، مع ذكر قيمة الخطأ القياسي المجمع (<span class="unit-ltr">SEM</span>) ومستوى المعنوية (<span class="unit-ltr">P-value</span>).</p>
+                </div>
+                <div class="rule-card">
+                    <h4>معامل الاختلاف (<span class="unit-ltr">CV%</span>)</h4>
+                    <p>يعكس دقة تنفيذ التجربة الحقلية؛ في تجارب التغذية والأوزان الحيوانية يُعد <span class="unit-ltr">CV &lt; 10%</span> ممتازاً، بينما في تجارب الإنتاج الحقلية المفتوحة يُقبل حتى <span class="unit-ltr">15%</span>.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>

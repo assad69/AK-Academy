@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسار البحث العلمي | أ.د. أسعد يوسف خضير</title>
+    <title>مسار البحث العلمي والتحليل الإحصائي | أ.د. أسعد يوسف خضير</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,18 +23,18 @@
 
     <section class="course-page-header">
         <span class="tag">المسار التدريبي الأول</span>
-        <h1>منهجية البحث العلمي والنشر الأكاديمي</h1>
-        <p>دروس تطبيقية في كتابة الأوراق البحثية، التحليل الإحصائي، والنشر في المجلات المحكمة (Scopus).</p>
+        <h1>منهجية البحث العلمي والتحليل الإحصائي وتصميم التجارب</h1>
+        <p>الأسس العلمية لتصميم التجارب الزراعية والهندسية، تحليل التباين ANOVA، واختيار الاختبارات الإحصائية والنشر الأكاديمي.</p>
     </section>
 
     <section class="lessons-container">
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 01</span>
-                <h3>اختيار عنوان البحث وصياغة المشكلة البحثية</h3>
-                <p>شرح تفصيلي لكيفية تحديد الفجوة البحثية وصياغة الفرضيات والأهداف بأسلوب أكاديمي رصين.</p>
+                <h3>تصميم التجارب العلمية (CRD, RCBD, Factorial) واختيار الاختبار الإحصائي</h3>
+                <p>شجرة القرار لاختيار التصميم التجريبي والاختبار الإحصائي المناسب لطبيعة البيانات، وقواعد كتابة البحث العلمي المحكّم.</p>
                 <div class="lesson-actions">
-                    <a href="#" class="btn-pdf">📄 تحميل ملخص المحاضرة (PDF)</a>
+                    <a href="research-guide.html" class="btn-pdf">📄 عرض وتحميل دليل البحث العلمي والتحليل الإحصائي (PDF)</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -45,10 +45,10 @@
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 02</span>
-                <h3>هيكلة البحث العلمي (IMRAD) وتوثيق المصادر</h3>
-                <p>خطوات كتابة المقدمة، مواد وطرائق العمل، النتائج والمناقشة، واستخدام برامج إدارة المراجع.</p>
+                <h3>التحليل الإحصائي التطبيقي: تحليل التباين ANOVA، مقارنة المتوسطات، والانحدار</h3>
+                <p>حساب معامل الاختلاف (CV%)، الخطأ القياسي للمتوسط (SEM)، تحليل التباين أحادي الاتجاه، ومعادلات الارتباط والانحدار.</p>
                 <div class="lesson-actions">
-                    <a href="#" class="btn-pdf">📄 تحميل الحقيبة التدريبية (PDF)</a>
+                    <a href="#calculators" class="btn-pdf" style="background-color: #27ae60;">📊 الانتقال إلى الحاسبات الإحصائية والبحثية</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -56,6 +56,233 @@
             </div>
         </div>
     </section>
+
+    <!-- Statistical & Research Design Calculators (English LTR) -->
+    <section id="calculators" class="calc-section" dir="ltr" style="text-align: left;">
+        <div class="calc-container">
+            <div class="calc-header">
+                <span class="tag">Academic Research & Biostatistics Tools</span>
+                <h2>Experimental Design & Statistical Analysis Calculators</h2>
+                <p>Interactive analytical tools for researchers and postgraduate students (Descriptive Stats, Sample Size, One-Way ANOVA & Regression).</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- 1. Descriptive Statistics & CV% Calculator -->
+                <div class="calc-card">
+                    <h3>📈 1. Descriptive Statistics & Homogeneity (CV%)</h3>
+                    <div class="form-group">
+                        <label>Enter Experimental Data Values (comma-separated):</label>
+                        <textarea id="descData" rows="3" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; font-family: monospace;">2450, 2510, 2480, 2530, 2490, 2460</textarea>
+                    </div>
+                    <button type="button" onclick="calculateDescriptive()" class="btn-calc">Calculate Descriptive Stats</button>
+
+                    <div id="descResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Sample Count (n):</strong> <span id="resDescN"></span></p>
+                        <p>🔹 <strong>Mean (&mu; / x&#772;):</strong> <span id="resDescMean"></span></p>
+                        <p>🔹 <strong>Standard Deviation (SD):</strong> <span id="resDescSd"></span></p>
+                        <p>🔹 <strong>Standard Error of Mean (SEM):</strong> <span id="resDescSem"></span></p>
+                        <p>🔹 <strong>Coefficient of Variation (CV%):</strong> <span id="resDescCv"></span>% <span id="resCvStatus"></span></p>
+                    </div>
+                </div>
+
+                <!-- 2. Experimental Sample Size / Replicates Calculator -->
+                <div class="calc-card">
+                    <h3>🧪 2. Experimental Replicates (Sample Size)</h3>
+                    <div class="form-group">
+                        <label>Expected Coefficient of Variation - CV (%):</label>
+                        <input type="number" id="expCv" value="6" min="1" max="50" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Minimum Detectable Difference - d (% of Mean):</label>
+                        <input type="number" id="expDiff" value="10" min="1" max="50" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Significance Level (&alpha;) & Statistical Power (1-&beta;):</label>
+                        <select id="expPower" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;">
+                            <option value="7.85">&alpha; = 0.05 (95% Conf.), Power = 80% (Standard)</option>
+                            <option value="10.51">&alpha; = 0.05 (95% Conf.), Power = 90% (High Precision)</option>
+                            <option value="11.68">&alpha; = 0.01 (99% Conf.), Power = 80% (Strict)</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="calculateReplicates()" class="btn-calc">Calculate Required Replicates</button>
+
+                    <div id="repResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Minimum Replicates per Treatment (r):</strong> <span id="resRepCount"></span> replicates/pens</p>
+                        <p>🔹 <strong>Recommended Practical Replicates (+1 buffer):</strong> <span id="resRepRec"></span> replicates/treatment</p>
+                        <p>🔹 <strong>Design Note:</strong> Ensure error degrees of freedom (<span style="font-family:monospace;">df_error &ge; 12</span>) for robust ANOVA.</p>
+                    </div>
+                </div>
+
+                <!-- 3. One-Way ANOVA & LSD Calculator -->
+                <div class="calc-card">
+                    <h3>📊 3. One-Way ANOVA (CRD) & Mean Comparison</h3>
+                    <div class="form-group">
+                        <label>Enter Treatments (one line per treatment, values comma-separated):</label>
+                        <textarea id="anovaData" rows="4" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; font-family: monospace;">2410, 2450, 2430, 2440
+2560, 2590, 2540, 2570
+2650, 2690, 2670, 2660</textarea>
+                    </div>
+                    <button type="button" onclick="calculateAnova()" class="btn-calc btn-green">Run One-Way ANOVA</button>
+
+                    <div id="anovaResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Treatments (t) & Total Obs (N):</strong> <span id="resAnovaInfo"></span></p>
+                        <p>🔸 <strong>Treatment Means:</strong> <span id="resAnovaMeans"></span></p>
+                        <p>🔸 <strong>Pooled SEM & Experiment CV%:</strong> <span id="resAnovaSem"></span> | <span id="resAnovaCv"></span>%</p>
+                        <p>🔸 <strong>Calculated F-Value:</strong> <span id="resAnovaF"></span> (df: <span id="resAnovaDf"></span>)</p>
+                        <p>🔸 <strong>Approx. LSD (at &alpha; = 0.05):</strong> <span id="resAnovaLsd"></span></p>
+                    </div>
+                </div>
+
+                <!-- 4. Linear Regression & Correlation (R2) Calculator -->
+                <div class="calc-card">
+                    <h3>📉 4. Linear Regression & Correlation (R<sup>2</sup>)</h3>
+                    <div class="form-group">
+                        <label>Independent Variable X (comma-separated):</label>
+                        <input type="text" id="regX" value="1, 2, 3, 4, 5, 6" style="font-family: monospace;">
+                    </div>
+                    <div class="form-group">
+                        <label>Dependent Variable Y (comma-separated):</label>
+                        <input type="text" id="regY" value="190, 500, 980, 1570, 2210, 2870" style="font-family: monospace;">
+                    </div>
+                    <button type="button" onclick="calculateRegression()" class="btn-calc btn-green">Calculate Regression Model</button>
+
+                    <div id="regResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Regression Equation:</strong> <span id="resRegEq" style="font-family: monospace; font-weight: bold;"></span></p>
+                        <p>🔸 <strong>Correlation Coefficient (r):</strong> <span id="resRegR"></span></p>
+                        <p>🔸 <strong>Coefficient of Determination (R<sup>2</sup>):</strong> <span id="resRegR2"></span> (<span id="resRegPct"></span>%)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function parseNumbers(str) {
+            return str.split(/[\s,;]+/).map(Number).filter(v => !isNaN(v));
+        }
+
+        function calculateDescriptive() {
+            const vals = parseNumbers(document.getElementById('descData').value);
+            if (vals.length < 2) { alert("Please enter at least 2 numeric values."); return; }
+
+            const n = vals.length;
+            const mean = vals.reduce((a, b) => a + b, 0) / n;
+            const variance = vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1);
+            const sd = Math.sqrt(variance);
+            const sem = sd / Math.sqrt(n);
+            const cv = (sd / Math.abs(mean)) * 100;
+
+            let cvNote = "(Excellent field uniformity < 10%)";
+            if (cv >= 10 && cv <= 20) cvNote = "(Acceptable biological variation)";
+            if (cv > 20) cvNote = "(High variation - check outliers)";
+
+            document.getElementById('resDescN').innerText = n;
+            document.getElementById('resDescMean').innerText = mean.toFixed(3);
+            document.getElementById('resDescSd').innerText = sd.toFixed(3);
+            document.getElementById('resDescSem').innerText = sem.toFixed(3);
+            document.getElementById('resDescCv').innerText = cv.toFixed(2);
+            document.getElementById('resCvStatus').innerText = cvNote;
+            document.getElementById('descResults').style.display = 'block';
+        }
+
+        function calculateReplicates() {
+            const cv = parseFloat(document.getElementById('expCv').value) || 6;
+            const d = parseFloat(document.getElementById('expDiff').value) || 10;
+            const factor = parseFloat(document.getElementById('expPower').value) || 7.85;
+
+            // r = 2 * factor * (CV / d)^2
+            const rRaw = 2 * factor * Math.pow(cv / d, 2);
+            const rCeil = Math.max(3, Math.ceil(rRaw));
+
+            document.getElementById('resRepCount').innerText = rCeil;
+            document.getElementById('resRepRec').innerText = rCeil + 1;
+            document.getElementById('repResults').style.display = 'block';
+        }
+
+        function calculateAnova() {
+            const lines = document.getElementById('anovaData').value.trim().split('\n').filter(l => l.trim() !== '');
+            const groups = lines.map(line => parseNumbers(line)).filter(g => g.length > 0);
+            if (groups.length < 2) { alert("Please enter at least 2 treatments (lines)."); return; }
+
+            let N = 0;
+            let grandSum = 0;
+            const means = [];
+            groups.forEach(g => {
+                const s = g.reduce((a, b) => a + b, 0);
+                grandSum += s;
+                N += g.length;
+                means.push(s / g.length);
+            });
+
+            const t = groups.length;
+            const dfBetween = t - 1;
+            const dfWithin = N - t;
+            if (dfWithin < 1) { alert("Need more replicates than treatments."); return; }
+
+            const grandMean = grandSum / N;
+            let ssBetween = 0;
+            let ssWithin = 0;
+
+            groups.forEach((g, idx) => {
+                ssBetween += g.length * Math.pow(means[idx] - grandMean, 2);
+                g.forEach(val => {
+                    ssWithin += Math.pow(val - means[idx], 2);
+                });
+            });
+
+            const msBetween = ssBetween / dfBetween;
+            const msWithin = ssWithin / dfWithin;
+            const fVal = msBetween / msWithin;
+            const avgN = N / t;
+            const pooledSem = Math.sqrt(msWithin / avgN);
+            const expCv = (Math.sqrt(msWithin) / Math.abs(grandMean)) * 100;
+
+            // Approximate two-tailed t_0.05 for dfWithin
+            const tCrit = dfWithin >= 30 ? 2.04 : (dfWithin >= 15 ? 2.13 : (dfWithin >= 8 ? 2.31 : 2.57));
+            const lsd = tCrit * Math.sqrt((2 * msWithin) / avgN);
+
+            document.getElementById('resAnovaInfo').innerText = t + " treatments, N = " + N;
+            document.getElementById('resAnovaMeans').innerText = means.map((m, i) => "T" + (i + 1) + ": " + m.toFixed(2)).join(" | ");
+            document.getElementById('resAnovaSem').innerText = pooledSem.toFixed(2);
+            document.getElementById('resAnovaCv').innerText = expCv.toFixed(2);
+            document.getElementById('resAnovaF').innerText = fVal.toFixed(3);
+            document.getElementById('resAnovaDf').innerText = dfBetween + ", " + dfWithin;
+            document.getElementById('resAnovaLsd').innerText = lsd.toFixed(2);
+            document.getElementById('anovaResults').style.display = 'block';
+        }
+
+        function calculateRegression() {
+            const x = parseNumbers(document.getElementById('regX').value);
+            const y = parseNumbers(document.getElementById('regY').value);
+            if (x.length !== y.length || x.length < 3) {
+                alert("X and Y must have the same count (at least 3 pairs).");
+                return;
+            }
+
+            const n = x.length;
+            const meanX = x.reduce((a, b) => a + b, 0) / n;
+            const meanY = y.reduce((a, b) => a + b, 0) / n;
+
+            let sxy = 0, sxx = 0, syy = 0;
+            for (let i = 0; i < n; i++) {
+                sxy += (x[i] - meanX) * (y[i] - meanY);
+                sxx += Math.pow(x[i] - meanX, 2);
+                syy += Math.pow(y[i] - meanY, 2);
+            }
+
+            const slope = sxy / sxx;
+            const intercept = meanY - slope * meanX;
+            const r = sxy / Math.sqrt(sxx * syy);
+            const r2 = Math.pow(r, 2);
+
+            const sign = intercept >= 0 ? " + " : " - ";
+            document.getElementById('resRegEq').innerText = "Y = " + slope.toFixed(3) + "X" + sign + Math.abs(intercept).toFixed(3);
+            document.getElementById('resRegR').innerText = r.toFixed(4);
+            document.getElementById('resRegR2').innerText = r2.toFixed(4);
+            document.getElementById('resRegPct').innerText = (r2 * 100).toFixed(1);
+            document.getElementById('regResults').style.display = 'block';
+        }
+    </script>
 
     <footer>
         <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
