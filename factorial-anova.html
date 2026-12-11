@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل التباين العاملي (Two-Way & Three-Way ANOVA) | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .anova-wrapper {
+            max-width: 1120px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+        }
+        .anova-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 2.5rem;
+            border-top: 5px solid #1e3a5f;
+        }
+        .anova-card.three-way {
+            border-top-color: #27ae60;
+        }
+        .anova-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.2rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        .anova-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        .anova-table th, .anova-table td {
+            padding: 10px 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .anova-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .sig-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .sig-yes { background: #dcfce7; color: #166534; }
+        .sig-no { background: #f1f5f9; color: #475569; }
+        .btn-print-report {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .btn-print-report:hover {
+            background-color: #152a45;
+        }
+        @media print {
+            header, footer, .no-print, textarea, input, select, button {
+                display: none !important;
+            }
+            .anova-card {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="research.html">العودة لمسار البحث العلمي</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <section class="course-page-header no-print">
+        <span class="tag">أدوات التحليل الإحصائي المتقدم</span>
+        <h1>تحليل التباين العاملي (Two-Way & Three-Way Factorial ANOVA)</h1>
+        <p>تحليل التجارب العاملية ذات العاملين (A × B) والثلاثة عوامل (A × B × C) مع حساب التداخلات وقيم الاحتمالية (P-value) الدقيقة.</p>
+    </section>
+
+    <main class="anova-wrapper" dir="ltr" style="text-align: left;">
+        <!-- 1. Two-Way Factorial ANOVA (A x B) -->
+        <div class="anova-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <span class="tag" style="background: #e0f2fe; color: #0369a1;">2-Factor Experimental Design (CRD)</span>
+                    <h2 style="color: #1e3a5f; margin-top: 0.4rem;">1. Two-Way Factorial ANOVA (Factor A &times; Factor B)</h2>
+                </div>
+                <button type="button" onclick="window.print()" class="btn-print-report no-print">🖨️ Print / Save PDF Report</button>
+            </div>
+            <p style="color: #475569; margin: 0.8rem 0 1.2rem;">Enter balanced replicate data for each combination of Factor A and Factor B. Format per line: <code>A_level, B_level : val1, val2, val3, ...</code></p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group">
+                    <label>Factor A Name:</label>
+                    <input type="text" id="f2NameA" value="Protein Level (A)">
+                </div>
+                <div class="form-group">
+                    <label>Factor B Name:</label>
+                    <input type="text" id="f2NameB" value="Feed Form (B)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Data Matrix (Default example: 3 levels of A &times; 2 levels of B &times; 4 replicates):</label>
+                <textarea id="twoWayData" rows="7" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: monospace; font-size: 0.95rem;">A1, B1 : 2380, 2410, 2390, 2400
+A1, B2 : 2490, 2520, 2500, 2510
+A2, B1 : 2510, 2540, 2520, 2530
+A2, B2 : 2650, 2680, 2660, 2670
+A3, B1 : 2550, 2580, 2560, 2570
+A3, B2 : 2740, 2780, 2750, 2770</textarea>
+            </div>
+
+            <button type="button" onclick="runTwoWayAnova()" class="btn-calc">Run Two-Way Factorial ANOVA</button>
+
+            <div id="twoWayOutput" style="display: none; margin-top: 1.5rem;">
+                <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">ANOVA Summary Table (Two-Way Factorial)</h3>
+                <div style="overflow-x: auto;">
+                    <table class="anova-table" id="twoWayTable"></table>
+                </div>
+                <div id="twoWayMeansBox" style="background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 1rem; font-size: 0.92rem; line-height: 1.7;"></div>
+            </div>
+        </div>
+
+        <!-- 2. Three-Way Factorial ANOVA (A x B x C) -->
+        <div class="anova-card three-way">
+            <span class="tag" style="background: #dcfce7; color: #166534;">3-Factor Experimental Design (CRD)</span>
+            <h2 style="color: #1e3a5f; margin-top: 0.4rem;">2. Three-Way Factorial ANOVA (Factor A &times; Factor B &times; Factor C)</h2>
+            <p style="color: #475569; margin: 0.8rem 0 1.2rem;">Enter balanced replicate data for every combination of A, B, and C. Format per line: <code>A_level, B_level, C_level : val1, val2, val3, ...</code></p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group">
+                    <label>Factor A Name:</label>
+                    <input type="text" id="f3NameA" value="Strain (A)">
+                </div>
+                <div class="form-group">
+                    <label>Factor B Name:</label>
+                    <input type="text" id="f3NameB" value="Diet (B)">
+                </div>
+                <div class="form-group">
+                    <label>Factor C Name:</label>
+                    <input type="text" id="f3NameC" value="Lighting (C)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Data Matrix (Default example: 2 &times; 2 &times; 2 Factorial with 3 replicates = 24 obs):</label>
+                <textarea id="threeWayData" rows="9" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: monospace; font-size: 0.92rem;">A1, B1, C1 : 2410, 2430, 2420
+A1, B1, C2 : 2480, 2500, 2490
+A1, B2, C1 : 2530, 2560, 2545
+A1, B2, C2 : 2610, 2640, 2625
+A2, B1, C1 : 2450, 2470, 2460
+A2, B1, C2 : 2520, 2550, 2535
+A2, B2, C1 : 2590, 2610, 2600
+A2, B2, C2 : 2710, 2740, 2725</textarea>
+            </div>
+
+            <button type="button" onclick="runThreeWayAnova()" class="btn-calc btn-green">Run Three-Way Factorial ANOVA</button>
+
+            <div id="threeWayOutput" style="display: none; margin-top: 1.5rem;">
+                <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">ANOVA Summary Table (Three-Way Factorial)</h3>
+                <div style="overflow-x: auto;">
+                    <table class="anova-table" id="threeWayTable"></table>
+                </div>
+                <div id="threeWayMeansBox" style="background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 1rem; font-size: 0.92rem; line-height: 1.7;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Exact F-distribution P-value calculation using Regularized Incomplete Beta Function
+        function logGamma(z) {
+            const c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+                -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+            let x = z, y = z;
+            let tmp = x + 5.5;
+            tmp -= (x + 0.5) * Math.log(tmp);
+            let ser = 1.000000000190015;
+            for (let j = 0; j <= 5; j++) ser += c[j] / ++y;
+            return -tmp + Math.log(2.5066282746310005 * ser / x);
+        }
+
+        function betacf(a, b, x) {
+            const MAXIT = 100, EPS = 3e-7, FPMIN = 1e-30;
+            let qab = a + b, qap = a + 1, qam = a - 1;
+            let c = 1, d = 1 - qab * x / qap;
+            if (Math.abs(d) < FPMIN) d = FPMIN;
+            d = 1 / d;
+            let h = d;
+            for (let m = 1; m <= MAXIT; m++) {
+                let m2 = 2 * m;
+                let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+                d = 1 + aa * d;
+                if (Math.abs(d) < FPMIN) d = FPMIN;
+                c = 1 + aa / c;
+                if (Math.abs(c) < FPMIN) c = FPMIN;
+                d = 1 / d;
+                h *= d * c;
+                aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+                d = 1 + aa * d;
+                if (Math.abs(d) < FPMIN) d = FPMIN;
+                c = 1 + aa / c;
+                if (Math.abs(c) < FPMIN) c = FPMIN;
+                d = 1 / d;
+                let del = d * c;
+                h *= del;
+                if (Math.abs(del - 1.0) < EPS) break;
+            }
+            return h;
+        }
+
+        function betai(a, b, x) {
+            if (x < 0 || x > 1) return 0;
+            if (x === 0 || x === 1) return x;
+            let bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+            if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+            else return 1 - bt * betacf(b, a, 1 - x) / b;
+        }
+
+        function fPValue(F, df1, df2) {
+            if (F <= 0 || df1 <= 0 || df2 <= 0) return 1.0;
+            const x = df2 / (df2 + df1 * F);
+            return betai(df2 / 2, df1 / 2, x);
+        }
+
+        function formatP(p) {
+            if (p < 0.0001) return '< 0.0001 <span class="sig-badge sig-yes">** (Highly Sig.)</span>';
+            if (p < 0.01) return p.toFixed(4) + ' <span class="sig-badge sig-yes">** (p < 0.01)</span>';
+            if (p < 0.05) return p.toFixed(4) + ' <span class="sig-badge sig-yes">* (p < 0.05)</span>';
+            return p.toFixed(4) + ' <span class="sig-badge sig-no">NS</span>';
+        }
+
+        // Two-Way Factorial ANOVA
+        function runTwoWayAnova() {
+            const rawLines = document.getElementById('twoWayData').value.trim().split('\n').filter(l => l.trim() !== '');
+            const nameA = document.getElementById('f2NameA').value.trim() || 'Factor A';
+            const nameB = document.getElementById('f2NameB').value.trim() || 'Factor B';
+
+            const cells = {};
+            const levelsA = new Set();
+            const levelsB = new Set();
+            let allVals = [];
+
+            for (let line of rawLines) {
+                const parts = line.split(':');
+                if (parts.length !== 2) { alert('Format error in line: ' + line); return; }
+                const factors = parts[0].split(',').map(s => s.trim());
+                if (factors.length !== 2) { alert('Specify 2 factor levels before colon in: ' + line); return; }
+                const vals = parts[1].split(/[\s,;]+/).map(Number).filter(v => !isNaN(v));
+                if (vals.length < 2) { alert('Need at least 2 replicates per cell in: ' + line); return; }
+
+                const [a, b] = factors;
+                levelsA.add(a);
+                levelsB.add(b);
+                cells[a + '||' + b] = vals;
+                allVals = allVals.concat(vals);
+            }
+
+            const arrA = Array.from(levelsA);
+            const arrB = Array.from(levelsB);
+            const aCount = arrA.length;
+            const bCount = arrB.length;
+            const rCount = cells[arrA[0] + '||' + arrB[0]].length;
+
+            // Check balanced design
+            for (let a of arrA) {
+                for (let b of arrB) {
+                    const c = cells[a + '||' + b];
+                    if (!c || c.length !== rCount) {
+                        alert('Design must be balanced: all A × B cells must exist and have equal replicates (' + rCount + ').');
+                        return;
+                    }
+                }
+            }
+
+            const N = allVals.length;
+            const grandMean = allVals.reduce((s, v) => s + v, 0) / N;
+
+            // Main means
+            const meanA = {}, meanB = {}, meanAB = {};
+            arrA.forEach(a => {
+                let sum = 0;
+                arrB.forEach(b => sum += cells[a + '||' + b].reduce((s, v) => s + v, 0));
+                meanA[a] = sum / (bCount * rCount);
+            });
+            arrB.forEach(b => {
+                let sum = 0;
+                arrA.forEach(a => sum += cells[a + '||' + b].reduce((s, v) => s + v, 0));
+                meanB[b] = sum / (aCount * rCount);
+            });
+            arrA.forEach(a => {
+                arrB.forEach(b => {
+                    const c = cells[a + '||' + b];
+                    meanAB[a + '||' + b] = c.reduce((s, v) => s + v, 0) / rCount;
+                });
+            });
+
+            // Sum of Squares
+            let ssTotal = allVals.reduce((acc, v) => acc + Math.pow(v - grandMean, 2), 0);
+            let ssA = bCount * rCount * arrA.reduce((acc, a) => acc + Math.pow(meanA[a] - grandMean, 2), 0);
+            let ssB = aCount * rCount * arrB.reduce((acc, b) => acc + Math.pow(meanB[b] - grandMean, 2), 0);
+
+            let ssCells = 0;
+            arrA.forEach(a => {
+                arrB.forEach(b => {
+                    ssCells += rCount * Math.pow(meanAB[a + '||' + b] - grandMean, 2);
+                });
+            });
+            let ssAB = Math.max(0, ssCells - ssA - ssB);
+            let ssError = Math.max(0, ssTotal - ssCells);
+
+            const dfA = aCount - 1;
+            const dfB = bCount - 1;
+            const dfAB = dfA * dfB;
+            const dfError = N - (aCount * bCount);
+            const dfTotal = N - 1;
+
+            const msA = ssA / dfA;
+            const msB = ssB / dfB;
+            const msAB = ssAB / dfAB;
+            const msError = ssError / dfError;
+
+            const fA = msA / msError;
+            const fB = msB / msError;
+            const fAB = msAB / msError;
+
+            const pA = fPValue(fA, dfA, dfError);
+            const pB = fPValue(fB, dfB, dfError);
+            const pAB = fPValue(fAB, dfAB, dfError);
+
+            const cv = (Math.sqrt(msError) / Math.abs(grandMean)) * 100;
+            const semAB = Math.sqrt(msError / rCount);
+
+            const tableHtml = `
+                <thead>
+                    <tr>
+                        <th>Source of Variation (S.O.V)</th>
+                        <th>df</th>
+                        <th>Sum of Squares (SS)</th>
+                        <th>Mean Square (MS)</th>
+                        <th>F-Value</th>
+                        <th>P-Value & Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>${nameA}</strong></td>
+                        <td>${dfA}</td>
+                        <td>${ssA.toFixed(2)}</td>
+                        <td>${msA.toFixed(2)}</td>
+                        <td><strong>${fA.toFixed(3)}</strong></td>
+                        <td>${formatP(pA)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>${nameB}</strong></td>
+                        <td>${dfB}</td>
+                        <td>${ssB.toFixed(2)}</td>
+                        <td>${msB.toFixed(2)}</td>
+                        <td><strong>${fB.toFixed(3)}</strong></td>
+                        <td>${formatP(pB)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interaction (${nameA} &times; ${nameB})</strong></td>
+                        <td>${dfAB}</td>
+                        <td>${ssAB.toFixed(2)}</td>
+                        <td>${msAB.toFixed(2)}</td>
+                        <td><strong>${fAB.toFixed(3)}</strong></td>
+                        <td>${formatP(pAB)}</td>
+                    </tr>
+                    <tr>
+                        <td>Experimental Error</td>
+                        <td>${dfError}</td>
+                        <td>${ssError.toFixed(2)}</td>
+                        <td>${msError.toFixed(2)}</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr style="background:#e2e8f0; font-weight:bold;">
+                        <td>Total</td>
+                        <td>${dfTotal}</td>
+                        <td>${ssTotal.toFixed(2)}</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>CV = ${cv.toFixed(2)}% | Cell SEM = ${semAB.toFixed(2)}</td>
+                    </tr>
+                </tbody>
+            `;
+            document.getElementById('twoWayTable').innerHTML = tableHtml;
+
+            const summaryA = arrA.map(a => `${a}: <strong>${meanA[a].toFixed(2)}</strong>`).join(' | ');
+            const summaryB = arrB.map(b => `${b}: <strong>${meanB[b].toFixed(2)}</strong>`).join(' | ');
+            document.getElementById('twoWayMeansBox').innerHTML = `
+                <strong>Main Effect Means (${nameA}):</strong> ${summaryA}<br>
+                <strong>Main Effect Means (${nameB}):</strong> ${summaryB}<br>
+                <strong>Grand Mean:</strong> ${grandMean.toFixed(2)} (N = ${N}, Replicates r = ${rCount})
+            `;
+            document.getElementById('twoWayOutput').style.display = 'block';
+        }
+
+        // Three-Way Factorial ANOVA
+        function runThreeWayAnova() {
+            const rawLines = document.getElementById('threeWayData').value.trim().split('\n').filter(l => l.trim() !== '');
+            const nameA = document.getElementById('f3NameA').value.trim() || 'Factor A';
+            const nameB = document.getElementById('f3NameB').value.trim() || 'Factor B';
+            const nameC = document.getElementById('f3NameC').value.trim() || 'Factor C';
+
+            const cells = {};
+            const levelsA = new Set(), levelsB = new Set(), levelsC = new Set();
+            let allVals = [];
+
+            for (let line of rawLines) {
+                const parts = line.split(':');
+                if (parts.length !== 2) { alert('Format error in line: ' + line); return; }
+                const factors = parts[0].split(',').map(s => s.trim());
+                if (factors.length !== 3) { alert('Specify 3 factor levels before colon in: ' + line); return; }
+                const vals = parts[1].split(/[\s,;]+/).map(Number).filter(v => !isNaN(v));
+                if (vals.length < 2) { alert('Need at least 2 replicates per cell in: ' + line); return; }
+
+                const [a, b, c] = factors;
+                levelsA.add(a); levelsB.add(b); levelsC.add(c);
+                cells[`${a}||${b}||${c}`] = vals;
+                allVals = allVals.concat(vals);
+            }
+
+            const arrA = Array.from(levelsA), arrB = Array.from(levelsB), arrC = Array.from(levelsC);
+            const aLen = arrA.length, bLen = arrB.length, cLen = arrC.length;
+            const rLen = cells[`${arrA[0]}||${arrB[0]}||${arrC[0]}`].length;
+
+            for (let a of arrA) {
+                for (let b of arrB) {
+                    for (let c of arrC) {
+                        const cell = cells[`${a}||${b}||${c}`];
+                        if (!cell || cell.length !== rLen) {
+                            alert('Design must be balanced: all A × B × C combinations must exist with equal replicates (' + rLen + ').');
+                            return;
+                        }
+                    }
+                }
+            }
+
+            const N = allVals.length;
+            const grandMean = allVals.reduce((s, v) => s + v, 0) / N;
+
+            const mA = {}, mB = {}, mC = {}, mAB = {}, mAC = {}, mBC = {}, mABC = {};
+            arrA.forEach(a => {
+                let s = 0;
+                arrB.forEach(b => arrC.forEach(c => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0)));
+                mA[a] = s / (bLen * cLen * rLen);
+            });
+            arrB.forEach(b => {
+                let s = 0;
+                arrA.forEach(a => arrC.forEach(c => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0)));
+                mB[b] = s / (aLen * cLen * rLen);
+            });
+            arrC.forEach(c => {
+                let s = 0;
+                arrA.forEach(a => arrB.forEach(b => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0)));
+                mC[c] = s / (aLen * bLen * rLen);
+            });
+
+            arrA.forEach(a => arrB.forEach(b => {
+                let s = 0;
+                arrC.forEach(c => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0));
+                mAB[`${a}||${b}`] = s / (cLen * rLen);
+            }));
+            arrA.forEach(a => arrC.forEach(c => {
+                let s = 0;
+                arrB.forEach(b => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0));
+                mAC[`${a}||${c}`] = s / (bLen * rLen);
+            }));
+            arrB.forEach(b => arrC.forEach(c => {
+                let s = 0;
+                arrA.forEach(a => s += cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0));
+                mBC[`${b}||${c}`] = s / (aLen * rLen);
+            }));
+
+            let ssCells = 0;
+            arrA.forEach(a => arrB.forEach(b => arrC.forEach(c => {
+                const meanCell = cells[`${a}||${b}||${c}`].reduce((x, y) => x + y, 0) / rLen;
+                mABC[`${a}||${b}||${c}`] = meanCell;
+                ssCells += rLen * Math.pow(meanCell - grandMean, 2);
+            })));
+
+            const ssTotal = allVals.reduce((acc, v) => acc + Math.pow(v - grandMean, 2), 0);
+            const ssA = bLen * cLen * rLen * arrA.reduce((acc, a) => acc + Math.pow(mA[a] - grandMean, 2), 0);
+            const ssB = aLen * cLen * rLen * arrB.reduce((acc, b) => acc + Math.pow(mB[b] - grandMean, 2), 0);
+            const ssC = aLen * bLen * rLen * arrC.reduce((acc, c) => acc + Math.pow(mC[c] - grandMean, 2), 0);
+
+            let ssAB_sub = 0;
+            arrA.forEach(a => arrB.forEach(b => ssAB_sub += cLen * rLen * Math.pow(mAB[`${a}||${b}`] - grandMean, 2)));
+            const ssAB = Math.max(0, ssAB_sub - ssA - ssB);
+
+            let ssAC_sub = 0;
+            arrA.forEach(a => arrC.forEach(c => ssAC_sub += bLen * rLen * Math.pow(mAC[`${a}||${c}`] - grandMean, 2)));
+            const ssAC = Math.max(0, ssAC_sub - ssA - ssC);
+
+            let ssBC_sub = 0;
+            arrB.forEach(b => arrC.forEach(c => ssBC_sub += aLen * rLen * Math.pow(mBC[`${b}||${c}`] - grandMean, 2)));
+            const ssBC = Math.max(0, ssBC_sub - ssB - ssC);
+
+            const ssABC = Math.max(0, ssCells - ssA - ssB - ssC - ssAB - ssAC - ssBC);
+            const ssError = Math.max(0, ssTotal - ssCells);
+
+            const dfA = aLen - 1, dfB = bLen - 1, dfC = cLen - 1;
+            const dfAB = dfA * dfB, dfAC = dfA * dfC, dfBC = dfB * dfC;
+            const dfABC = dfA * dfB * dfC;
+            const dfError = N - (aLen * bLen * cLen);
+            const dfTotal = N - 1;
+
+            const msError = ssError / dfError;
+            const rows = [
+                { label: nameA, df: dfA, ss: ssA },
+                { label: nameB, df: dfB, ss: ssB },
+                { label: nameC, df: dfC, ss: ssC },
+                { label: `${nameA} &times; ${nameB}`, df: dfAB, ss: ssAB },
+                { label: `${nameA} &times; ${nameC}`, df: dfAC, ss: ssAC },
+                { label: `${nameB} &times; ${nameC}`, df: dfBC, ss: ssBC },
+                { label: `${nameA} &times; ${nameB} &times; ${nameC}`, df: dfABC, ss: ssABC }
+            ];
+
+            let bodyHtml = '';
+            rows.forEach(r => {
+                const ms = r.ss / r.df;
+                const f = ms / msError;
+                const p = fPValue(f, r.df, dfError);
+                bodyHtml += `
+                    <tr>
+                        <td><strong>${r.label}</strong></td>
+                        <td>${r.df}</td>
+                        <td>${r.ss.toFixed(2)}</td>
+                        <td>${ms.toFixed(2)}</td>
+                        <td><strong>${f.toFixed(3)}</strong></td>
+                        <td>${formatP(p)}</td>
+                    </tr>
+                `;
+            });
+
+            const cv = (Math.sqrt(msError) / Math.abs(grandMean)) * 100;
+            const semCell = Math.sqrt(msError / rLen);
+
+            document.getElementById('threeWayTable').innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Source of Variation (S.O.V)</th>
+                        <th>df</th>
+                        <th>Sum of Squares (SS)</th>
+                        <th>Mean Square (MS)</th>
+                        <th>F-Value</th>
+                        <th>P-Value & Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bodyHtml}
+                    <tr>
+                        <td>Experimental Error</td>
+                        <td>${dfError}</td>
+                        <td>${ssError.toFixed(2)}</td>
+                        <td>${msError.toFixed(2)}</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr style="background:#e2e8f0; font-weight:bold;">
+                        <td>Total</td>
+                        <td>${dfTotal}</td>
+                        <td>${ssTotal.toFixed(2)}</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>CV = ${cv.toFixed(2)}% | Cell SEM = ${semCell.toFixed(2)}</td>
+                    </tr>
+                </tbody>
+            `;
+
+            const sumA = arrA.map(a => `${a}: <strong>${mA[a].toFixed(2)}</strong>`).join(' | ');
+            const sumB = arrB.map(b => `${b}: <strong>${mB[b].toFixed(2)}</strong>`).join(' | ');
+            const sumC = arrC.map(c => `${c}: <strong>${mC[c].toFixed(2)}</strong>`).join(' | ');
+            document.getElementById('threeWayMeansBox').innerHTML = `
+                <strong>Main Means (${nameA}):</strong> ${sumA}<br>
+                <strong>Main Means (${nameB}):</strong> ${sumB}<br>
+                <strong>Main Means (${nameC}):</strong> ${sumC}<br>
+                <strong>Grand Mean:</strong> ${grandMean.toFixed(2)} (Total N = ${N}, Replicates r = ${rLen})
+            `;
+            document.getElementById('threeWayOutput').style.display = 'block';
+        }
+    </script>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
