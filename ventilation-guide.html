@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل وجداول التهوية والحرارة القياسية | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1050px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.75rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #27ae60;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #219150;
+        }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #1e3a5f;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 12px 10px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        table.eng-table tbody tr:hover {
+            background-color: #eef6ff;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .rule-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #27ae60;
+            padding: 1.25rem;
+            border-radius: 8px;
+        }
+        .rule-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        .rule-card p {
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="poultry.html">العودة لمسار دجاج اللحم</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">حقيبة تدريبية مرجعية — الدرس 01</span>
+                <h1>جداول التهوية ودرجات الحرارة القياسية لحضائر دجاج اللحم</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — هندسة بيئة الدواجن وتصميم آلات الإنتاج الحيواني</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <!-- القسم الأول: جدول درجات الحرارة والرطوبة -->
+        <div class="section-block">
+            <h2>1. جدول درجات الحرارة والرطوبة النسبية القياسية حسب العمر</h2>
+            <p class="desc">يمثل هذا الجدول القيم المرجعية لدرجة حرارة الحضيرة (عند مستوى الطيور) والرطوبة النسبية المثلى خلال أسابيع التربية لضمان التوازن الحراري وتحقيق أفضل معامل تحويل غذائي (FCR).</p>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>العمر (يوم)</th>
+                            <th>الأسبوع</th>
+                            <th>درجة الحرارة المستهدفة (°C)</th>
+                            <th>الرطوبة النسبية المثلى (%)</th>
+                            <th>سرعة الهواء عند مستوى الطير (<span class="unit-ltr" style="color:#fff;">m/s</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1 – 3</td>
+                            <td>الأول</td>
+                            <td>32.0 – 33.0</td>
+                            <td>60 – 70%</td>
+                            <td><span class="unit-ltr">&lt; 0.15</span></td>
+                        </tr>
+                        <tr>
+                            <td>4 – 7</td>
+                            <td>الأول</td>
+                            <td>30.0 – 31.0</td>
+                            <td>60 – 65%</td>
+                            <td><span class="unit-ltr">&lt; 0.15</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 – 14</td>
+                            <td>الثاني</td>
+                            <td>28.0 – 29.0</td>
+                            <td>55 – 65%</td>
+                            <td><span class="unit-ltr">0.15 – 0.30</span></td>
+                        </tr>
+                        <tr>
+                            <td>15 – 21</td>
+                            <td>الثالث</td>
+                            <td>25.5 – 27.0</td>
+                            <td>55 – 65%</td>
+                            <td><span class="unit-ltr">0.30 – 0.60</span></td>
+                        </tr>
+                        <tr>
+                            <td>22 – 28</td>
+                            <td>الرابع</td>
+                            <td>23.0 – 24.5</td>
+                            <td>50 – 60%</td>
+                            <td><span class="unit-ltr">0.80 – 1.20</span></td>
+                        </tr>
+                        <tr>
+                            <td>29 – 35</td>
+                            <td>الخامس</td>
+                            <td>21.0 – 22.5</td>
+                            <td>50 – 60%</td>
+                            <td><span class="unit-ltr">1.50 – 2.20</span></td>
+                        </tr>
+                        <tr>
+                            <td>36 – التسويق</td>
+                            <td>السادس</td>
+                            <td>19.0 – 20.5</td>
+                            <td>50 – 60%</td>
+                            <td><span class="unit-ltr">2.00 – 2.80</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: جدول معدلات التهوية -->
+        <div class="section-block">
+            <h2>2. معدلات التهوية الدنيا والانتقالية والقصوى لكل طير</h2>
+            <p class="desc">تُحسب سعة التهوية بناءً على متوسط الوزن الحي للقطيع لضمان تجديد الأكسجين والتخلص من الأمونيا (<span class="unit-ltr">NH<sub>3</sub> &lt; 20 ppm</span>) وثاني أكسيد الكربون (<span class="unit-ltr">CO<sub>2</sub> &lt; 3000 ppm</span>).</p>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>متوسط وزن الطير (كغم)</th>
+                            <th>التهوية الدنيا شتاءً (<span class="unit-ltr" style="color:#fff;">m<sup>3</sup>/h / bird</span>)</th>
+                            <th>التهوية الانتقالية (<span class="unit-ltr" style="color:#fff;">m<sup>3</sup>/h / bird</span>)</th>
+                            <th>التهوية القصوى صيفاً (<span class="unit-ltr" style="color:#fff;">m<sup>3</sup>/h / bird</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0.05 (عمر يوم)</td>
+                            <td>0.08</td>
+                            <td>0.25</td>
+                            <td>0.50</td>
+                        </tr>
+                        <tr>
+                            <td>0.20 (أسبوع 1)</td>
+                            <td>0.22</td>
+                            <td>0.80</td>
+                            <td>1.60</td>
+                        </tr>
+                        <tr>
+                            <td>0.50 (أسبوع 2)</td>
+                            <td>0.45</td>
+                            <td>1.80</td>
+                            <td>3.60</td>
+                        </tr>
+                        <tr>
+                            <td>1.00 (أسبوع 3)</td>
+                            <td>0.75</td>
+                            <td>3.50</td>
+                            <td>7.00</td>
+                        </tr>
+                        <tr>
+                            <td>1.50 (أسبوع 4)</td>
+                            <td>1.05</td>
+                            <td>5.20</td>
+                            <td>10.50</td>
+                        </tr>
+                        <tr>
+                            <td>2.00 (أسبوع 5)</td>
+                            <td>1.40</td>
+                            <td>7.00</td>
+                            <td>14.00</td>
+                        </tr>
+                        <tr>
+                            <td>2.50 (أسبوع 6)</td>
+                            <td>1.75</td>
+                            <td>8.75</td>
+                            <td>17.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: المعادلات الهندسية للتصميم -->
+        <div class="section-block">
+            <h2>3. الثوابت والمعادلات الهندسية لتصميم منظومة التهوية والتبريد</h2>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>سعة التهوية القصوى (Tunnel Ventilation)</h4>
+                    <p>تُحسب على أساس <span class="unit-ltr">6.5 – 7.5 m<sup>3</sup>/h</span> لكل <span class="unit-ltr">1 kg</span> من الكتلة الحية الإجمالية في الحظيرة عند أقصى وزن تسويقي.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>مساحة ألواح التبريد التبخيري (Cooling Pads)</h4>
+                    <p>تُحسب بقسمة معدل التدفق الكلي (<span class="unit-ltr">m<sup>3</sup>/s</span>) على سرعة مرور الهواء المثالية عبر الألواح السليلوزية (<span class="unit-ltr">1.75 – 1.85 m/s</span> للألواح بسمك <span class="unit-ltr">15 cm</span>).</p>
+                </div>
+                <div class="rule-card">
+                    <h4>الضغط الاستاتيكي التشغيلي (Static Pressure)</h4>
+                    <p>يجب الحفاظ على فرق ضغط يتراوح بين <span class="unit-ltr">15 – 25 Pa</span> لضمان اندفاع الهواء الداخل نحو سقف الحظيرة وامتزاجه بالهواء الدافئ قبل هبوطه على الطيور.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
