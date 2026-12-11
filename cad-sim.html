@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>التصميم الهندسي والمحاكاة | أ.د. أسعد يوسف خضير</title>
+    <title>مسار التصميم الهندسي CAD والمحاكاة | أ.د. أسعد يوسف خضير</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,19 +23,18 @@
 
     <section class="course-page-header">
         <span class="tag">المسار التدريبي الثاني</span>
-        <h1>التصميم الهندسي السحابي والمحاكاة الرقمية (CAD & CAE)</h1>
-        <p>النمذجة ثلاثية الأبعاد باستخدام Onshape و Fusion، والتحليل الهندسي والمحاكاة الفيزيائية عبر منصة SimScale.</p>
+        <h1>التصميم الهندسي ثلاثي الأبعاد (CAD) والمحاكاة (FEA)</h1>
+        <p>النمذجة البارامترية للأجزاء والتجميعات الميكانيكية، وتحليل الإجهادات والانفعالات وأنظمة نقل الحركة.</p>
     </section>
 
     <section class="lessons-container">
-        <!-- الدرس الأول -->
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 01</span>
-                <h3>النمذجة الهندسية ثلاثية الأبعاد عبر Onshape و Fusion</h3>
-                <p>أساسيات الرسم البارامتري (Parametric Modeling)، بناء الأجزاء الميكانيكية، وتجميع المنظومات الهندسية سحابياً.</p>
+                <h3>أساسيات النمذجة البارامترية (Parametric CAD) وبروتوكول المحاكاة (FEA)</h3>
+                <p>بناء شجرة التصميم المقيدة، اختيار المواد الهندسية، إعداد شروط التثبيت والأحمال، والتحقق من معامل الأمان والتوافقات.</p>
                 <div class="lesson-actions">
-                 <a href="cad-guide.html" class="btn-pdf">📄 عرض وتحميل دليل النمذجة الهندسية (PDF)</a>   
+                    <a href="cad-guide.html" class="btn-pdf">📄 عرض وتحميل دليل النمذجة الهندسية (PDF)</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -43,14 +42,13 @@
             </div>
         </div>
 
-        <!-- الدرس الثاني -->
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 02</span>
-                <h3>المحاكاة الهندسية وتحليل الإجهادات والموائع (SimScale)</h3>
-                <p>تطبيقات تحليل العناصر المحدودة (FEA) وديناميكا الموائع الحسابية (CFD) لمحاكاة التهوية في حظائر الدواجن وأداء الآلات.</p>
+                <h3>التحقق التحليلي من الإجهادات، الهياكل الحاملة، وأنظمة نقل الحركة</h3>
+                <p>حساب إجهادات فون ميزس للأعمدة، سهم الانحناء للعتبات الحاملة، وتصميم مجموعات البكرات والسيور والتروس قبل التجميع.</p>
                 <div class="lesson-actions">
-                    <a href="#" class="btn-pdf">📄 تحميل حقيبة المحاكاة (PDF)</a>
+                    <a href="#calculators" class="btn-pdf" style="background-color: #27ae60;">⚙️ الانتقال إلى الحاسبات الهندسية للتصميم والمحاكاة</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -58,6 +56,275 @@
             </div>
         </div>
     </section>
+
+    <!-- Engineering Calculators for CAD & Mechanical Simulation (English LTR) -->
+    <section id="calculators" class="calc-section" dir="ltr" style="text-align: left;">
+        <div class="calc-container">
+            <div class="calc-header">
+                <span class="tag">CAD & FEA Analytical Verification Tools</span>
+                <h2>Mechanical Design & Structural Simulation Calculators</h2>
+                <p>Analytical engineering calculators for verifying shaft stresses, structural beams, belt drives, and gear trains.</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- 1. Shaft Stress & Von Mises Factor of Safety Calculator -->
+                <div class="calc-card">
+                    <h3>🔩 1. Shaft Stress & Von Mises FOS (FEA Check)</h3>
+                    <div class="form-group">
+                        <label>Transmitted Power (kW):</label>
+                        <input type="number" id="shaftPower" value="15" min="0.5" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Rotational Speed (RPM):</label>
+                        <input type="number" id="shaftRpm" value="1450" min="10" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Bending Moment on Shaft - M (N·m):</label>
+                        <input type="number" id="shaftMoment" value="180" min="0" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Solid Shaft Diameter - d (mm):</label>
+                        <input type="number" id="shaftDia" value="40" min="10" step="2">
+                    </div>
+                    <div class="form-group">
+                        <label>Shaft Material (Yield Strength):</label>
+                        <select id="shaftYield" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+                            <option value="250">ASTM A36 / S235 Carbon Steel (250 MPa)</option>
+                            <option value="355">AISI 1045 Medium Carbon Steel (355 MPa)</option>
+                            <option value="655">AISI 4140 Alloy Steel (655 MPa)</option>
+                            <option value="215">AISI 304 Stainless Steel (215 MPa)</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="calculateShaft()" class="btn-calc">Verify Shaft Stress & FOS</button>
+
+                    <div id="shaftResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Transmitted Torque (T):</strong> <span id="resTorque"></span> N·m</p>
+                        <p>🔹 <strong>Max Bending Stress (&sigma;<sub>b</sub>):</strong> <span id="resBendStress"></span> MPa</p>
+                        <p>🔹 <strong>Max Torsional Shear (&tau;):</strong> <span id="resShearStress"></span> MPa</p>
+                        <p>🔹 <strong>Von Mises Equivalent Stress (&sigma;<sub>vm</sub>):</strong> <span id="resVonMises"></span> MPa</p>
+                        <p>🔹 <strong>Factor of Safety (FOS):</strong> <span id="resFos"></span> <span id="resFosStatus"></span></p>
+                    </div>
+                </div>
+
+                <!-- 2. Structural Beam Deflection & Bending Calculator -->
+                <div class="calc-card">
+                    <h3>🏗️ 2. Structural Beam Deflection (FEA Check)</h3>
+                    <div class="form-group">
+                        <label>Load Configuration:</label>
+                        <select id="beamType" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+                            <option value="simply_center">Simply Supported — Center Point Load (F)</option>
+                            <option value="simply_udl">Simply Supported — Total Uniform Load (W)</option>
+                            <option value="cantilever_end">Cantilever Beam — End Point Load (F)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Applied Force / Load (N):</label>
+                        <input type="number" id="beamLoad" value="5000" min="50" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Beam Span Length - L (mm):</label>
+                        <input type="number" id="beamSpan" value="2000" min="100" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Rectangular Hollow Section (W × H × t mm):</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                            <input type="number" id="secB" value="60" min="20" placeholder="W (mm)">
+                            <input type="number" id="secH" value="100" min="20" placeholder="H (mm)">
+                            <input type="number" id="secT" value="4" min="1" placeholder="t (mm)">
+                        </div>
+                    </div>
+                    <button type="button" onclick="calculateBeam()" class="btn-calc">Calculate Deflection & Stress</button>
+
+                    <div id="beamResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Moment of Inertia (I<sub>x</sub>):</strong> <span id="resInertia"></span> cm<sup>4</sup></p>
+                        <p>🔹 <strong>Max Bending Stress (&sigma;<sub>max</sub>):</strong> <span id="resBeamStress"></span> MPa</p>
+                        <p>🔹 <strong>Max Vertical Deflection (&delta;<sub>max</sub>):</strong> <span id="resDeflection"></span> mm</p>
+                        <p>🔹 <strong>Span-to-Deflection Ratio (L/&delta;):</strong> <span id="resDefRatio"></span> (Limit &ge; 300)</p>
+                    </div>
+                </div>
+
+                <!-- 3. V-Belt & Pulley Transmission Calculator -->
+                <div class="calc-card">
+                    <h3>🔄 3. V-Belt & Pulley Drive Design</h3>
+                    <div class="form-group">
+                        <label>Driver Pulley Pitch Diameter - d<sub>1</sub> (mm):</label>
+                        <input type="number" id="pulleyD1" value="140" min="50" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Driven Pulley Pitch Diameter - d<sub>2</sub> (mm):</label>
+                        <input type="number" id="pulleyD2" value="355" min="50" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Motor Speed - N<sub>1</sub> (RPM):</label>
+                        <input type="number" id="pulleyRpm" value="1450" min="100" step="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Center-to-Center Distance - C (mm):</label>
+                        <input type="number" id="pulleyCenter" value="600" min="150" step="25">
+                    </div>
+                    <button type="button" onclick="calculateBelt()" class="btn-calc btn-green">Calculate Belt Drive Specs</button>
+
+                    <div id="beltResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Speed Reduction Ratio (i):</strong> <span id="resBeltRatio"></span> : 1</p>
+                        <p>🔸 <strong>Driven Shaft Output Speed (N<sub>2</sub>):</strong> <span id="resDrivenRpm"></span> RPM</p>
+                        <p>🔸 <strong>Linear Belt Velocity (v):</strong> <span id="resBeltVel"></span> m/s (Optimal: 5–25 m/s)</p>
+                        <p>🔸 <strong>Required Belt Pitch Length (L<sub>p</sub>):</strong> <span id="resBeltLength"></span> mm</p>
+                        <p>🔸 <strong>Small Pulley Contact Arc (&theta;<sub>1</sub>):</strong> <span id="resWrapAngle"></span>° (Min &ge; 120°)</p>
+                    </div>
+                </div>
+
+                <!-- 4. Spur Gear Drive & Force Calculator -->
+                <div class="calc-card">
+                    <h3>⚙️ 4. Spur Gear Pair Geometry & Forces</h3>
+                    <div class="form-group">
+                        <label>Gear Module - m (mm) [Standard: 2, 2.5, 3, 4, 5]:</label>
+                        <input type="number" id="gearModule" value="3" min="1" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Pinion Teeth Number - Z<sub>1</sub>:</label>
+                        <input type="number" id="teethZ1" value="20" min="12" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Gear Teeth Number - Z<sub>2</sub>:</label>
+                        <input type="number" id="teethZ2" value="60" min="15" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Input Pinion Power (kW) & Speed (RPM):</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="number" id="gearPower" value="7.5" min="0.5" step="0.5" placeholder="kW">
+                            <input type="number" id="gearRpm" value="1450" min="50" step="50" placeholder="RPM">
+                        </div>
+                    </div>
+                    <button type="button" onclick="calculateGears()" class="btn-calc btn-green">Calculate Gear Geometry</button>
+
+                    <div id="gearResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Pitch Diameters (d<sub>1</sub> / d<sub>2</sub>):</strong> <span id="resPitchDia"></span> mm</p>
+                        <p>🔸 <strong>Exact Center Distance (a):</strong> <span id="resGearCenter"></span> mm</p>
+                        <p>🔸 <strong>Output Speed (N<sub>2</sub>) & Ratio:</strong> <span id="resGearOutRpm"></span> RPM (<span id="resGearRatio"></span>:1)</p>
+                        <p>🔸 <strong>Tangential Tooth Force (F<sub>t</sub>):</strong> <span id="resTangentialF"></span> N</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calculateShaft() {
+            const P = parseFloat(document.getElementById('shaftPower').value) || 15; // kW
+            const N = parseFloat(document.getElementById('shaftRpm').value) || 1450; // rpm
+            const M = parseFloat(document.getElementById('shaftMoment').value) || 180; // N.m
+            const dMm = parseFloat(document.getElementById('shaftDia').value) || 40; // mm
+            const sy = parseFloat(document.getElementById('shaftYield').value) || 250; // MPa
+
+            const d = dMm / 1000; // meters
+            const T = (9550 * P) / N; // N.m
+
+            // Bending stress sigma = 32*M / (pi * d^3) in Pa -> /1e6 for MPa
+            const sigmaB = (32 * M) / (Math.PI * Math.pow(d, 3)) / 1e6;
+            // Torsional shear tau = 16*T / (pi * d^3) in MPa
+            const tau = (16 * T) / (Math.PI * Math.pow(d, 3)) / 1e6;
+            // Von Mises stress = sqrt(sigmaB^2 + 3*tau^2)
+            const vonMises = Math.sqrt(Math.pow(sigmaB, 2) + 3 * Math.pow(tau, 2));
+            const fos = sy / vonMises;
+
+            let status = "(Safe for Dynamic Load >= 2.0)";
+            if (fos < 1.5) status = "(CRITICAL - Increase Diameter!)";
+            else if (fos < 2.0) status = "(Marginal - Safe for Static Only)";
+
+            document.getElementById('resTorque').innerText = T.toFixed(1);
+            document.getElementById('resBendStress').innerText = sigmaB.toFixed(1);
+            document.getElementById('resShearStress').innerText = tau.toFixed(1);
+            document.getElementById('resVonMises').innerText = vonMises.toFixed(1);
+            document.getElementById('resFos').innerText = fos.toFixed(2);
+            document.getElementById('resFosStatus').innerText = status;
+            document.getElementById('shaftResults').style.display = 'block';
+        }
+
+        function calculateBeam() {
+            const type = document.getElementById('beamType').value;
+            const F = parseFloat(document.getElementById('beamLoad').value) || 5000; // N
+            const L = parseFloat(document.getElementById('beamSpan').value) || 2000; // mm
+            const B = parseFloat(document.getElementById('secB').value) || 60; // mm
+            const H = parseFloat(document.getElementById('secH').value) || 100; // mm
+            const t = parseFloat(document.getElementById('secT').value) || 4; // mm
+            const E = 200000; // Steel Young's modulus in MPa (N/mm2)
+
+            const bi = Math.max(0, B - 2 * t);
+            const hi = Math.max(0, H - 2 * t);
+            // Moment of inertia I in mm^4
+            const I = (B * Math.pow(H, 3) - bi * Math.pow(hi, 3)) / 12;
+            const Icm4 = I / 10000;
+
+            let Mmax = 0; // N.mm
+            let delta = 0; // mm
+
+            if (type === 'simply_center') {
+                Mmax = (F * L) / 4;
+                delta = (F * Math.pow(L, 3)) / (48 * E * I);
+            } else if (type === 'simply_udl') {
+                Mmax = (F * L) / 8;
+                delta = (5 * F * Math.pow(L, 3)) / (384 * E * I);
+            } else if (type === 'cantilever_end') {
+                Mmax = F * L;
+                delta = (F * Math.pow(L, 3)) / (3 * E * I);
+            }
+
+            const sigmaMax = (Mmax * (H / 2)) / I; // MPa
+            const defRatio = Math.round(L / delta);
+
+            document.getElementById('resInertia').innerText = Icm4.toFixed(1);
+            document.getElementById('resBeamStress').innerText = sigmaMax.toFixed(1);
+            document.getElementById('resDeflection').innerText = delta.toFixed(2);
+            document.getElementById('resDefRatio').innerText = "L / " + defRatio;
+            document.getElementById('beamResults').style.display = 'block';
+        }
+
+        function calculateBelt() {
+            const d1 = parseFloat(document.getElementById('pulleyD1').value) || 140;
+            const d2 = parseFloat(document.getElementById('pulleyD2').value) || 355;
+            const n1 = parseFloat(document.getElementById('pulleyRpm').value) || 1450;
+            const C = parseFloat(document.getElementById('pulleyCenter').value) || 600;
+
+            const ratio = d2 / d1;
+            const n2 = n1 / ratio;
+            const vel = (Math.PI * (d1 / 1000) * n1) / 60; // m/s
+            // Approximate belt pitch length Lp
+            const lp = 2 * C + (Math.PI / 2) * (d1 + d2) + Math.pow(d2 - d1, 2) / (4 * C);
+            // Contact angle on small pulley (degrees)
+            const wrapDeg = 180 - 57.3 * ((d2 - d1) / C);
+
+            document.getElementById('resBeltRatio').innerText = ratio.toFixed(2);
+            document.getElementById('resDrivenRpm').innerText = Math.round(n2);
+            document.getElementById('resBeltVel').innerText = vel.toFixed(1);
+            document.getElementById('resBeltLength').innerText = Math.round(lp);
+            document.getElementById('resWrapAngle').innerText = wrapDeg.toFixed(1);
+            document.getElementById('beltResults').style.display = 'block';
+        }
+
+        function calculateGears() {
+            const m = parseFloat(document.getElementById('gearModule').value) || 3;
+            const z1 = parseFloat(document.getElementById('teethZ1').value) || 20;
+            const z2 = parseFloat(document.getElementById('teethZ2').value) || 60;
+            const P = parseFloat(document.getElementById('gearPower').value) || 7.5;
+            const n1 = parseFloat(document.getElementById('gearRpm').value) || 1450;
+
+            const d1 = m * z1;
+            const d2 = m * z2;
+            const centerDist = (d1 + d2) / 2;
+            const ratio = z2 / z1;
+            const n2 = n1 / ratio;
+
+            const torque1 = (9550 * P) / n1; // N.m
+            const ft = (2 * torque1) / (d1 / 1000); // Tangential force in N
+
+            document.getElementById('resPitchDia').innerText = d1 + " mm / " + d2;
+            document.getElementById('resGearCenter').innerText = centerDist.toFixed(1);
+            document.getElementById('resGearOutRpm').innerText = Math.round(n2);
+            document.getElementById('resGearRatio').innerText = ratio.toFixed(2);
+            document.getElementById('resTangentialF').innerText = Math.round(ft).toLocaleString('en-US');
+            document.getElementById('gearResults').style.display = 'block';
+        }
+    </script>
 
     <footer>
         <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
