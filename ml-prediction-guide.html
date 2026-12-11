@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التعلم الآلي والشبكات العصبية للتنبؤ العلمي | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1080px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #6d28d9;
+        }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #7c3aed;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 11px 9px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .tool-detail-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 5px solid #1e3a5f;
+            padding: 1.4rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+        }
+        .tool-detail-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.6rem;
+            font-size: 1.15rem;
+        }
+        .tool-detail-card p {
+            color: #334155;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+        .example-box {
+            background: #ffffff;
+            border: 1px dashed #94a3b8;
+            padding: 0.9rem 1.1rem;
+            border-radius: 6px;
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #0f172a;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .tool-detail-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="research.html">العودة لمسار البحث العلمي</a>
+            <a href="ml-prediction.html">مختبر التعلم الآلي</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">حقيبة تدريبية مرجعية — الدرس 03</span>
+                <h1>دليل خوارزميات التعلم الآلي والشبكات العصبية للتنبؤ في البحث العلمي</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — تطبيقات الذكاء الاصطناعي في العلوم الزراعية والهندسية</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <!-- القسم الأول: المقارنة المنهجية -->
+        <div class="section-block">
+            <h2>1. لماذا ننتقل من الإحصاء التقليدي إلى خوارزميات التعلم الآلي (Machine Learning)؟</h2>
+            <p class="desc">تُعد اختبارات تحليل التباين (<span class="unit-ltr">ANOVA</span>) والانحدار الخطي البسيط أدوات أساسية لاختبار الفرضيات ومقارنة المتوسطات، لكنها تفترض خطية العلاقة وتجانس التباين. في المقابل، تتفوق خوارزميات التعلم الآلي في نمذجة الظواهر الحيوية والهندسية المعقدة متعددة العوامل.</p>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>الإحصاء التقليدي (<span class="unit-ltr" style="color:#fff;">ANOVA &amp; Linear Reg.</span>)</th>
+                            <th>التعلم الآلي والشبكات العصبية (<span class="unit-ltr" style="color:#fff;">ML &amp; ANN</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الهدف الأساسي</strong></td>
+                            <td>اختبار المعنوية (<span class="unit-ltr">P-value</span>) ومقارنة الفروق بين المعاملات.</td>
+                            <td>التنبؤ الدقيق (<span class="unit-ltr">Prediction</span>)، اكتشاف الأنماط، وتحديد النقطة المثلى.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>شكل العلاقة</strong></td>
+                            <td>يفترض علاقات خطية بسيطة بين المتغير المستقل والتابع.</td>
+                            <td>يلتقط العلاقات المنحنية وغير الخطية (<span class="unit-ltr">Non-linear</span>) والتداخلات المعقدة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>عدد المتغيرات</strong></td>
+                            <td>محدود غالباً بمتغير أو عاملين رئيسيين.</td>
+                            <td>يعالج عشرات المتغيرات المتداخلة (تغذية، بيئة، سلالة، إجهاد) في آنٍ واحد.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: شرح الأدوات الأربع -->
+        <div class="section-block">
+            <h2>2. الدليل التطبيقي لأدوات المختبر الأربع ومتى تستخدم كل أداة</h2>
+
+            <div class="tool-detail-card">
+                <h3>أولاً: الانحدار متعدد الحدود وإيجاد النقطة المثلى (<span class="unit-ltr">Polynomial Regression &amp; Optimal Finder</span>)</h3>
+                <p><strong>متى يُستخدم؟</strong> عندما لا تزداد الاستجابة الحيوية إلى ما لا نهاية، بل ترتفع بزيادة الجرعة ثم تصل إلى ذروة وتبدأ بالانخفاض نتيجة السمية أو الإجهاد الأيضي.</p>
+                <p><strong>الفائدة البحثية:</strong> يحسب معادلة المنحنى التربيعي (<span class="unit-ltr">Quadratic</span>) أو التكعيبي (<span class="unit-ltr">Cubic</span>) ويستخرج إحداثيات القمة (<span class="unit-ltr">Vertex</span>) لتحديد <strong>الجرعة المثلى اقتصادياً وحيوياً</strong>.</p>
+                <div class="example-box">
+                    <strong>مثال تطبيقي:</strong> إضافة مستخلص عشبي أو حمض أميني بنسب (<span class="unit-ltr">0, 0.25, 0.5, 0.75, 1.0, 1.25%</span>) في علائق دجاج اللحم؛ يحدد النموذج تلقائياً أن أعلى وزن نهائي يتحقق عند نسبة <span class="unit-ltr">0.98%</span> تماماً.
+                </div>
+            </div>
+
+            <div class="tool-detail-card">
+                <h3>ثانياً: الانحدار الخطي المتعدد (<span class="unit-ltr">Multiple Linear Regression - MLR</span>)</h3>
+                <p><strong>متى يُستخدم؟</strong> للتنبؤ بنتيجة نهائية (<span class="unit-ltr">Y</span>) تتأثر بعدة عوامل مستقلة (<span class="unit-ltr">X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub></span>) في وقت واحد.</p>
+                <p><strong>الفائدة البحثية:</strong> يبني معادلة تنبؤية شاملة ويحسب معامل التحديد المعدل (<span class="unit-ltr">Adjusted R<sup>2</sup></span>) وجذر متوسط مربع الخطأ (<span class="unit-ltr">RMSE</span>) لتقييم دقة النموذج.</p>
+                <div class="example-box">
+                    <strong>مثال تطبيقي:</strong> التنبؤ بالوزن التسويقي لدجاج اللحم (<span class="unit-ltr">Y</span>) بناءً على نسبة البروتين (<span class="unit-ltr">X<sub>1</sub></span>)، الطاقة الممثلة (<span class="unit-ltr">X<sub>2</sub></span>)، ودرجة حرارة الحظيرة (<span class="unit-ltr">X<sub>3</sub></span>).
+                </div>
+            </div>
+
+            <div class="tool-detail-card" style="border-right-color: #7c3aed;">
+                <h3>ثالثاً: الشبكة العصبية الاصطناعية (<span class="unit-ltr">Artificial Neural Network - ANN / MLP</span>)</h3>
+                <p><strong>متى تُستخدم؟</strong> في الأنظمة المعقدة ذات التداخلات غير الخطية الشديدة بين المدخلات والمخرجات حيث تفشل المعادلات الإحصائية التقليدية في تمثيل الواقع.</p>
+                <p><strong>الفائدة البحثية:</strong> تحاكي الخلايا العصبية الدماغية عبر طبقة مخفية (<span class="unit-ltr">Hidden Layer</span>) وتتدرب ذاتياً (<span class="unit-ltr">Backpropagation</span>) لتقليل الخطأ والوصول إلى أعلى دقة تنبؤ.</p>
+                <div class="example-box">
+                    <strong>مثال تطبيقي:</strong> التنبؤ بمعامل التحويل الغذائي (<span class="unit-ltr">FCR</span>) أو كفاءة المكبس (<span class="unit-ltr">Pellet Durability Index</span>) في مصانع الأعلاف من تداخل الرطوبة، البخار، البروتين، والدهن.
+                </div>
+            </div>
+
+            <div class="tool-detail-card" style="border-right-color: #27ae60;">
+                <h3>رابعاً: التجميع الذكي غير الخاضع للإشراف (<span class="unit-ltr">K-Means Clustering</span>)</h3>
+                <p><strong>متى يُستخدم؟</strong> عندما يمتلك الباحث بيانات لعدد كبير من العينات أو السلالات أو الحقول ويريد تصنيفها تلقائياً إلى مجموعات متجانسة دون تصنيف مسبق.</p>
+                <p><strong>الفائدة البحثية:</strong> يكتشف التجمعات الطبيعية (<span class="unit-ltr">Clusters</span>) ويحدد مركز كل مجموعة (<span class="unit-ltr">Centroid</span>) لتسهيل اتخاذ القرار الإداري أو الانتخاب الوراثي.</p>
+                <div class="example-box">
+                    <strong>مثال تطبيقي:</strong> تصنيف 50 حظيرة أو هجين تجاري بناءً على استهلاك العلف (<span class="unit-ltr">X</span>) والوزن النهائي (<span class="unit-ltr">Y</span>) إلى 3 فئات أداء: (ممتازة، متوسطة، منخفضة الكفاءة).
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
