@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر ديناميكا الموائع الحسابية (CFD Simulation Lab) | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cfd-wrapper {
+            max-width: 1160px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+        }
+        .cfd-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 2.5rem;
+            border-top: 5px solid #0284c7;
+        }
+        .cfd-card.duct-border {
+            border-top-color: #1e3a5f;
+        }
+        .cfd-layout {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        @media (max-width: 860px) {
+            .cfd-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cfd-controls {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+        .cfd-canvas-box {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            color: #e2e8f0;
+        }
+        canvas#cfdCanvas {
+            width: 100%;
+            max-width: 740px;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto;
+        }
+        .colorbar {
+            height: 14px;
+            width: 100%;
+            max-width: 740px;
+            margin: 10px auto 4px;
+            border-radius: 4px;
+            background: linear-gradient(to right, #1e3a8a, #0284c7, #10b981, #facc15, #dc2626);
+        }
+        .colorbar-labels {
+            display: flex;
+            justify-content: space-between;
+            max-width: 740px;
+            margin: 0 auto;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+        .cfd-results-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0284c7;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-top: 1.2rem;
+            font-size: 0.94rem;
+            line-height: 1.8;
+        }
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <section class="course-page-header">
+        <span class="tag">المحاكاة الهندسية المتقدمة</span>
+        <h1>مختبر ديناميكا الموائع الحسابية (CFD Simulation &amp; Flow Solver)</h1>
+        <p>محاكاة رقمية ثنائية الأبعاد لتوزيع سرعة الهواء والحرارة داخل الحظائر والمجففات، وحساب هبوط الضغط ورقم رينولدز في المجاري والأنابيب.</p>
+    </section>
+
+    <main class="cfd-wrapper" dir="ltr" style="text-align: left;">
+        <!-- 1. Interactive 2D CFD Fluid & Thermal Solver -->
+        <div class="cfd-card">
+            <span class="tag" style="background: #e0f2fe; color: #0369a1;">2D Eulerian Navier-Stokes Grid Solver</span>
+            <h2 style="color: #1e3a5f; margin-top: 0.4rem;">1. Real-Time 2D Airflow &amp; Thermal Convection Simulator</h2>
+            <p style="color: #475569; margin: 0.6rem 0 1.2rem;">Simulate velocity contours, wake vortices, and thermal dissipation. <strong>Tip:</strong> Click and drag directly on the dark simulation domain to draw solid obstacles/baffles.</p>
+
+            <div class="cfd-layout">
+                <!-- Controls -->
+                <div class="cfd-controls">
+                    <div class="form-group">
+                        <label>Simulation Preset Geometry:</label>
+                        <select id="cfdPreset" onchange="resetCfdDomain()" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            <option value="ventilation">Poultry House / Tunnel Ventilation</option>
+                            <option value="cylinder">Airfoil / Cylinder Wake Vortex Shedding</option>
+                            <option value="baffles">Heat Exchanger / Dryer Baffles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Visualization Field:</label>
+                        <select id="cfdField" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            <option value="velocity">Velocity Magnitude Contour (m/s)</option>
+                            <option value="smoke">Streamline Tracer / Thermal Plume</option>
+                            <option value="pressure">Relative Pressure Field (Pa)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Inlet Air Velocity (m/s): <strong id="lblInletV">2.5</strong></label>
+                        <input type="range" id="cfdInletV" min="0.5" max="6.0" step="0.1" value="2.5" oninput="document.getElementById('lblInletV').innerText=this.value" style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>Over-Relaxation / Viscosity Factor: <strong id="lblRelax">1.85</strong></label>
+                        <input type="range" id="cfdRelax" min="1.2" max="1.95" step="0.05" value="1.85" oninput="document.getElementById('lblRelax').innerText=this.value" style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" id="showVectors" checked> Show Velocity Vectors (Arrows)
+                        </label>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" id="btnToggleSim" onclick="toggleSim()" class="btn-calc btn-green" style="flex: 1;">⏸ Pause</button>
+                        <button type="button" onclick="resetCfdDomain()" class="btn-calc" style="flex: 1;">🔄 Reset</button>
+                    </div>
+                    <button type="button" onclick="clearObstacles()" class="btn-calc" style="background: #64748b; margin-top: 8px;">🧹 Clear Custom Walls</button>
+                </div>
+
+                <!-- Simulation Canvas -->
+                <div class="cfd-canvas-box">
+                    <canvas id="cfdCanvas" width="720" height="360"></canvas>
+                    <div class="colorbar"></div>
+                    <div class="colorbar-labels">
+                        <span>0.0 (Dead Zone)</span>
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High</span>
+                        <span id="maxScaleLabel">Max Velocity</span>
+                    </div>
+                    <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 8px;">Left Boundary: Uniform Velocity Inlet &rarr; Right Boundary: Zero-Gradient Exhaust Outlet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Pipe & Air Duct CFD Engineering Calculator -->
+        <div class="cfd-card duct-border">
+            <span class="tag" style="background: #dcfce7; color: #166534;">Internal Fluid Mechanics &amp; HVAC Design</span>
+            <h2 style="color: #1e3a5f; margin-top: 0.4rem;">2. Pipe &amp; Ventilation Duct Flow Calculator (Reynolds &amp; Pressure Drop)</h2>
+            <p style="color: #475569; margin: 0.6rem 0 1.2rem;">Computes Reynolds Number (Re), flow regime, Darcy friction factor (Colebrook-White / Swamee-Jain), head loss, pressure drop (&Delta;P), and required fan/pump power.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                <div class="form-group">
+                    <label>Fluid Medium:</label>
+                    <select id="fluidType" onchange="applyFluidPreset()" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        <option value="air25">Air at 25°C (&rho; = 1.184 kg/m³, &nu; = 1.56e-5 m²/s)</option>
+                        <option value="air40">Hot Dryer Air at 40°C (&rho; = 1.127 kg/m³, &nu; = 1.70e-5 m²/s)</option>
+                        <option value="water20">Water at 20°C (&rho; = 998 kg/m³, &nu; = 1.00e-6 m²/s)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Duct / Pipe Inner Diameter D (mm):</label>
+                    <input type="number" id="ductDia" value="400" min="5" max="5000" step="5">
+                </div>
+                <div class="form-group">
+                    <label>Duct / Pipe Length L (m):</label>
+                    <input type="number" id="ductLen" value="35" min="0.5" max="2000" step="1">
+                </div>
+                <div class="form-group">
+                    <label>Mean Flow Velocity V (m/s):</label>
+                    <input type="number" id="ductVel" value="4.5" min="0.1" max="60" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Wall Roughness &epsilon; (mm):</label>
+                    <input type="number" id="ductRough" value="0.15" min="0.001" max="10" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Fan / Pump Efficiency &eta; (%):</label>
+                    <input type="number" id="ductEff" value="72" min="20" max="98" step="1">
+                </div>
+            </div>
+
+            <button type="button" onclick="calculateDuctCfd()" class="btn-calc">Calculate Flow Regime &amp; Pressure Drop</button>
+
+            <div id="ductResults" class="cfd-results-box" style="display: none;">
+                <p>🔹 <strong>Volumetric Flow Rate (Q):</strong> <span id="resFlowQ"></span></p>
+                <p>🔹 <strong>Reynolds Number (Re):</strong> <span id="resRe"></span> — <strong id="resRegime"></strong></p>
+                <p>🔹 <strong>Darcy Friction Factor (f):</strong> <span id="resFriction"></span></p>
+                <p>🔹 <strong>Total Pressure Drop (&Delta;P):</strong> <span id="resDeltaP"></span> (Head Loss: <span id="resHeadLoss"></span> m)</p>
+                <p>🔹 <strong>Required Shaft / Fan Power:</strong> <span id="resPower" style="color: #166534; font-weight: bold;"></span></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. 2D Eulerian Grid CFD Solver
+        // ==========================================
+        const NX = 120;
+        const NY = 60;
+        const N_CELLS = NX * NY;
+
+        let u = new Float32Array(N_CELLS);
+        let v = new Float32Array(N_CELLS);
+        let uNew = new Float32Array(N_CELLS);
+        let vNew = new Float32Array(N_CELLS);
+        let p = new Float32Array(N_CELLS);
+        let s = new Float32Array(N_CELLS); // 0 = solid wall, 1 = fluid
+        let m = new Float32Array(N_CELLS); // tracer / thermal scalar
+        let mNew = new Float32Array(N_CELLS);
+
+        let simRunning = true;
+        let isDrawing = false;
+
+        function idx(i, j) {
+            return i * NY + j;
+        }
+
+        function resetCfdDomain() {
+            const preset = document.getElementById('cfdPreset').value;
+            u.fill(0); v.fill(0); p.fill(0); m.fill(1.0);
+            s.fill(1.0);
+
+            // Top and bottom solid walls
+            for (let i = 0; i < NX; i++) {
+                s[idx(i, 0)] = 0.0;
+                s[idx(i, NY - 1)] = 0.0;
+            }
+
+            if (preset === 'ventilation') {
+                // Poultry house / tunnel with inlet restriction & internal equipment obstacles
+                for (let j = 1; j < 14; j++) s[idx(2, j)] = 0.0;
+                for (let j = NY - 14; j < NY - 1; j++) s[idx(2, j)] = 0.0;
+                // Internal feeder/brooder blocks
+                for (let i = 32; i < 38; i++) {
+                    for (let j = 18; j < 25; j++) s[idx(i, j)] = 0.0;
+                    for (let j = 35; j < 42; j++) s[idx(i, j)] = 0.0;
+                }
+                for (let i = 72; i < 78; i++) {
+                    for (let j = 26; j < 34; j++) s[idx(i, j)] = 0.0;
+                }
+            } else if (preset === 'cylinder') {
+                const cx = 32, cy = 30, r = 7;
+                for (let i = 1; i < NX - 1; i++) {
+                    for (let j = 1; j < NY - 1; j++) {
+                        if (Math.hypot(i - cx, j - cy) <= r) s[idx(i, j)] = 0.0;
+                    }
+                }
+            } else if (preset === 'baffles') {
+                for (let j = 1; j < 38; j++) {
+                    s[idx(35, j)] = 0.0;
+                    s[idx(36, j)] = 0.0;
+                }
+                for (let j = 22; j < NY - 1; j++) {
+                    s[idx(75, j)] = 0.0;
+                    s[idx(76, j)] = 0.0;
+                }
+            }
+        }
+
+        function clearObstacles() {
+            for (let i = 1; i < NX - 1; i++) {
+                for (let j = 1; j < NY - 1; j++) {
+                    s[idx(i, j)] = 1.0;
+                }
+            }
+        }
+
+        function toggleSim() {
+            simRunning = !simRunning;
+            document.getElementById('btnToggleSim').innerText = simRunning ? '⏸ Pause' : '▶ Resume';
+        }
+
+        function stepCfd(dt) {
+            const inVel = parseFloat(document.getElementById('cfdInletV').value) || 2.5;
+            const overRelax = parseFloat(document.getElementById('cfdRelax').value) || 1.85;
+
+            // Apply inlet boundary condition on left column (i = 1)
+            for (let j = 1; j < NY - 1; j++) {
+                if (s[idx(1, j)] > 0) {
+                    u[idx(1, j)] = inVel;
+                    v[idx(1, j)] = 0.0;
+                    // Alternating thermal/tracer bands for clear streamline visualization
+                    m[idx(1, j)] = (Math.floor(j / 6) % 2 === 0) ? 0.15 : 0.95;
+                }
+            }
+
+            // Projection step (Incompressibility / Divergence-Free Solver)
+            p.fill(0);
+            const numIters = 28;
+            for (let iter = 0; iter < numIters; iter++) {
+                for (let i = 1; i < NX - 1; i++) {
+                    for (let j = 1; j < NY - 1; j++) {
+                        if (s[idx(i, j)] === 0.0) continue;
+
+                        const sx0 = s[idx(i - 1, j)];
+                        const sx1 = s[idx(i + 1, j)];
+                        const sy0 = s[idx(i, j - 1)];
+                        const sy1 = s[idx(i, j + 1)];
+                        const sSum = sx0 + sx1 + sy0 + sy1;
+                        if (sSum === 0.0) continue;
+
+                        const div = u[idx(i + 1, j)] - u[idx(i, j)] + v[idx(i, j + 1)] - v[idx(i, j)];
+                        let pCorr = (-div / sSum) * overRelax;
+                        p[idx(i, j)] += pCorr;
+
+                        u[idx(i, j)] -= sx0 * pCorr;
+                        u[idx(i + 1, j)] += sx1 * pCorr;
+                        v[idx(i, j)] -= sy0 * pCorr;
+                        v[idx(i, j + 1)] += sy1 * pCorr;
+                    }
+                }
+            }
+
+            // Zero-gradient outflow on right boundary
+            for (let j = 1; j < NY - 1; j++) {
+                u[idx(NX - 1, j)] = u[idx(NX - 2, j)];
+                v[idx(NX - 1, j)] = v[idx(NX - 2, j)];
+            }
+
+            // Semi-Lagrangian Advection of Velocity & Scalar Tracer
+            uNew.set(u);
+            vNew.set(v);
+            mNew.set(m);
+
+            for (let i = 1; i < NX - 1; i++) {
+                for (let j = 1; j < NY - 1; j++) {
+                    if (s[idx(i, j)] === 0.0) continue;
+
+                    const velX = 0.5 * (u[idx(i, j)] + u[idx(i + 1, j)]);
+                    const velY = 0.5 * (v[idx(i, j)] + v[idx(i, j + 1)]);
+
+                    let prevX = Math.max(1, Math.min(NX - 2, i - dt * velX * 1.4));
+                    let prevY = Math.max(1, Math.min(NY - 2, j - dt * velY * 1.4));
+
+                    const i0 = Math.floor(prevX), i1 = i0 + 1;
+                    const j0 = Math.floor(prevY), j1 = j0 + 1;
+                    const tx = prevX - i0, ty = prevY - j0;
+
+                    uNew[idx(i, j)] = (1 - tx) * ((1 - ty) * u[idx(i0, j0)] + ty * u[idx(i0, j1)]) +
+                                      tx * ((1 - ty) * u[idx(i1, j0)] + ty * u[idx(i1, j1)]);
+                    vNew[idx(i, j)] = (1 - tx) * ((1 - ty) * v[idx(i0, j0)] + ty * v[idx(i0, j1)]) +
+                                      tx * ((1 - ty) * v[idx(i1, j0)] + ty * v[idx(i1, j1)]);
+                    mNew[idx(i, j)] = (1 - tx) * ((1 - ty) * m[idx(i0, j0)] + ty * m[idx(i0, j1)]) +
+                                      tx * ((1 - ty) * m[idx(i1, j0)] + ty * m[idx(i1, j1)]);
+                }
+            }
+            u.set(uNew);
+            v.set(vNew);
+            m.set(mNew);
+        }
+
+        function getJetColor(val) {
+            const t = Math.max(0, Math.min(1, val));
+            let r = 0, g = 0, b = 0;
+            if (t < 0.25) {
+                r = 30; g = Math.floor(58 + (t / 0.25) * 140); b = Math.floor(138 + (t / 0.25) * 80);
+            } else if (t < 0.5) {
+                const k = (t - 0.25) / 0.25;
+                r = Math.floor(16 + k * 20); g = Math.floor(185 + k * 30); b = Math.floor(218 - k * 90);
+            } else if (t < 0.75) {
+                const k = (t - 0.5) / 0.25;
+                r = Math.floor(36 + k * 214); g = Math.floor(215 - k * 15); b = Math.floor(128 - k * 105);
+            } else {
+                const k = (t - 0.75) / 0.25;
+                r = Math.floor(250 - k * 30); g = Math.floor(200 - k * 165); b = Math.floor(23 + k * 15);
+            }
+            return `rgb(${r},${g},${b})`;
+        }
+
+        function renderCfd() {
+            const canvas = document.getElementById('cfdCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cw = canvas.width / NX;
+            const ch = canvas.height / NY;
+
+            const field = document.getElementById('cfdField').value;
+            const inVel = parseFloat(document.getElementById('cfdInletV').value) || 2.5;
+            const maxRef = inVel * 1.65;
+            document.getElementById('maxScaleLabel').innerText = field === 'velocity' ? `${maxRef.toFixed(1)} m/s` : 'Max';
+
+            for (let i = 0; i < NX; i++) {
+                for (let j = 0; j < NY; j++) {
+                    if (s[idx(i, j)] === 0.0) {
+                        ctx.fillStyle = '#475569';
+                    } else if (field === 'velocity') {
+                        const speed = Math.hypot(u[idx(i, j)], v[idx(i, j)]);
+                        ctx.fillStyle = getJetColor(speed / maxRef);
+                    } else if (field === 'smoke') {
+                        ctx.fillStyle = getJetColor(m[idx(i, j)]);
+                    } else {
+                        const pNorm = 0.5 + p[idx(i, j)] * 0.25;
+                        ctx.fillStyle = getJetColor(pNorm);
+                    }
+                    ctx.fillRect(i * cw, j * ch, Math.ceil(cw), Math.ceil(ch));
+                }
+            }
+
+            // Draw Velocity Vector Arrows
+            if (document.getElementById('showVectors').checked) {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+                ctx.lineWidth = 1.2;
+                for (let i = 3; i < NX - 2; i += 5) {
+                    for (let j = 3; j < NY - 2; j += 5) {
+                        if (s[idx(i, j)] === 0.0) continue;
+                        const ux = u[idx(i, j)];
+                        const vy = v[idx(i, j)];
+                        const mag = Math.hypot(ux, vy);
+                        if (mag < 0.05) continue;
+                        const cx = (i + 0.5) * cw;
+                        const cy = (j + 0.5) * ch;
+                        const len = Math.min(14, (mag / maxRef) * 16);
+                        const dx = (ux / mag) * len;
+                        const dy = (vy / mag) * len;
+
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.lineTo(cx + dx, cy + dy);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function simLoop() {
+            if (simRunning) {
+                stepCfd(0.18);
+            }
+            renderCfd();
+            requestAnimationFrame(simLoop);
+        }
+
+        // Mouse obstacle drawing on CFD canvas
+        function handleCanvasDraw(e) {
+            const canvas = document.getElementById('cfdCanvas');
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = NX / rect.width;
+            const scaleY = NY / rect.height;
+            const gx = Math.floor((e.clientX - rect.left) * scaleX);
+            const gy = Math.floor((e.clientY - rect.top) * scaleY);
+
+            for (let di = -1; di <= 1; di++) {
+                for (let dj = -1; dj <= 1; dj++) {
+                    const ni = gx + di, nj = gy + dj;
+                    if (ni > 2 && ni < NX - 2 && nj > 1 && nj < NY - 1) {
+                        s[idx(ni, nj)] = 0.0;
+                        u[idx(ni, nj)] = 0.0;
+                        v[idx(ni, nj)] = 0.0;
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('cfdCanvas');
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; handleCanvasDraw(e); });
+            canvas.addEventListener('mousemove', (e) => { if (isDrawing) handleCanvasDraw(e); });
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+
+            resetCfdDomain();
+            simLoop();
+        });
+
+        // ==========================================
+        // 2. Pipe & Duct CFD Flow Calculator
+        // ==========================================
+        let fluidProps = { rho: 1.184, nu: 1.56e-5 };
+
+        function applyFluidPreset() {
+            const val = document.getElementById('fluidType').value;
+            if (val === 'air25') fluidProps = { rho: 1.184, nu: 1.56e-5 };
+            else if (val === 'air40') fluidProps = { rho: 1.127, nu: 1.70e-5 };
+            else fluidProps = { rho: 998.0, nu: 1.00e-6 };
+        }
+
+        function calculateDuctCfd() {
+            applyFluidPreset();
+            const D = (parseFloat(document.getElementById('ductDia').value) || 400) / 1000; // m
+            const L = parseFloat(document.getElementById('ductLen').value) || 35; // m
+            const V = parseFloat(document.getElementById('ductVel').value) || 4.5; // m/s
+            const eps = (parseFloat(document.getElementById('ductRough').value) || 0.15) / 1000; // m
+            const eta = (parseFloat(document.getElementById('ductEff').value) || 72) / 100;
+
+            const area = Math.PI * Math.pow(D / 2, 2);
+            const Q_m3s = area * V;
+            const Q_m3h = Q_m3s * 3600;
+
+            const Re = (V * D) / fluidProps.nu;
+            let regime = "Turbulent Flow (Re > 4000)";
+            let f = 0.02;
+
+            if (Re < 2300) {
+                regime = "Laminar Flow (Re < 2300)";
+                f = 64 / Math.max(1, Re);
+            } else {
+                if (Re <= 4000) regime = "Transitional Flow (2300 ≤ Re ≤ 4000)";
+                // Swamee-Jain explicit approximation to Colebrook-White
+                const term = (eps / (3.7 * D)) + (5.74 / Math.pow(Re, 0.9));
+                f = 0.25 / Math.pow(Math.log10(term), 2);
+            }
+
+            // Darcy-Weisbach equation: dP = f * (L / D) * (rho * V^2 / 2)
+            const deltaP = f * (L / D) * (0.5 * fluidProps.rho * V * V);
+            const headLoss = deltaP / (fluidProps.rho * 9.81);
+            const powerWatts = (Q_m3s * deltaP) / eta;
+
+            document.getElementById('resFlowQ').innerText = `${Q_m3s.toFixed(3)} m³/s (${Q_m3h.toFixed(0)} m³/h)`;
+            document.getElementById('resRe').innerText = Math.round(Re).toLocaleString();
+            document.getElementById('resRegime').innerText = regime;
+            document.getElementById('resFriction').innerText = f.toFixed(5);
+            document.getElementById('resDeltaP').innerText = `${deltaP.toFixed(2)} Pa (${(deltaP / 1000).toFixed(4)} kPa)`;
+            document.getElementById('resHeadLoss').innerText = headLoss.toFixed(2);
+            document.getElementById('resPower').innerText = `${powerWatts.toFixed(1)} W (${(powerWatts / 1000).toFixed(3)} kW)`;
+            document.getElementById('ductResults').style.display = 'block';
+        }
+    </script>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
