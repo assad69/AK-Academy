@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل النمذجة الهندسية ثلاثية الأبعاد CAD والمحاكاة | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1080px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #27ae60;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #219150;
+        }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #1e3a5f;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.65;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 11px 9px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .rule-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #27ae60;
+            padding: 1.25rem;
+            border-radius: 8px;
+        }
+        .rule-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        .rule-card p {
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .rule-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="cad-sim.html">العودة لمسار التصميم الهندسي</a>
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">حقيبة تدريبية مرجعية — مسار CAD والمحاكاة</span>
+                <h1>الدليل التطبيقي للنمذجة الهندسية ثلاثية الأبعاد (CAD) وتحليل العناصر المحدودة (FEA)</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — التصميم الميكانيكي بمساعدة الحاسوب والمحاكاة الهندسية</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <!-- القسم الأول: منهجية النمذجة البارامترية -->
+        <div class="section-block">
+            <h2>1. منهجية العمل القياسية في النمذجة البارامترية (Parametric CAD Workflow)</h2>
+            <p class="desc">يعتمد التصميم الهندسي الاحترافي في برامج مثل <span class="unit-ltr">SolidWorks</span> و <span class="unit-ltr">Autodesk Inventor</span> على بناء شجرة تصميم (<span class="unit-ltr">Feature Tree</span>) مرنة قابلة للتعديل دون انهيار العلاقات الهندسية.</p>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>1. الرسم ثنائي الأبعاد المقيد (<span class="unit-ltr">Fully Defined Sketch</span>)</h4>
+                    <p>البدء من نقطة الأصل (<span class="unit-ltr">Origin</span>)، واستخدام القيود الهندسية (<span class="unit-ltr">Geometric Relations</span>) مثل التوازي والتعامد والتماثل قبل وضع الأبعاد العددية لضمان تحول لون الرسم إلى الأسود الكامل.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>2. بناء المجسمات الأساسية (<span class="unit-ltr">Base & Boss Features</span>)</h4>
+                    <p>تطبيق أوامر البثق (<span class="unit-ltr">Extrude</span>)، الدوران (<span class="unit-ltr">Revolve</span>)، والمسح (<span class="unit-ltr">Sweep</span> — كما في رسم ريش النواقل الحلزونية)، ثم تأجيل الحواف الدائرية (<span class="unit-ltr">Fillets</span>) والشطف (<span class="unit-ltr">Chamfers</span>) إلى نهاية الشجرة.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>3. التجميع الميكانيكي (<span class="unit-ltr">Assembly & Mates</span>)</h4>
+                    <p>تثبيت الجزء المرجعي الأساسي (<span class="unit-ltr">Fixed Base Component</span>) أولاً، ثم ربط بقية الأجزاء بعلاقات التطابق (<span class="unit-ltr">Coincident</span>)، التمركز (<span class="unit-ltr">Concentric</span>)، وفحص التداخل (<span class="unit-ltr">Interference Detection</span>).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: التفاوتات الهندسية والخواص الميكانيكية للمواد -->
+        <div class="section-block">
+            <h2>2. الخواص الميكانيكية للمواد الهندسية الشائعة في المحاكاة (<span class="unit-ltr">FEA Material Library</span>)</h2>
+            <p class="desc">تُستخدم هذه القيم القياسية كمدخلات أساسية عند إجراء تحليل الإجهادات والانفعالات في بيئة المحاكاة (<span class="unit-ltr">Static Structural Simulation</span>) للآلات والمعدات الزراعية والحيوانية.</p>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>المادة الهندسية (<span class="unit-ltr" style="color:#fff;">Material</span>)</th>
+                            <th>الكثافة (<span class="unit-ltr" style="color:#fff;">kg/m<sup>3</sup></span>)</th>
+                            <th>معامل المرونة (<span class="unit-ltr" style="color:#fff;">E - GPa</span>)</th>
+                            <th>إجهاد الخضوع (<span class="unit-ltr" style="color:#fff;">Yield - MPa</span>)</th>
+                            <th>أقصى إجهاد شد (<span class="unit-ltr" style="color:#fff;">UTS - MPa</span>)</th>
+                            <th>التطبيق الشائع في المعدات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>فولاذ إنشائي (<span class="unit-ltr">ASTM A36 / S235</span>)</td>
+                            <td>7,850</td>
+                            <td>200</td>
+                            <td>250</td>
+                            <td>400 – 550</td>
+                            <td>الهياكل الحاملة، السايلوات، قواعد الآلات</td>
+                        </tr>
+                        <tr>
+                            <td>فولاذ سبائكي (<span class="unit-ltr">AISI 4140</span>)</td>
+                            <td>7,850</td>
+                            <td>205</td>
+                            <td>655</td>
+                            <td>850 – 1000</td>
+                            <td>أعمدة الدوران، التروس، مطارق الجرش</td>
+                        </tr>
+                        <tr>
+                            <td>فولاذ مقاوم للصدأ (<span class="unit-ltr">AISI 304</span>)</td>
+                            <td>8,000</td>
+                            <td>193</td>
+                            <td>215</td>
+                            <td>505</td>
+                            <td>خزانات الألبان، خطوط الأعلاف الرطبة</td>
+                        </tr>
+                        <tr>
+                            <td>ألمنيوم سبائكي (<span class="unit-ltr">Al 6061-T6</span>)</td>
+                            <td>2,700</td>
+                            <td>68.9</td>
+                            <td>276</td>
+                            <td>310</td>
+                            <td>الأجزاء خفيفة الوزن، أغطية الحساسات</td>
+                        </tr>
+                        <tr>
+                            <td>حديد زهر رمادي (<span class="unit-ltr">ASTM A48</span>)</td>
+                            <td>7,200</td>
+                            <td>110</td>
+                            <td>—</td>
+                            <td>210 – 275</td>
+                            <td>أجسام المضخات، قواعد المخارط والمكابس</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: خطوات المحاكاة ومعايير الأمان -->
+        <div class="section-block">
+            <h2>3. خطوات التحقق الهندسي بالمحاكاة (<span class="unit-ltr">FEA Verification Protocol</span>)</h2>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>الإجراء الهندسي</th>
+                            <th>معيار القبول الهندسي (<span class="unit-ltr" style="color:#fff;">Acceptance Criteria</span>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. شروط التثبيت (<span class="unit-ltr">Fixtures</span>)</strong></td>
+                            <td>تحديد مساند التثبيت الثابتة (<span class="unit-ltr">Fixed Geometry</span>) والمحامل (<span class="unit-ltr">Bearing Supports</span>) بدقة.</td>
+                            <td>عدم وجود حركة جسم صلب غير مقيدة (<span class="unit-ltr">Rigid Body Motion</span>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. الأحمال (<span class="unit-ltr">External Loads</span>)</strong></td>
+                            <td>تطبيق القوى، العزوم، الضغوط، والجاذبية الأرضية بوحدات متجانسة (<span class="unit-ltr">N, N.m, Pa</span>).</td>
+                            <td>تمثيل أسوأ حالة تحميل تشغيلي (<span class="unit-ltr">Worst-Case Loading</span>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. الشبكة (<span class="unit-ltr">Mesh Generation</span>)</strong></td>
+                            <td>تنعيم الشبكة (<span class="unit-ltr">Mesh Refinement</span>) عند مناطق تركّز الإجهاد والثقوب والحواف.</td>
+                            <td>تقارب النتائج (<span class="unit-ltr">Mesh Convergence</span>) بنسبة تغير أقل من 5%.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. تقييم النتائج (<span class="unit-ltr">Von Mises & FOS</span>)</strong></td>
+                            <td>حساب إجهاد فون ميزس المكافئ ومعامل الأمان (<span class="unit-ltr">FOS = &sigma;<sub>yield</sub> / &sigma;<sub>max</sub></span>).</td>
+                            <td>معامل أمان <span class="unit-ltr">FOS &ge; 1.5</span> للأحمال الساكنة و <span class="unit-ltr">&ge; 2.5</span> للأحمال الديناميكية.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- القسم الرابع: التفاوتات والتوافقات الميكانيكية -->
+        <div class="section-block">
+            <h2>4. التوافقات الميكانيكية القياسية (<span class="unit-ltr">ISO Fits</span>) في الرسومات التنفيذية</h2>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>توافق خلوصي (<span class="unit-ltr">Clearance Fit — H7/g6</span>)</h4>
+                    <p>يُستخدم للأجزاء المنزلقة أو الدوارة بحرية مع وجود طبقة تزييت، مثل الجلب والمحاور المنزلقة في أنظمة التغذية.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>توافق انتقالي (<span class="unit-ltr">Transition Fit — H7/k6</span>)</h4>
+                    <p>يُستخدم لتثبيت البكرات والتروس والمحامل (الرولمان بلي) على الأعمدة بحيث يسهل فكها وصيانتها دون اهتزاز.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>توافق تداخلي (<span class="unit-ltr">Interference Fit — H7/p6</span>)</h4>
+                    <p>تثبيت دائم بالضغط أو التسخين لنقل عزوم الدوران العالية دون الحاجة إلى خوابير إضافية.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
