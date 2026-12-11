@@ -24,7 +24,7 @@
     <section class="course-page-header">
         <span class="tag">المسار التدريبي الأول</span>
         <h1>منهجية البحث العلمي والتحليل الإحصائي وتصميم التجارب</h1>
-        <p>الأسس العلمية لتصميم التجارب الزراعية والهندسية، تحليل التباين ANOVA، واختيار الاختبارات الإحصائية والنشر الأكاديمي.</p>
+        <p>الأسس العلمية لتصميم التجارب الزراعية والهندسية، تحليل التباين ANOVA، والرسم البياني عالي الدقة (300 DPI) للنشر الأكاديمي.</p>
     </section>
 
     <section class="lessons-container">
@@ -45,10 +45,11 @@
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 02</span>
-                <h3>التحليل الإحصائي التطبيقي: تحليل التباين ANOVA، مقارنة المتوسطات، والانحدار</h3>
-                <p>حساب معامل الاختلاف (CV%)، الخطأ القياسي للمتوسط (SEM)، تحليل التباين أحادي الاتجاه، ومعادلات الارتباط والانحدار.</p>
-                <div class="lesson-actions">
-                    <a href="#calculators" class="btn-pdf" style="background-color: #27ae60;">📊 الانتقال إلى الحاسبات الإحصائية والبحثية</a>
+                <h3>التحليل الإحصائي التطبيقي والرسوم البيانية الصالحة للنشر العلمي (300 DPI)</h3>
+                <p>حساب معامل الاختلاف (CV%)، الخطأ القياسي للمتوسط (SEM)، تحليل التباين ANOVA، وتوليد الأشكال البيانية مع أشرطة الخطأ.</p>
+                <div class="lesson-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="#calculators" class="btn-pdf" style="background-color: #27ae60;">📊 الحاسبات الإحصائية</a>
+                    <a href="#scientific-plotter" class="btn-pdf">📈 الراسم البياني للنشر (300 DPI)</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -153,6 +154,82 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 5. Publication-Quality Scientific Plotter (300 DPI) -->
+            <div id="scientific-plotter" class="calc-card" style="margin-top: 2.5rem; border-top: 4px solid #1e3a5f;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <span class="tag" style="background: #e0f2fe; color: #0369a1;">Journal-Ready Export (2400 × 1500 px | 300 DPI)</span>
+                        <h3 style="margin-top: 0.4rem;">🎨 5. Publication-Quality Scientific Graph Generator (300 DPI)</h3>
+                    </div>
+                </div>
+                <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1.5rem;">Generate high-resolution (300 DPI) scientific figures with Standard Error Bars (&plusmn;SEM), significance letters (a, b, c), and clean journal styling ready for thesis or peer-reviewed manuscripts.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- Plot Controls -->
+                    <div>
+                        <div class="form-group">
+                            <label>Chart Type:</label>
+                            <select id="plotType" onchange="drawScientificPlot()" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;">
+                                <option value="bar">Bar Chart with &plusmn;SEM Error Bars & Letters</option>
+                                <option value="line">Line Graph with Markers & &plusmn;SEM Error Bars</option>
+                                <option value="scatter">Scatter Plot with Linear Regression Trendline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Figure Title (Optional):</label>
+                            <input type="text" id="plotTitle" value="Effect of Dietary Treatments on Final Body Weight (42 d)" oninput="drawScientificPlot()">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label>X-Axis Label:</label>
+                                <input type="text" id="plotXLabel" value="Dietary Treatments" oninput="drawScientificPlot()">
+                            </div>
+                            <div class="form-group">
+                                <label>Y-Axis Label (with Units):</label>
+                                <input type="text" id="plotYLabel" value="Body Weight (g/bird)" oninput="drawScientificPlot()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>X Labels / Numeric Values (comma-separated):</label>
+                            <input type="text" id="plotLabels" value="Control, T1 (0.5%), T2 (1.0%), T3 (1.5%)" oninput="drawScientificPlot()" style="font-family: monospace;">
+                        </div>
+                        <div class="form-group">
+                            <label>Mean / Y Values (comma-separated):</label>
+                            <input type="text" id="plotMeans" value="2432, 2565, 2668, 2610" oninput="drawScientificPlot()" style="font-family: monospace;">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label>&plusmn;SEM Values (for Bar/Line):</label>
+                                <input type="text" id="plotSems" value="18.5, 21.0, 16.2, 19.4" oninput="drawScientificPlot()" style="font-family: monospace;">
+                            </div>
+                            <div class="form-group">
+                                <label>Significance Letters (a, b, c):</label>
+                                <input type="text" id="plotLetters" value="c, b, a, ab" oninput="drawScientificPlot()" style="font-family: monospace;">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Journal Color Palette:</label>
+                            <select id="plotPalette" onchange="drawScientificPlot()" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;">
+                                <option value="academic_blue">Academic Navy & Slate (Color)</option>
+                                <option value="nature_teal">Nature / Elsevier Teal & Emerald</option>
+                                <option value="grayscale">Monochrome Grayscale (Print-Ready B&W)</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
+                            <button type="button" onclick="drawScientificPlot()" class="btn-calc" style="flex: 1;">🔄 Update Figure</button>
+                            <button type="button" onclick="download300DpiPng()" class="btn-calc btn-green" style="flex: 1;">💾 Download PNG (300 DPI)</button>
+                        </div>
+                    </div>
+
+                    <!-- Live High-Res Canvas Preview -->
+                    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <canvas id="pubCanvas" width="2400" height="1500" style="width: 100%; max-width: 620px; height: auto; background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);"></canvas>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.75rem; text-align: center;">Live Preview — Exported file resolution is <strong>2400 × 1500 px (8 × 5 inches @ 300 DPI)</strong>.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -190,7 +267,6 @@
             const d = parseFloat(document.getElementById('expDiff').value) || 10;
             const factor = parseFloat(document.getElementById('expPower').value) || 7.85;
 
-            // r = 2 * factor * (CV / d)^2
             const rRaw = 2 * factor * Math.pow(cv / d, 2);
             const rCeil = Math.max(3, Math.ceil(rRaw));
 
@@ -237,7 +313,6 @@
             const pooledSem = Math.sqrt(msWithin / avgN);
             const expCv = (Math.sqrt(msWithin) / Math.abs(grandMean)) * 100;
 
-            // Approximate two-tailed t_0.05 for dfWithin
             const tCrit = dfWithin >= 30 ? 2.04 : (dfWithin >= 15 ? 2.13 : (dfWithin >= 8 ? 2.31 : 2.57));
             const lsd = tCrit * Math.sqrt((2 * msWithin) / avgN);
 
@@ -282,6 +357,314 @@
             document.getElementById('resRegPct').innerText = (r2 * 100).toFixed(1);
             document.getElementById('regResults').style.display = 'block';
         }
+
+        // 300 DPI Publication Scientific Graph Engine
+        function drawScientificPlot() {
+            const canvas = document.getElementById('pubCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;  // 2400 px
+            const H = canvas.height; // 1500 px
+
+            const plotType = document.getElementById('plotType').value;
+            const title = document.getElementById('plotTitle').value.trim();
+            const xLabel = document.getElementById('plotXLabel').value.trim();
+            const yLabel = document.getElementById('plotYLabel').value.trim();
+            const labels = document.getElementById('plotLabels').value.split(',').map(s => s.trim()).filter(s => s !== '');
+            const means = parseNumbers(document.getElementById('plotMeans').value);
+            const sems = parseNumbers(document.getElementById('plotSems').value);
+            const letters = document.getElementById('plotLetters').value.split(',').map(s => s.trim());
+            const palette = document.getElementById('plotPalette').value;
+
+            // Color palettes
+            let colors = ['#1e3a5f', '#2b6cb0', '#3182ce', '#63b3ed', '#2c5282', '#4a5568'];
+            let lineColor = '#1e3a5f';
+            if (palette === 'nature_teal') {
+                colors = ['#0f766e', '#0d9488', '#14b8a6', '#2dd4bf', '#115e59', '#047857'];
+                lineColor = '#0f766e';
+            } else if (palette === 'grayscale') {
+                colors = ['#1f2937', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db', '#374151'];
+                lineColor = '#111827';
+            }
+
+            // Clear white background (300 DPI standard)
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            if (means.length === 0) return;
+
+            // Margins (scaled for 2400x1500)
+            const margin = { top: title ? 170 : 100, right: 120, bottom: 230, left: 280 };
+            const plotW = W - margin.left - margin.right;
+            const plotH = H - margin.top - margin.bottom;
+
+            // Determine Y range
+            let maxVal = 0;
+            means.forEach((m, i) => {
+                const err = (plotType !== 'scatter' && sems[i]) ? sems[i] : 0;
+                if (m + err > maxVal) maxVal = m + err;
+            });
+            const yMax = maxVal > 0 ? Math.ceil((maxVal * 1.18) / 10) * 10 : 100;
+            const yMin = 0;
+
+            // Draw Title
+            if (title) {
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 52px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(title, margin.left + plotW / 2, 95);
+            }
+
+            // Draw horizontal gridlines & Y ticks
+            const numTicks = 5;
+            ctx.font = '40px Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            for (let i = 0; i <= numTicks; i++) {
+                const val = yMin + (i / numTicks) * (yMax - yMin);
+                const yPos = margin.top + plotH - (i / numTicks) * plotH;
+
+                // Subtle dashed gridline
+                if (i > 0) {
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([12, 12]);
+                    ctx.beginPath();
+                    ctx.moveTo(margin.left, yPos);
+                    ctx.lineTo(margin.left + plotW, yPos);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                // Tick mark
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(margin.left - 18, yPos);
+                ctx.lineTo(margin.left, yPos);
+                ctx.stroke();
+
+                // Tick label
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(Number.isInteger(val) ? val.toString() : val.toFixed(1), margin.left - 30, yPos);
+            }
+
+            // Draw Axes (L-frame standard for scientific journals)
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(margin.left, margin.top);
+            ctx.lineTo(margin.left, margin.top + plotH);
+            ctx.lineTo(margin.left + plotW, margin.top + plotH);
+            ctx.stroke();
+
+            // Y-Axis Label (Rotated)
+            ctx.save();
+            ctx.translate(85, margin.top + plotH / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 46px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(yLabel, 0, 0);
+            ctx.restore();
+
+            // X-Axis Label
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 46px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(xLabel, margin.left + plotW / 2, H - 85);
+
+            const n = means.length;
+
+            if (plotType === 'bar' || plotType === 'line') {
+                const slotW = plotW / n;
+                const barW = Math.min(220, slotW * 0.52);
+                const points = [];
+
+                means.forEach((m, i) => {
+                    const cx = margin.left + slotW * (i + 0.5);
+                    const cy = margin.top + plotH - ((m - yMin) / (yMax - yMin)) * plotH;
+                    points.push({ x: cx, y: cy });
+
+                    // X Tick & Label
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, margin.top + plotH);
+                    ctx.lineTo(cx, margin.top + plotH + 18);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 40px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText(labels[i] || ('T' + (i + 1)), cx, margin.top + plotH + 30);
+
+                    if (plotType === 'bar') {
+                        const barH = (margin.top + plotH) - cy;
+                        ctx.fillStyle = colors[i % colors.length];
+                        ctx.fillRect(cx - barW / 2, cy, barW, barH);
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.lineWidth = 4;
+                        ctx.strokeRect(cx - barW / 2, cy, barW, barH);
+                    }
+                });
+
+                // If line plot, connect points
+                if (plotType === 'line' && points.length > 1) {
+                    ctx.strokeStyle = lineColor;
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.moveTo(points[0].x, points[0].y);
+                    for (let i = 1; i < points.length; i++) {
+                        ctx.lineTo(points[i].x, points[i].y);
+                    }
+                    ctx.stroke();
+
+                    points.forEach(pt => {
+                        ctx.fillStyle = lineColor;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 5;
+                        ctx.stroke();
+                    });
+                }
+
+                // Draw Error Bars (+-SEM) & Significance Letters
+                means.forEach((m, i) => {
+                    const cx = points[i].x;
+                    const cy = points[i].y;
+                    const err = sems[i] || 0;
+                    const errPx = (err / (yMax - yMin)) * plotH;
+
+                    if (err > 0) {
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.lineWidth = 5;
+                        const capW = 36;
+                        // Vertical error line
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy - errPx);
+                        ctx.lineTo(cx, cy + errPx);
+                        // Top cap
+                        ctx.moveTo(cx - capW, cy - errPx);
+                        ctx.lineTo(cx + capW, cy - errPx);
+                        // Bottom cap
+                        ctx.moveTo(cx - capW, cy + errPx);
+                        ctx.lineTo(cx + capW, cy + errPx);
+                        ctx.stroke();
+                    }
+
+                    // Significance letter above error bar
+                    const letter = letters[i] || '';
+                    if (letter) {
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = 'bold 42px Arial, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'bottom';
+                        ctx.fillText(letter, cx, cy - errPx - 18);
+                    }
+                });
+            } else if (plotType === 'scatter') {
+                const xNums = labels.map(Number);
+                if (xNums.some(isNaN) || xNums.length !== n) {
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.font = 'bold 40px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('For Scatter Plot, enter numeric X values (e.g. 1, 2, 3, 4)', margin.left + plotW / 2, margin.top + plotH / 2);
+                    return;
+                }
+
+                const xMin = Math.min(...xNums);
+                const xMax = Math.max(...xNums);
+                const xSpan = (xMax - xMin) || 1;
+                const xPad = xSpan * 0.1;
+                const xStart = Math.max(0, xMin - xPad);
+                const xEnd = xMax + xPad;
+
+                // X ticks
+                for (let i = 0; i <= 5; i++) {
+                    const xv = xStart + (i / 5) * (xEnd - xStart);
+                    const xp = margin.left + (i / 5) * plotW;
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(xp, margin.top + plotH);
+                    ctx.lineTo(xp, margin.top + plotH + 18);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '40px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText(xv.toFixed(1), xp, margin.top + plotH + 30);
+                }
+
+                // Linear regression fit
+                const meanX = xNums.reduce((a, b) => a + b, 0) / n;
+                const meanY = means.reduce((a, b) => a + b, 0) / n;
+                let sxy = 0, sxx = 0, syy = 0;
+                for (let i = 0; i < n; i++) {
+                    sxy += (xNums[i] - meanX) * (means[i] - meanY);
+                    sxx += Math.pow(xNums[i] - meanX, 2);
+                    syy += Math.pow(means[i] - meanY, 2);
+                }
+                const slope = sxy / sxx;
+                const intercept = meanY - slope * meanX;
+                const r2 = Math.pow(sxy / Math.sqrt(sxx * syy), 2);
+
+                // Draw trendline
+                const y1 = slope * xStart + intercept;
+                const y2 = slope * xEnd + intercept;
+                const px1 = margin.left;
+                const py1 = margin.top + plotH - ((y1 - yMin) / (yMax - yMin)) * plotH;
+                const px2 = margin.left + plotW;
+                const py2 = margin.top + plotH - ((y2 - yMin) / (yMax - yMin)) * plotH;
+
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 6;
+                ctx.setLineDash([18, 12]);
+                ctx.beginPath();
+                ctx.moveTo(px1, py1);
+                ctx.lineTo(px2, py2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Plot points
+                for (let i = 0; i < n; i++) {
+                    const px = margin.left + ((xNums[i] - xStart) / (xEnd - xStart)) * plotW;
+                    const py = margin.top + plotH - ((means[i] - yMin) / (yMax - yMin)) * plotH;
+                    ctx.fillStyle = lineColor;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 20, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Display Equation & R2 box
+                const sign = intercept >= 0 ? ' + ' : ' - ';
+                const eqText = `Y = ${slope.toFixed(2)}X${sign}${Math.abs(intercept).toFixed(2)}   |   R² = ${r2.toFixed(4)}`;
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 42px Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.fillText(eqText, margin.left + 50, margin.top + 40);
+            }
+        }
+
+        function download300DpiPng() {
+            drawScientificPlot();
+            const canvas = document.getElementById('pubCanvas');
+            const link = document.createElement('a');
+            link.download = 'Scientific_Figure_300DPI.png';
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        }
+
+        // Auto-draw default chart on page load
+        window.addEventListener('DOMContentLoaded', drawScientificPlot);
     </script>
 
     <footer>
