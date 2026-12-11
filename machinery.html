@@ -24,7 +24,7 @@
     <section class="course-page-header">
         <span class="tag">المسار التدريبي الثالث</span>
         <h1>تصميم وتطوير آلات ومعدات الإنتاج الحيواني</h1>
-        <p>الأسس الهندسية لتصميم أنظمة تداول الأعلاف، المطاحن والخلاطات، خطوط التغذية الآلية، وحساب القدرة الميكانيكية.</p>
+        <p>الأسس الهندسية لتصميم خطوط تصنيع الأعلاف المتكاملة: التداول، الجرش، الخلط، الطبخ البخاري، الكبس، التبريد، والتعبئة.</p>
     </section>
 
     <section class="lessons-container">
@@ -45,10 +45,10 @@
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 02</span>
-                <h3>هندسة مطاحن الأعلاف المطرقية والخلاطات الأفقية والرأسية</h3>
-                <p>تحديد نعومة الجرش، كفاءة الخلط والتجانس (CV%)، وحساب السعة التشغيلية لوحدات تحضير العلف في المزارع.</p>
+                <h3>هندسة خطوط تصنيع الأعلاف (الجرش، الخلط، الطبخ، الكبس، التبريد والتعبئة)</h3>
+                <p>حسابات القدرة النوعية للمطاحن والمكابس، اتزان الطاقة في المكيف البخاري والمبرد، وتصميم وحدات الوزن والتعبئة.</p>
                 <div class="lesson-actions">
-                    <a href="#calculators" class="btn-pdf">⚙️ الانتقال إلى الحاسبات الهندسية للآلات</a>
+                    <a href="#calculators" class="btn-pdf">⚙️ الانتقال إلى الحاسبات الهندسية المتكاملة (6 مراحل)</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -57,19 +57,19 @@
         </div>
     </section>
 
-    <!-- Engineering Calculators for Livestock Machinery (English LTR) -->
+    <!-- Engineering Calculators for Complete Feed Mill Line (English LTR) -->
     <section id="calculators" class="calc-section" dir="ltr" style="text-align: left;">
         <div class="calc-container">
             <div class="calc-header">
-                <span class="tag">Free Engineering Tools</span>
-                <h2>Livestock & Feed Machinery Design Calculators</h2>
-                <p>Applied mechanical engineering calculators for sizing screw conveyors and feed mixing/milling units.</p>
+                <span class="tag">Complete 6-Stage Feed Line Tools</span>
+                <h2>Feed Mill Machinery Design Calculators (Full Production Line)</h2>
+                <p>Sequential mechanical and thermal engineering calculators from raw material conveying to cooling and final bagging.</p>
             </div>
 
             <div class="calc-grid">
                 <!-- 1. Screw Conveyor (Auger) Calculator -->
                 <div class="calc-card">
-                    <h3>⚙️ Screw Conveyor (Auger) Design</h3>
+                    <h3>⚙️ 1. Screw Conveyor (Auger) Design</h3>
                     <div class="form-group">
                         <label>Screw Outer Diameter - D (mm):</label>
                         <input type="number" id="augerDia" value="150" min="50" step="10">
@@ -87,7 +87,7 @@
                         <input type="number" id="augerLength" value="12" min="1" step="1">
                     </div>
                     <div class="form-group">
-                        <label>Feed Bulk Density (kg/m<sup>3</sup>) [Mash ~ 580, Pellets ~ 650]:</label>
+                        <label>Feed Bulk Density (kg/m<sup>3</sup>):</label>
                         <input type="number" id="feedDensity" value="600" min="300" step="10">
                     </div>
                     <button type="button" onclick="calculateAuger()" class="btn-calc">Calculate Conveyor Specs</button>
@@ -96,13 +96,47 @@
                         <p>🔹 <strong>Volumetric Capacity (at 35% fill):</strong> <span id="resVolCap"></span> m<sup>3</sup>/h</p>
                         <p>🔹 <strong>Mass Throughput Capacity:</strong> <span id="resMassCap"></span> ton/h</p>
                         <p>🔹 <strong>Linear Feed Velocity:</strong> <span id="resLinearVel"></span> m/s</p>
-                        <p>🔹 <strong>Estimated Motor Power (incl. inclination & friction):</strong> <span id="resMotorPower"></span> kW (<span id="resMotorHp"></span> HP)</p>
+                        <p>🔹 <strong>Estimated Motor Power:</strong> <span id="resMotorPower"></span> kW (<span id="resMotorHp"></span> HP)</p>
                     </div>
                 </div>
 
-                <!-- 2. Feed Mill & Mixer Sizing Calculator -->
+                <!-- 2. Hammer Mill Design Calculator -->
                 <div class="calc-card">
-                    <h3>🏭 Farm Feed Mill & Mixer Sizing</h3>
+                    <h3>🔨 2. Hammer Mill Design & Power</h3>
+                    <div class="form-group">
+                        <label>Target Grinding Capacity (ton/h):</label>
+                        <input type="number" id="millCap" value="2.0" min="0.2" step="0.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Grain Type & Specific Energy (kWh/ton):</label>
+                        <select id="grainEnergy" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+                            <option value="8.5">Corn - Medium Grind 4mm (8.5 kWh/ton)</option>
+                            <option value="11.0">Corn - Fine Grind 2.5mm (11.0 kWh/ton)</option>
+                            <option value="13.5">Barley / Oats - High Fiber (13.5 kWh/ton)</option>
+                            <option value="7.5">Wheat / Sorghum - Coarse 5mm (7.5 kWh/ton)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Rotor Tip-to-Tip Diameter (mm):</label>
+                        <input type="number" id="rotorDia" value="500" min="250" step="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Rotor Speed (RPM) [50Hz Direct: 1450 or 2900]:</label>
+                        <input type="number" id="rotorRpm" value="2900" min="1000" step="50">
+                    </div>
+                    <button type="button" onclick="calculateMill()" class="btn-calc">Calculate Hammer Mill Specs</button>
+
+                    <div id="millResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Hammer Tip Speed:</strong> <span id="resTipSpeed"></span> m/s <span id="resSpeedStatus"></span></p>
+                        <p>🔹 <strong>Required Mill Motor Power:</strong> <span id="resMillKw"></span> kW (<span id="resMillHp"></span> HP)</p>
+                        <p>🔹 <strong>Minimum Screen Open Area:</strong> <span id="resScreenArea"></span> cm<sup>2</sup></p>
+                        <p>🔹 <strong>Recommended Number of Hammers:</strong> <span id="resHammers"></span> hammers</p>
+                    </div>
+                </div>
+
+                <!-- 3. Feed Mixer Sizing Calculator -->
+                <div class="calc-card">
+                    <h3>🏭 3. Batch Feed Mixer Sizing</h3>
                     <div class="form-group">
                         <label>Daily Herd/Flock Feed Demand (tons/day):</label>
                         <input type="number" id="dailyDemand" value="6" min="0.5" step="0.5">
@@ -112,20 +146,117 @@
                         <input type="number" id="opHours" value="4" min="1" max="24" step="0.5">
                     </div>
                     <div class="form-group">
-                        <label>Mixer Cycle Time (min) [Loading + Mixing + Discharge]:</label>
+                        <label>Mixer Cycle Time (min) [Load + Mix + Unload]:</label>
                         <input type="number" id="cycleTime" value="15" min="5" step="1">
                     </div>
                     <div class="form-group">
                         <label>Feed Bulk Density (kg/m<sup>3</sup>):</label>
                         <input type="number" id="mixerDensity" value="580" min="300" step="10">
                     </div>
-                    <button type="button" onclick="calculateMixer()" class="btn-calc btn-green">Calculate Mill & Mixer Size</button>
+                    <button type="button" onclick="calculateMixer()" class="btn-calc btn-green">Calculate Mixer Specs</button>
 
                     <div id="mixerResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
-                        <p>🔸 <strong>Required Plant Hourly Output:</strong> <span id="resPlantRate"></span> ton/h</p>
+                        <p>🔸 <strong>Required Hourly Line Output:</strong> <span id="resPlantRate"></span> ton/h</p>
                         <p>🔸 <strong>Batches per Hour:</strong> <span id="resBatchesHr"></span> batches/h</p>
                         <p>🔸 <strong>Required Mixer Batch Weight:</strong> <span id="resBatchWeight"></span> kg/batch</p>
-                        <p>🔸 <strong>Effective Mixer Chamber Volume (at 75% fill):</strong> <span id="resMixerVol"></span> m<sup>3</sup></p>
+                        <p>🔸 <strong>Effective Mixer Chamber Volume (75% fill):</strong> <span id="resMixerVol"></span> m<sup>3</sup></p>
+                        <p>🔸 <strong>Est. Horizontal Mixer Motor Power:</strong> <span id="resMixerKw"></span> kW (<span id="resMixerHp"></span> HP)</p>
+                    </div>
+                </div>
+
+                <!-- 4. Steam Conditioning & Pellet Mill Calculator -->
+                <div class="calc-card">
+                    <h3>🔥 4. Steam Conditioning & Pellet Mill</h3>
+                    <div class="form-group">
+                        <label>Pelleting Line Capacity (ton/h):</label>
+                        <input type="number" id="pelletCap" value="2.0" min="0.2" step="0.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Mash Temperature (°C):</label>
+                        <input type="number" id="initTemp" value="25" min="5" max="45" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Conditioning Temp (°C) [Poultry: 80-85°C]:</label>
+                        <input type="number" id="targetTemp" value="82" min="65" max="95" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Die Hole & Ration Type (Specific Pelleting Energy):</label>
+                        <select id="pelletEnergy" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+                            <option value="14">Broiler Feed - 3.5 to 4.5 mm Die (14 kWh/ton)</option>
+                            <option value="18">Starter / Fine Pellets - 2.5 to 3 mm Die (18 kWh/ton)</option>
+                            <option value="22">Ruminant / High Fiber - 6 to 8 mm Die (22 kWh/ton)</option>
+                            <option value="26">Aqua / Sinking Fish Feed - 2 mm Die (26 kWh/ton)</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="calculatePelleting()" class="btn-calc btn-green">Calculate Steam & Pellet Press</button>
+
+                    <div id="pelletResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Required Dry Steam Flow (at 2.5-3 bar):</strong> <span id="resSteamFlow"></span> kg/h (<span id="resSteamPct"></span>% of feed)</p>
+                        <p>🔸 <strong>Added Moisture from Steam:</strong> +<span id="resMoistureAdd"></span>% (Target Mash: ~16.5%)</p>
+                        <p>🔸 <strong>Main Pellet Mill Motor Power:</strong> <span id="resPelletKw"></span> kW (<span id="resPelletHp"></span> HP)</p>
+                        <p>🔸 <strong>Pellet Discharge Temp (after Die friction):</strong> ~<span id="resHotPelletTemp"></span> °C</p>
+                    </div>
+                </div>
+
+                <!-- 5. Counterflow Pellet Cooler Calculator -->
+                <div class="calc-card">
+                    <h3>❄️ 5. Counterflow Pellet Cooler Design</h3>
+                    <div class="form-group">
+                        <label>Hot Pellet Throughput (ton/h):</label>
+                        <input type="number" id="coolerCap" value="2.0" min="0.2" step="0.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Ambient Air Temperature (°C):</label>
+                        <input type="number" id="ambientTemp" value="30" min="5" max="50" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Retention Time in Cooler (min) [Standard: 10-15 min]:</label>
+                        <input type="number" id="retentionTime" value="12" min="6" max="25" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Pellet Bulk Density (kg/m<sup>3</sup>):</label>
+                        <input type="number" id="pelletDensity" value="650" min="450" step="10">
+                    </div>
+                    <button type="button" onclick="calculateCooler()" class="btn-calc">Calculate Cooler & Fan Specs</button>
+
+                    <div id="coolerResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Target Discharged Pellet Temp (Ambient + 5°C):</strong> <span id="resCooledTemp"></span> °C (Moisture &le; 12.5%)</p>
+                        <p>🔹 <strong>Required Cooler Bin Volume:</strong> <span id="resCoolerVol"></span> m<sup>3</sup></p>
+                        <p>🔹 <strong>Cooling Fan Airflow Rate:</strong> <span id="resCoolerAirFlow"></span> m<sup>3</sup>/h</p>
+                        <p>🔹 <strong>Cooling Centrifugal Fan Power (at 1,800 Pa):</strong> <span id="resCoolerFanKw"></span> kW (<span id="resCoolerFanHp"></span> HP)</p>
+                    </div>
+                </div>
+
+                <!-- 6. Automatic Bagging & Packaging Line Calculator -->
+                <div class="calc-card">
+                    <h3>📦 6. Automatic Bagging & Packaging Line</h3>
+                    <div class="form-group">
+                        <label>Finished Feed Line Rate (ton/h):</label>
+                        <input type="number" id="baggingCap" value="2.0" min="0.2" step="0.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Standard Bag Weight (kg):</label>
+                        <select id="bagWeight" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+                            <option value="50">50 kg Woven PP Bag (Commercial Standard)</option>
+                            <option value="40">40 kg Bag</option>
+                            <option value="25">25 kg Bag (Specialty / Concentrate)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Surge Bin Buffer Time (min) [Before Scale]:</label>
+                        <input type="number" id="bufferMin" value="30" min="10" max="120" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Feed Bulk Density (kg/m<sup>3</sup>):</label>
+                        <input type="number" id="bagDensity" value="650" min="450" step="10">
+                    </div>
+                    <button type="button" onclick="calculateBagging()" class="btn-calc btn-green">Calculate Bagging Line Specs</button>
+
+                    <div id="baggingResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Bagging Speed Required:</strong> <span id="resBagsHr"></span> bags/h (<span id="resBagsMin"></span> bags/min)</p>
+                        <p>🔸 <strong>Weighing Cycle Time per Bag:</strong> <span id="resSecPerBag"></span> sec/bag</p>
+                        <p>🔸 <strong>Surge Hopper Volume (above Weigher):</strong> <span id="resSurgeVol"></span> m<sup>3</sup></p>
+                        <p>🔸 <strong>Recommended Scale Type:</strong> <span id="resScaleType"></span></p>
                     </div>
                 </div>
             </div>
@@ -134,20 +265,18 @@
 
     <script>
         function calculateAuger() {
-            const D = (parseFloat(document.getElementById('augerDia').value) || 150) / 1000; // meters
-            const S = (parseFloat(document.getElementById('augerPitch').value) || 150) / 1000; // meters
+            const D = (parseFloat(document.getElementById('augerDia').value) || 150) / 1000;
+            const S = (parseFloat(document.getElementById('augerPitch').value) || 150) / 1000;
             const N = parseFloat(document.getElementById('augerRpm').value) || 120;
             const L = parseFloat(document.getElementById('augerLength').value) || 12;
             const rho = parseFloat(document.getElementById('feedDensity').value) || 600;
-            const fillFactor = 0.35; // standard fill factor for grains/feed
+            const fillFactor = 0.35;
 
-            // Q_vol = 60 * (pi/4) * D^2 * S * N * phi
             const volCap = 60 * (Math.PI / 4) * Math.pow(D, 2) * S * N * fillFactor;
-            const massCap = (volCap * rho) / 1000; // ton/h
-            const linearVel = (S * N) / 60; // m/s
-            // Power P(kW) = (Q_mass * L * C0) / 367 + safety factor (C0 ~ 2.5 for feed)
+            const massCap = (volCap * rho) / 1000;
+            const linearVel = (S * N) / 60;
             const rawPower = (massCap * L * 2.5) / 367;
-            const motorPower = Math.max(0.55, rawPower * 1.35); // with drive efficiency & inclination margin
+            const motorPower = Math.max(0.55, rawPower * 1.35);
             const motorHp = motorPower * 1.341;
 
             document.getElementById('resVolCap').innerText = volCap.toFixed(2);
@@ -158,23 +287,130 @@
             document.getElementById('augerResults').style.display = 'block';
         }
 
+        function calculateMill() {
+            const cap = parseFloat(document.getElementById('millCap').value) || 2.0;
+            const specEnergy = parseFloat(document.getElementById('grainEnergy').value) || 8.5;
+            const rotorDiaM = (parseFloat(document.getElementById('rotorDia').value) || 500) / 1000;
+            const rpm = parseFloat(document.getElementById('rotorRpm').value) || 2900;
+
+            const tipSpeed = (Math.PI * rotorDiaM * rpm) / 60;
+            let speedNote = "(Optimal: 55-85 m/s)";
+            if (tipSpeed < 55) speedNote = "(Low - Coarse grind)";
+            if (tipSpeed > 90) speedNote = "(High - Excess heat)";
+
+            const millKw = cap * specEnergy * 1.25;
+            const millHp = millKw * 1.341;
+            const screenArea = Math.round(cap * 800);
+            const hammers = Math.max(12, Math.ceil((cap * 18) / 2) * 2);
+
+            document.getElementById('resTipSpeed').innerText = tipSpeed.toFixed(1);
+            document.getElementById('resSpeedStatus').innerText = speedNote;
+            document.getElementById('resMillKw').innerText = millKw.toFixed(1);
+            document.getElementById('resMillHp').innerText = millHp.toFixed(1);
+            document.getElementById('resScreenArea').innerText = screenArea.toLocaleString('en-US');
+            document.getElementById('resHammers').innerText = hammers;
+            document.getElementById('millResults').style.display = 'block';
+        }
+
         function calculateMixer() {
             const demand = parseFloat(document.getElementById('dailyDemand').value) || 6;
             const hours = parseFloat(document.getElementById('opHours').value) || 4;
             const cycleMin = parseFloat(document.getElementById('cycleTime').value) || 15;
             const rho = parseFloat(document.getElementById('mixerDensity').value) || 580;
 
-            const plantRate = demand / hours; // ton/h
+            const plantRate = demand / hours;
             const batchesHr = 60 / cycleMin;
-            const batchWeight = (plantRate * 1000) / batchesHr; // kg
-            const materialVol = batchWeight / rho; // m3
-            const chamberVol = materialVol / 0.75; // 75% effective fill
+            const batchWeight = (plantRate * 1000) / batchesHr;
+            const materialVol = batchWeight / rho;
+            const chamberVol = materialVol / 0.75;
+            const mixerKw = Math.max(2.2, (batchWeight / 1000) * 9.0);
+            const mixerHp = mixerKw * 1.341;
 
             document.getElementById('resPlantRate').innerText = plantRate.toFixed(2);
             document.getElementById('resBatchesHr').innerText = batchesHr.toFixed(1);
             document.getElementById('resBatchWeight').innerText = Math.round(batchWeight).toLocaleString('en-US');
             document.getElementById('resMixerVol').innerText = chamberVol.toFixed(2);
+            document.getElementById('resMixerKw').innerText = mixerKw.toFixed(1);
+            document.getElementById('resMixerHp').innerText = mixerHp.toFixed(1);
             document.getElementById('mixerResults').style.display = 'block';
+        }
+
+        function calculatePelleting() {
+            const cap = parseFloat(document.getElementById('pelletCap').value) || 2.0;
+            const t1 = parseFloat(document.getElementById('initTemp').value) || 25;
+            const t2 = parseFloat(document.getElementById('targetTemp').value) || 82;
+            const specPelletEnergy = parseFloat(document.getElementById('pelletEnergy').value) || 14;
+
+            const deltaT = Math.max(0, t2 - t1);
+            const massFeedKgHr = cap * 1000;
+            const heatRequiredKjHr = massFeedKgHr * 1.85 * deltaT;
+            const steamKgHr = heatRequiredKjHr / (2250 * 0.85);
+            const steamPct = (steamKgHr / massFeedKgHr) * 100;
+
+            const pelletKw = cap * specPelletEnergy * 1.25;
+            const pelletHp = pelletKw * 1.341;
+            const hotPelletTemp = t2 + 6; // ~5-8°C friction rise across die
+
+            document.getElementById('resSteamFlow').innerText = Math.round(steamKgHr).toLocaleString('en-US');
+            document.getElementById('resSteamPct').innerText = steamPct.toFixed(2);
+            document.getElementById('resMoistureAdd').innerText = steamPct.toFixed(2);
+            document.getElementById('resPelletKw').innerText = pelletKw.toFixed(1);
+            document.getElementById('resPelletHp').innerText = pelletHp.toFixed(1);
+            document.getElementById('resHotPelletTemp').innerText = hotPelletTemp;
+            document.getElementById('pelletResults').style.display = 'block';
+        }
+
+        function calculateCooler() {
+            const cap = parseFloat(document.getElementById('coolerCap').value) || 2.0;
+            const ambTemp = parseFloat(document.getElementById('ambientTemp').value) || 30;
+            const retMin = parseFloat(document.getElementById('retentionTime').value) || 12;
+            const rho = parseFloat(document.getElementById('pelletDensity').value) || 650;
+
+            const cooledTemp = ambTemp + 5;
+            // Mass held in cooler = (cap * 1000) * (retMin / 60)
+            const heldMassKg = (cap * 1000) * (retMin / 60);
+            const coolerVol = (heldMassKg / rho) * 1.25; // +25% headspace for air plenum
+
+            // Specific cooling airflow ~ 1,250 m3/h per ton/h (higher in hot ambient climates)
+            const airFactor = ambTemp > 32 ? 1400 : 1200;
+            const airFlowM3Hr = Math.round(cap * airFactor);
+            const airFlowM3Sec = airFlowM3Hr / 3600;
+
+            // Fan Power P(kW) = (Q_m3s * dP_Pa) / (1000 * eta_fan), dP ~ 1800 Pa (cooler + cyclone), eta ~ 0.65
+            const fanKw = Math.max(1.5, (airFlowM3Sec * 1800) / (1000 * 0.65));
+            const fanHp = fanKw * 1.341;
+
+            document.getElementById('resCooledTemp').innerText = cooledTemp;
+            document.getElementById('resCoolerVol').innerText = coolerVol.toFixed(2);
+            document.getElementById('resCoolerAirFlow').innerText = airFlowM3Hr.toLocaleString('en-US');
+            document.getElementById('resCoolerFanKw').innerText = fanKw.toFixed(2);
+            document.getElementById('resCoolerFanHp').innerText = fanHp.toFixed(2);
+            document.getElementById('coolerResults').style.display = 'block';
+        }
+
+        function calculateBagging() {
+            const cap = parseFloat(document.getElementById('baggingCap').value) || 2.0;
+            const bagWt = parseFloat(document.getElementById('bagWeight').value) || 50;
+            const bufferMin = parseFloat(document.getElementById('bufferMin').value) || 30;
+            const rho = parseFloat(document.getElementById('bagDensity').value) || 650;
+
+            const bagsHr = (cap * 1000) / bagWt;
+            const bagsMin = bagsHr / 60;
+            const secPerBag = 3600 / bagsHr;
+
+            const bufferMassKg = (cap * 1000) * (bufferMin / 60);
+            const surgeVol = (bufferMassKg / rho) * 1.15; // +15% cone allowance
+
+            let scaleType = "Single-Hopper Gross Weigher (up to 4 bags/min)";
+            if (bagsMin > 4 && bagsMin <= 8) scaleType = "Single-Hopper Net Weigher (4 - 8 bags/min)";
+            if (bagsMin > 8) scaleType = "High-Speed Duplex Net Weigher (> 8 bags/min)";
+
+            document.getElementById('resBagsHr').innerText = Math.ceil(bagsHr);
+            document.getElementById('resBagsMin').innerText = bagsMin.toFixed(1);
+            document.getElementById('resSecPerBag').innerText = secPerBag.toFixed(1);
+            document.getElementById('resSurgeVol').innerText = surgeVol.toFixed(2);
+            document.getElementById('resScaleType').innerText = scaleType;
+            document.getElementById('baggingResults').style.display = 'block';
         }
     </script>
 
