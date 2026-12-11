@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسار تصميم الآلات الزراعية | أ.د. أسعد يوسف خضير</title>
+    <title>مسار تصميم آلات الإنتاج الحيواني | أ.د. أسعد يوسف خضير</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,18 +23,18 @@
 
     <section class="course-page-header">
         <span class="tag">المسار التدريبي الثالث</span>
-        <h1>تصميم وتطوير آلات ومعدات الإنتاج الحيواني والزراعي</h1>
-        <p>أسس التصميم الميكانيكي، حسابات القدرة والكفاءة، وتصنيع المعدات المتخصصة.</p>
+        <h1>تصميم وتطوير آلات ومعدات الإنتاج الحيواني</h1>
+        <p>الأسس الهندسية لتصميم أنظمة تداول الأعلاف، المطاحن والخلاطات، خطوط التغذية الآلية، وحساب القدرة الميكانيكية.</p>
     </section>
 
     <section class="lessons-container">
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 01</span>
-                <h3>مبادئ تصميم المعدات الميكانيكية في مزارع الإنتاج الحيواني</h3>
-                <p>تحليل المتطلبات التشغيلية، اختيار المواد الهندسية، ومعايير السلامة والكفاءة.</p>
+                <h3>تصميم النواقل الحلزونية (Augers) وأنظمة تداول الأعلاف</h3>
+                <p>حساب السعة الحجمية والوزنية للنواقل الحلزونية، تأثير معامل الامتلاء وزاوية الميل، واختيار القدرة المناسبة للمحركات.</p>
                 <div class="lesson-actions">
-                    <a href="#" class="btn-pdf">📄 تحميل المحاضرة العلمية (PDF)</a>
+                    <a href="feed-machinery-guide.html" class="btn-pdf">📄 عرض وتحميل جداول تصميم معدات الأعلاف (PDF)</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -45,10 +45,10 @@
         <div class="lesson-box">
             <div class="lesson-info">
                 <span class="lesson-num">الدرس 02</span>
-                <h3>تقييم الأداء الميداني واختبار الآلات الزراعية</h3>
-                <p>طرق قياس الإنتاجية، استهلاك الطاقة، وتحسين كفاءة المنظومات الميكانيكية.</p>
+                <h3>هندسة مطاحن الأعلاف المطرقية والخلاطات الأفقية والرأسية</h3>
+                <p>تحديد نعومة الجرش، كفاءة الخلط والتجانس (CV%)، وحساب السعة التشغيلية لوحدات تحضير العلف في المزارع.</p>
                 <div class="lesson-actions">
-                    <a href="#" class="btn-pdf">📄 تحميل دليل الاختبارات (PDF)</a>
+                    <a href="#calculators" class="btn-pdf">⚙️ الانتقال إلى الحاسبات الهندسية للآلات</a>
                 </div>
             </div>
             <div class="lesson-video">
@@ -56,6 +56,127 @@
             </div>
         </div>
     </section>
+
+    <!-- Engineering Calculators for Livestock Machinery (English LTR) -->
+    <section id="calculators" class="calc-section" dir="ltr" style="text-align: left;">
+        <div class="calc-container">
+            <div class="calc-header">
+                <span class="tag">Free Engineering Tools</span>
+                <h2>Livestock & Feed Machinery Design Calculators</h2>
+                <p>Applied mechanical engineering calculators for sizing screw conveyors and feed mixing/milling units.</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- 1. Screw Conveyor (Auger) Calculator -->
+                <div class="calc-card">
+                    <h3>⚙️ Screw Conveyor (Auger) Design</h3>
+                    <div class="form-group">
+                        <label>Screw Outer Diameter - D (mm):</label>
+                        <input type="number" id="augerDia" value="150" min="50" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Screw Pitch - S (mm) [Standard S = D]:</label>
+                        <input type="number" id="augerPitch" value="150" min="50" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Rotational Speed - N (RPM):</label>
+                        <input type="number" id="augerRpm" value="120" min="10" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Conveyor Length - L (m):</label>
+                        <input type="number" id="augerLength" value="12" min="1" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Feed Bulk Density (kg/m<sup>3</sup>) [Mash ~ 580, Pellets ~ 650]:</label>
+                        <input type="number" id="feedDensity" value="600" min="300" step="10">
+                    </div>
+                    <button type="button" onclick="calculateAuger()" class="btn-calc">Calculate Conveyor Specs</button>
+
+                    <div id="augerResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔹 <strong>Volumetric Capacity (at 35% fill):</strong> <span id="resVolCap"></span> m<sup>3</sup>/h</p>
+                        <p>🔹 <strong>Mass Throughput Capacity:</strong> <span id="resMassCap"></span> ton/h</p>
+                        <p>🔹 <strong>Linear Feed Velocity:</strong> <span id="resLinearVel"></span> m/s</p>
+                        <p>🔹 <strong>Estimated Motor Power (incl. inclination & friction):</strong> <span id="resMotorPower"></span> kW (<span id="resMotorHp"></span> HP)</p>
+                    </div>
+                </div>
+
+                <!-- 2. Feed Mill & Mixer Sizing Calculator -->
+                <div class="calc-card">
+                    <h3>🏭 Farm Feed Mill & Mixer Sizing</h3>
+                    <div class="form-group">
+                        <label>Daily Herd/Flock Feed Demand (tons/day):</label>
+                        <input type="number" id="dailyDemand" value="6" min="0.5" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Available Operating Hours per Day (h):</label>
+                        <input type="number" id="opHours" value="4" min="1" max="24" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Mixer Cycle Time (min) [Loading + Mixing + Discharge]:</label>
+                        <input type="number" id="cycleTime" value="15" min="5" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Feed Bulk Density (kg/m<sup>3</sup>):</label>
+                        <input type="number" id="mixerDensity" value="580" min="300" step="10">
+                    </div>
+                    <button type="button" onclick="calculateMixer()" class="btn-calc btn-green">Calculate Mill & Mixer Size</button>
+
+                    <div id="mixerResults" class="calc-results" style="display: none; border-right: none; border-left: 4px solid #27ae60;">
+                        <p>🔸 <strong>Required Plant Hourly Output:</strong> <span id="resPlantRate"></span> ton/h</p>
+                        <p>🔸 <strong>Batches per Hour:</strong> <span id="resBatchesHr"></span> batches/h</p>
+                        <p>🔸 <strong>Required Mixer Batch Weight:</strong> <span id="resBatchWeight"></span> kg/batch</p>
+                        <p>🔸 <strong>Effective Mixer Chamber Volume (at 75% fill):</strong> <span id="resMixerVol"></span> m<sup>3</sup></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calculateAuger() {
+            const D = (parseFloat(document.getElementById('augerDia').value) || 150) / 1000; // meters
+            const S = (parseFloat(document.getElementById('augerPitch').value) || 150) / 1000; // meters
+            const N = parseFloat(document.getElementById('augerRpm').value) || 120;
+            const L = parseFloat(document.getElementById('augerLength').value) || 12;
+            const rho = parseFloat(document.getElementById('feedDensity').value) || 600;
+            const fillFactor = 0.35; // standard fill factor for grains/feed
+
+            // Q_vol = 60 * (pi/4) * D^2 * S * N * phi
+            const volCap = 60 * (Math.PI / 4) * Math.pow(D, 2) * S * N * fillFactor;
+            const massCap = (volCap * rho) / 1000; // ton/h
+            const linearVel = (S * N) / 60; // m/s
+            // Power P(kW) = (Q_mass * L * C0) / 367 + safety factor (C0 ~ 2.5 for feed)
+            const rawPower = (massCap * L * 2.5) / 367;
+            const motorPower = Math.max(0.55, rawPower * 1.35); // with drive efficiency & inclination margin
+            const motorHp = motorPower * 1.341;
+
+            document.getElementById('resVolCap').innerText = volCap.toFixed(2);
+            document.getElementById('resMassCap').innerText = massCap.toFixed(2);
+            document.getElementById('resLinearVel').innerText = linearVel.toFixed(2);
+            document.getElementById('resMotorPower').innerText = motorPower.toFixed(2);
+            document.getElementById('resMotorHp').innerText = motorHp.toFixed(2);
+            document.getElementById('augerResults').style.display = 'block';
+        }
+
+        function calculateMixer() {
+            const demand = parseFloat(document.getElementById('dailyDemand').value) || 6;
+            const hours = parseFloat(document.getElementById('opHours').value) || 4;
+            const cycleMin = parseFloat(document.getElementById('cycleTime').value) || 15;
+            const rho = parseFloat(document.getElementById('mixerDensity').value) || 580;
+
+            const plantRate = demand / hours; // ton/h
+            const batchesHr = 60 / cycleMin;
+            const batchWeight = (plantRate * 1000) / batchesHr; // kg
+            const materialVol = batchWeight / rho; // m3
+            const chamberVol = materialVol / 0.75; // 75% effective fill
+
+            document.getElementById('resPlantRate').innerText = plantRate.toFixed(2);
+            document.getElementById('resBatchesHr').innerText = batchesHr.toFixed(1);
+            document.getElementById('resBatchWeight').innerText = Math.round(batchWeight).toLocaleString('en-US');
+            document.getElementById('resMixerVol').innerText = chamberVol.toFixed(2);
+            document.getElementById('mixerResults').style.display = 'block';
+        }
+    </script>
 
     <footer>
         <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
