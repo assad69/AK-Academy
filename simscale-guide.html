@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل نقل المجسمات ثلاثية الأبعاد إلى منصة المحاكاة SimScale | أ.د. أسعد يوسف خضير</title>
+    <title>الدليل المرجعي لنقل الرسوم (2D) والمجسمات (3D) إلى Onshape و SimScale | أ.د. أسعد يوسف خضير</title>
     <link rel="stylesheet" href="style.css">
     <style>
         .guide-container {
@@ -27,7 +27,7 @@
         }
         .guide-title-box h1 {
             color: #1e3a5f;
-            font-size: 1.65rem;
+            font-size: 1.6rem;
             margin-bottom: 0.4rem;
         }
         .guide-title-box p {
@@ -53,7 +53,7 @@
         }
         .section-block h2 {
             color: #1e3a5f;
-            font-size: 1.28rem;
+            font-size: 1.26rem;
             margin-bottom: 0.75rem;
             padding-right: 12px;
             border-right: 4px solid #0284c7;
@@ -74,14 +74,14 @@
         .step-card h3 {
             color: #1e3a5f;
             margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
         }
         .step-card p, .step-card li {
             color: #334155;
             font-size: 0.94rem;
             line-height: 1.7;
         }
-        .step-card ul {
+        .step-card ul, .step-card ol {
             margin-right: 1.3rem;
             margin-top: 0.4rem;
         }
@@ -96,6 +96,17 @@
             font-size: 0.93rem;
             line-height: 1.7;
         }
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-right: 5px solid #2563eb;
+            color: #1e3a8a;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
         .table-responsive {
             overflow-x: auto;
         }
@@ -103,7 +114,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 1rem;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-align: center;
         }
         table.eng-table thead {
@@ -111,7 +122,7 @@
             color: #ffffff;
         }
         table.eng-table th, table.eng-table td {
-            padding: 11px 9px;
+            padding: 10px 8px;
             border: 1px solid #cbd5e1;
         }
         table.eng-table tbody tr:nth-child(even) {
@@ -136,7 +147,7 @@
                 padding: 0;
                 max-width: 100%;
             }
-            .step-card, .alert-box {
+            .step-card, .alert-box, .info-box {
                 break-inside: avoid;
             }
         }
@@ -153,6 +164,7 @@
         </div>
         <nav>
             <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
+            <a href="cad-drafting.html">استوديو 2D CAD</a>
             <a href="3d-cad-studio.html">استوديو 3D CAD</a>
         </nav>
     </header>
@@ -160,85 +172,112 @@
     <main class="guide-container">
         <div class="guide-top-bar">
             <div class="guide-title-box">
-                <span class="tag">حقيبة تطبيقية — المحاكاة السحابية</span>
-                <h1>دليل تصدير المجسمات الهندسية (.STL) إلى بيئة المحاكاة SimScale</h1>
-                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — ربط النمذجة ثلاثية الأبعاد بتحليلات CFD و FEA</p>
+                <span class="tag">حقيبة تطبيقية — التكامل الهندسي والمحاكاة السحابية</span>
+                <h1>الدليل الشامل لنقل الرسوم (2D) والمجسمات (3D) إلى Onshape و SimScale</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — مسار التحويل من النماذج الشبكية إلى الأجسام الصلبة (<span class="unit-ltr">B-Rep / STEP</span>) وتحليلات <span class="unit-ltr">CFD / FEA</span></p>
             </div>
             <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
         </div>
 
-        <!-- القسم الأول: التصدير من الأكاديمية -->
+        <!-- القسم الأول: اختيار صيغة التصدير المناسبة من الأكاديمية -->
         <div class="section-block">
-            <h2>1. مرحلة التصدير من استوديو الأكاديمية (3D CAD Studio)</h2>
-            <div class="step-card">
-                <h3>الخطوة الأولى: تجهيز المجسم وتصدير ملف <span class="unit-ltr">.STL</span></h3>
-                <ul>
-                    <li>افتح <strong>استوديو التصميم ثلاثي الأبعاد (<span class="unit-ltr">3d-cad-studio.html</span>)</strong> واختر أحد القوالب الجاهزة (مثل حظيرة الدواجن المغلقة، السايلو، أو عمود الدوران) أو أنشئ مجسمك الخاص.</li>
-                    <li><strong>تجهيز محاكاة الإجهادات (<span class="unit-ltr">FEA</span>):</strong> إذا أردت فحص قطعة ميكانيكية مفردة (مثل عمود الإدارة أو حامل المحمل)، احذف بقية الأجزاء من قائمة <span class="unit-ltr">Model Tree</span> قبل التصدير ليكون المجسم جسماً صلباً موحداً (<span class="unit-ltr">Single Solid Body</span>).</li>
-                    <li>اضغط على زر <span class="unit-ltr">💾 Export .STL</span> ليتم حفظ الملف القياسي <span class="unit-ltr">AK_Academy_3D_Model.stl</span> على جهازك.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- القسم الثاني: الاستيراد وضبط الوحدات -->
-        <div class="section-block">
-            <h2>2. مرحلة الاستيراد ومعايرة الوحدات في منصة SimScale</h2>
-            <div class="step-card">
-                <h3>الخطوة الثانية: رفع المجسم (<span class="unit-ltr">Import Geometry</span>)</h3>
-                <ul>
-                    <li>سجّل الدخول إلى حسابك الأكاديمي في منصة <strong><span class="unit-ltr">SimScale</span></strong> وأنشئ مشروعاً جديداً (<span class="unit-ltr">New Project</span>).</li>
-                    <li>من قائمة <span class="unit-ltr">Geometries</span> اضغط على علامة (<span class="unit-ltr">+</span>)، ثم اسحب ملف <span class="unit-ltr">.STL</span> إلى نافذة الرفع.</li>
-                </ul>
-            </div>
-
-            <div class="alert-box">
-                ⚠️ <strong>تنبيه هندسي حاسم (معايرة الوحدات):</strong> يصدّر استوديو الأكاديمية جميع الأبعاد الهندسية بوحدة <strong>المليمتر (<span class="unit-ltr">mm</span>)</strong>. عند ظهور نافذة تحديد الوحدات أثناء الاستيراد في <span class="unit-ltr">SimScale</span>، يجب اختيار <strong><span class="unit-ltr">Millimeter (mm)</span></strong> بدلاً من المتر (<span class="unit-ltr">m</span>)، وإلا ستتضخم أبعاد المجسم بمقدار 1000 ضعف مما يسبب أخطاءً جسيمة في سرعات الهواء والإجهادات.
-            </div>
-        </div>
-
-        <!-- القسم الثالث: إعداد الحجم الهوائي للمحاكاة -->
-        <div class="section-block">
-            <h2>3. استخراج الحجم الهوائي الداخلي (<span class="unit-ltr">Internal Flow Volume</span>) لمحاكاة التهوية (CFD)</h2>
-            <p class="desc">عند محاكاة جريان الهواء داخل حظيرة دواجن مغلقة أو سايلو أو مجرى هوائي، لا نحاكي الجدران الصلبة بل نحاكي <strong>الفراغ الهوائي المحصور بداخلها</strong>:</p>
-            <div class="step-card" style="border-right-color: #0284c7;">
-                <h3>الخطوة الثالثة: استخدام بيئة <span class="unit-ltr">CAD Mode</span> في SimScale</h3>
-                <ul>
-                    <li>بعد اكتمال رفع المجسم، اضغط على زر <strong><span class="unit-ltr">Edit in CAD Mode</span></strong>.</li>
-                    <li>من قائمة العمليات اختر <strong><span class="unit-ltr">Flow Volume &rarr; Internal</span></strong>.</li>
-                    <li>حدد وجهاً داخلياً (<span class="unit-ltr">Seed Face</span>) داخل الحظيرة أو الأنبوب، وحدد الأسطح المغلقة عند فتحات الدخول والخروج (<span class="unit-ltr">Boundary Faces</span>).</li>
-                    <li>اضغط <strong><span class="unit-ltr">Apply</span></strong> ثم <strong><span class="unit-ltr">Export</span></strong> ليتم توليد مجسم الهواء الداخلي الجاهز لتوليد الشبكة (<span class="unit-ltr">Mesh Generation</span>).</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- القسم الرابع: جدول مقارنة إعدادات المحاكاة -->
-        <div class="section-block">
-            <h2>4. مرجع إعداد الشروط الحدية (<span class="unit-ltr">Boundary Conditions</span>) حسب نوع التحليل</h2>
+            <h2>1. اختيار صيغة التصدير المناسبة من استوديوهات الأكاديمية (2D &amp; 3D)</h2>
+            <p class="desc">توفر منصة الأكاديمية أداتين متكاملتين للرسم والنمذجة؛ ويعتمد اختيار صيغة التصدير على نوع التحليل الهندسي المستهدف في <strong>Onshape</strong> أو <strong>SimScale</strong>:</p>
             <div class="table-responsive">
                 <table class="eng-table">
                     <thead>
                         <tr>
-                            <th>نوع التحليل الهندسي</th>
-                            <th>نوع المحاكاة في SimScale</th>
-                            <th>الشروط الحدية (<span class="unit-ltr" style="color:#fff;">Boundary Conditions</span>)</th>
-                            <th>المخرجات المستهدفة</th>
+                            <th>الأداة في الأكاديمية</th>
+                            <th>صيغة التصدير</th>
+                            <th>الخصائص الهندسية</th>
+                            <th>الاستخدام الأمثل في Onshape و SimScale</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>تهوية حظائر الدواجن والمجففات</strong></td>
-                            <td><span class="unit-ltr">Incompressible CFD / Convective Heat Transfer</span></td>
-                            <td>فتحة الدخول: <span class="unit-ltr">Velocity Inlet (m/s)</span><br>مراوح السحب: <span class="unit-ltr">Pressure Outlet (0 Pa)</span><br>الجدران: <span class="unit-ltr">No-Slip Wall</span></td>
-                            <td>توزيع سرعة الهواء، المناطق الميتة، والتدرج الحراري (<span class="unit-ltr">°C</span>)</td>
+                            <td><strong>استوديو 2D CAD</strong><br><span class="unit-ltr">cad-drafting.html</span></td>
+                            <td><span class="unit-ltr">.SVG / .PNG</span></td>
+                            <td>مخططات متجهية ثنائية الأبعاد (<span class="unit-ltr">Vector Profiles</span>)</td>
+                            <td>استيراد المساقط الهندسية إلى <span class="unit-ltr">Onshape Sketch</span> وتحويلها إلى مجسمات ثلاثية الأبعاد عبر أمر <span class="unit-ltr">Extrude / Revolve</span>.</td>
                         </tr>
                         <tr>
-                            <td><strong>تحليل متانة الأعمدة والهياكل</strong></td>
-                            <td><span class="unit-ltr">Static Structural Analysis (FEA)</span></td>
-                            <td>نقاط التثبيت: <span class="unit-ltr">Fixed Support</span><br>الأحمال: <span class="unit-ltr">Force (N) / Pressure (Pa)</span><br>المادة: <span class="unit-ltr">Structural Steel</span></td>
-                            <td>إجهاد فون ميزس (<span class="unit-ltr">Von Mises Stress</span>)، الإزاحة (<span class="unit-ltr">Displacement</span>)، ومعامل الأمان</td>
+                            <td><strong>استوديو 3D CAD</strong><br><span class="unit-ltr">3d-cad-studio.html</span></td>
+                            <td><span class="unit-ltr">.OBJ (Multi-Part)</span></td>
+                            <td>شبكة مثلثية تحفظ <strong>كل قطعة باسمها المستقل</strong> (<span class="unit-ltr">o Part_Name</span>)</td>
+                            <td>الرفع المباشر إلى <span class="unit-ltr">SimScale</span> لتعيين حركة دوران (<span class="unit-ltr">Motion</span>) أو مادة مستقلة لكل جزء من أجزاء الثرامة أو الحظيرة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>استوديو 3D CAD</strong><br><span class="unit-ltr">3d-cad-studio.html</span></td>
+                            <td><span class="unit-ltr">.SCAD (Solid CAD)</span></td>
+                            <td>كود بناء هندسي بارامتري صلب (<span class="unit-ltr">CSG Primitives</span>)</td>
+                            <td>الفتح في برنامج <span class="unit-ltr">OpenSCAD</span> المجاني وتصديره بصيغة <strong><span class="unit-ltr">.STEP</span></strong> كجسم صلب حقيقي (<span class="unit-ltr">Solid B-Rep</span>) لمحاكاة الإجهادات <span class="unit-ltr">FEA</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>استوديو 3D CAD</strong><br><span class="unit-ltr">3d-cad-studio.html</span></td>
+                            <td><span class="unit-ltr">.STL (All / Selected)</span></td>
+                            <td>شبكة مثلثات موحدة للكل أو للقطعة المحددة فقط</td>
+                            <td>محاكاة الجريان بالشبكة اللاتيسية (<span class="unit-ltr">Incompressible LBM</span>) أو الطباعة ثلاثية الأبعاد، أو تصدير جزء واحد مستقل.</td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="alert-box">
+                ⚠️ <strong>تنبيه معايرة الوحدات (<span class="unit-ltr">Unit Calibration</span>):</strong> جميع ملفات التصدير في استوديوهات الأكاديمية مبنية بوحدة <strong>المليمتر (<span class="unit-ltr">mm</span>)</strong>. عند استيراد أي ملف (<span class="unit-ltr">.OBJ</span> أو <span class="unit-ltr">.STL</span>) في <strong>Onshape</strong> أو <strong>SimScale</strong>، تأكد دائماً من اختيار <strong><span class="unit-ltr">Millimeter (mm)</span></strong> لتفادي تضخم الأبعاد بمقدار 1000 ضعف.
+            </div>
+        </div>
+
+        <!-- القسم الثاني: مسار تحويل الرسوم ثنائية الأبعاد والشبكات في Onshape -->
+        <div class="section-block">
+            <h2>2. مسار العمل في منصة Onshape (تحويل الرسوم 2D والملفات الشبكية إلى أجسام صلبة STEP)</h2>
+            <p class="desc">تُعد منصة <strong>Onshape</strong> السحابية حلقة الوصل المثالية لتجهيز المجسمات الصلبة (<span class="unit-ltr">Solid B-Rep</span>) وتجاوز قيد النماذج الشبكية (<span class="unit-ltr">Facet-only geometry</span>) قبل المحاكاة:</p>
+
+            <div class="step-card" style="border-right-color: #0284c7;">
+                <h3>المسار (أ): تحويل المسقط ثنائي الأبعاد (<span class="unit-ltr">2D CAD</span>) إلى مجسم ثلاثي الأبعاد في Onshape</h3>
+                <ol>
+                    <li>في <strong>استوديو الرسم ثنائي الأبعاد (<span class="unit-ltr">cad-drafting.html</span>)</strong>، ارسم المسقط الهندسي (مثل مقطع قادوس التلقيم أو إطار الهيكل) واضغط <strong><span class="unit-ltr">📐 SVG</span></strong> (أو حوله إلى <span class="unit-ltr">DXF</span>).</li>
+                    <li>افتح مشروعاً جديداً في <strong><span class="unit-ltr">Onshape</span></strong>، وانقر <strong><span class="unit-ltr">Create &rarr; Import files</span></strong> لرفع ملف الرسم.</li>
+                    <li>افتح مستوى رسم جديد (<span class="unit-ltr">New Sketch</span>)، واستخدم أداة <strong><span class="unit-ltr">Insert DXF/DWG</span></strong> لإسقاط المخطط على مستوى الرسم.</li>
+                    <li>استخدم أمر <strong><span class="unit-ltr">Extrude</span></strong> (البثق) أو <strong><span class="unit-ltr">Revolve</span></strong> (الدوران) لتوليد مجسم صلب بارامتري (<span class="unit-ltr">Solid Part</span>) بأبعاد دقيقة.</li>
+                </ol>
+            </div>
+
+            <div class="step-card">
+                <h3>المسار (ب): تحويل النماذج ثلاثية الأبعاد (<span class="unit-ltr">.OBJ / .STL / .SCAD</span>) إلى جسم صلب (<span class="unit-ltr">.STEP</span>)</h3>
+                <ol>
+                    <li><strong>الطريقة السريعة عبر <span class="unit-ltr">.SCAD</span> (موصى بها للقوالب الجاهزة):</strong> صدّر النموذج من استوديو <span class="unit-ltr">3D CAD</span> بصيغة <strong><span class="unit-ltr">.SCAD</span></strong>، افتحه في برنامج <span class="unit-ltr">OpenSCAD</span> المجاني، اضغط <strong><span class="unit-ltr">F6</span></strong> ثم اختر <strong><span class="unit-ltr">File &rarr; Export &rarr; Export as STEP</span></strong>.</li>
+                    <li><strong>الطريقة التفاعلية داخل <span class="unit-ltr">Onshape</span>:</strong> ارفع ملف <strong><span class="unit-ltr">.OBJ</span></strong> أو <strong><span class="unit-ltr">.STL</span></strong> إلى <span class="unit-ltr">Onshape</span> (بوحدة <span class="unit-ltr">Millimeter</span>)، أنشئ <span class="unit-ltr">Sketch</span> على أوجه الشبكة واستخدم أداة <strong><span class="unit-ltr">Use (Project/Convert)</span></strong> لالتقاط الحواف وبناء مجسمات صلبة (<span class="unit-ltr">Solid Parts</span>)، ثم احذف طبقة <span class="unit-ltr">Meshes</span>.</li>
+                    <li>اضغط بزر الفأرة الأيمن على المجسم الصلب في قائمة <span class="unit-ltr">Parts</span> واختر <strong><span class="unit-ltr">Export &rarr; Format: STEP</span></strong> (أو اربط حساب <span class="unit-ltr">Onshape</span> مباشرة داخل <span class="unit-ltr">SimScale</span>).</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: خطوات إجراء المحاكاة في SimScale -->
+        <div class="section-block">
+            <h2>3. خطوات إجراء المحاكاة في منصة SimScale (CFD و FEA)</h2>
+            <div class="info-box">
+                💡 <strong>لماذا نستخدم <span class="unit-ltr">.OBJ</span> أو <span class="unit-ltr">.STEP</span> في SimScale؟</strong> ملف <span class="unit-ltr">.STL</span> التقليدي يدمج الماكينة ككتلة واحدة ويقيّد المحاكاة في نمط <span class="unit-ltr">Facet-only geometry</span>؛ بينما يتيح ملف <strong><span class="unit-ltr">.OBJ</span></strong> تحديد كل جزء على حدة، ويفتح ملف <strong><span class="unit-ltr">.STEP</span></strong> جميع أنواع محاكاة الإجهادات الميكانيكية والديناميكا الصلبة (<span class="unit-ltr">Static / Dynamic FEA</span>).
+            </div>
+
+            <div class="step-card" style="border-right-color: #16a34a;">
+                <h3>المرحلة الأولى: محاكاة حركة الجزيئات والهواء (<span class="unit-ltr">Particle-based Fluid Dynamics / LBM</span>)</h3>
+                <ol>
+                    <li>ارفع ملف <strong><span class="unit-ltr">AK_Academy_MultiPart_Model.obj</span></strong> إلى قائمة <span class="unit-ltr">GEOMETRIES</span> واختر وحدة <strong><span class="unit-ltr">Millimeter (mm)</span></strong>.</li>
+                    <li>اضغط <strong><span class="unit-ltr">Create Simulation</span></strong> واختر <strong><span class="unit-ltr">Particle-based Fluid Dynamics</span></strong> (لمحاكاة حركة العلف والسوائل) أو <strong><span class="unit-ltr">Incompressible (LBM)</span></strong> (لمحاكاة تدفق الهواء في الحظائر).</li>
+                    <li><strong>تعيين المائع (<span class="unit-ltr">Materials &rarr; Fluids</span>):</strong> أدخل الكثافة واللزوجة (مثلاً للهواء: <span class="unit-ltr">Density = 1.184 kg/m³</span>، <span class="unit-ltr">Dynamic viscosity = 1.849e-5 Pa·s</span>).</li>
+                    <li><strong>تحديد منطقة الجزيئات والماكينة:</strong> أضف أجزاء الماكينة تحت <strong><span class="unit-ltr">Solids</span></strong> لتعمل كجدران صلبة، وأنشئ مكعباً/أسطوانة في <strong><span class="unit-ltr">Geometry primitives</span></strong> عند مدخل التلقيم ثم اختره في <strong><span class="unit-ltr">Pick Volumes</span></strong> داخل نافذة <span class="unit-ltr">Fluid 1</span>.</li>
+                    <li><strong>تحديد الحركة والجاذبية:</strong> في خانة <span class="unit-ltr">Model</span> أدخل الجاذبية <span class="unit-ltr">-9.81 m/s²</span>، وفي <span class="unit-ltr">Motions</span> أضف حركة دوران (<span class="unit-ltr">Rotating motion</span>) لأسطوانة التقطيع (<span class="unit-ltr">Cutterhead_Drum</span>) فقط، ثم اضغط زر التشغيل <strong><span class="unit-ltr">▶️ Start</span></strong>.</li>
+                </ol>
+            </div>
+
+            <div class="step-card" style="border-right-color: #7c3aed;">
+                <h3>المرحلة الثانية: محاكاة الإجهادات الميكانيكية (<span class="unit-ltr">Static / Dynamic Structural FEA</span>)</h3>
+                <ol>
+                    <li>ارفع ملف المجسم الصلب <strong><span class="unit-ltr">.STEP</span></strong> (المُصدَّر من <span class="unit-ltr">Onshape</span> أو <span class="unit-ltr">OpenSCAD</span>) إلى قائمة <span class="unit-ltr">GEOMETRIES</span>.</li>
+                    <li>أنشئ محاكاة جديدة من نوع <strong><span class="unit-ltr">Static</span></strong> أو <strong><span class="unit-ltr">Dynamic</span></strong>، وتأكد من ظهور علامة الصح الخضراء بجانب <span class="unit-ltr">Geometry</span>.</li>
+                    <li>في <span class="unit-ltr">Materials</span> اختر المادة الهندسية (مثل <strong><span class="unit-ltr">Steel</span></strong> أو <strong><span class="unit-ltr">Aluminium</span></strong>) وعيّنها على الجزء المطلوب.</li>
+                    <li>في <span class="unit-ltr">Boundary conditions</span> حدد نقاط التثبيت <strong><span class="unit-ltr">Fixed support</span></strong> عند قواعد الارتكاز، وأضف الأحمال الميكانيكية (<strong><span class="unit-ltr">Force / Torque / Centrifugal force</span></strong>) على الأسطوانة أو العمود، ثم شغّل المحاكاة لاستخراج إجهادات فون ميزس (<span class="unit-ltr">Von Mises Stress</span>) ومعامل الأمان.</li>
+                </ol>
             </div>
         </div>
     </main>
