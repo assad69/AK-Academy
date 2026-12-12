@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل نقل المجسمات ثلاثية الأبعاد إلى منصة المحاكاة SimScale | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-container {
+            max-width: 1080px;
+            margin: 2.5rem auto;
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .guide-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-title-box h1 {
+            color: #1e3a5f;
+            font-size: 1.65rem;
+            margin-bottom: 0.4rem;
+        }
+        .guide-title-box p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .btn-print {
+            background-color: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #0369a1;
+        }
+        .section-block {
+            margin-bottom: 2.4rem;
+        }
+        .section-block h2 {
+            color: #1e3a5f;
+            font-size: 1.28rem;
+            margin-bottom: 0.75rem;
+            padding-right: 12px;
+            border-right: 4px solid #0284c7;
+        }
+        .section-block p.desc {
+            color: #475569;
+            margin-bottom: 1.1rem;
+            line-height: 1.75;
+        }
+        .step-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 5px solid #1e3a5f;
+            padding: 1.3rem 1.4rem;
+            border-radius: 8px;
+            margin-bottom: 1.1rem;
+        }
+        .step-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .step-card p, .step-card li {
+            color: #334155;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+        .step-card ul {
+            margin-right: 1.3rem;
+            margin-top: 0.4rem;
+        }
+        .alert-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-right: 5px solid #d97706;
+            color: #78350f;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table.eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        table.eng-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.eng-table th, table.eng-table td {
+            padding: 11px 9px;
+            border: 1px solid #cbd5e1;
+        }
+        table.eng-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .guide-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .step-card, .alert-box {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
+            <a href="3d-cad-studio.html">استوديو 3D CAD</a>
+        </nav>
+    </header>
+
+    <main class="guide-container">
+        <div class="guide-top-bar">
+            <div class="guide-title-box">
+                <span class="tag">حقيبة تطبيقية — المحاكاة السحابية</span>
+                <h1>دليل تصدير المجسمات الهندسية (.STL) إلى بيئة المحاكاة SimScale</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — ربط النمذجة ثلاثية الأبعاد بتحليلات CFD و FEA</p>
+            </div>
+            <button type="button" onclick="window.print()" class="btn-print no-print">🖨️ طباعة / حفظ كملف PDF</button>
+        </div>
+
+        <!-- القسم الأول: التصدير من الأكاديمية -->
+        <div class="section-block">
+            <h2>1. مرحلة التصدير من استوديو الأكاديمية (3D CAD Studio)</h2>
+            <div class="step-card">
+                <h3>الخطوة الأولى: تجهيز المجسم وتصدير ملف <span class="unit-ltr">.STL</span></h3>
+                <ul>
+                    <li>افتح <strong>استوديو التصميم ثلاثي الأبعاد (<span class="unit-ltr">3d-cad-studio.html</span>)</strong> واختر أحد القوالب الجاهزة (مثل حظيرة الدواجن المغلقة، السايلو، أو عمود الدوران) أو أنشئ مجسمك الخاص.</li>
+                    <li><strong>تجهيز محاكاة الإجهادات (<span class="unit-ltr">FEA</span>):</strong> إذا أردت فحص قطعة ميكانيكية مفردة (مثل عمود الإدارة أو حامل المحمل)، احذف بقية الأجزاء من قائمة <span class="unit-ltr">Model Tree</span> قبل التصدير ليكون المجسم جسماً صلباً موحداً (<span class="unit-ltr">Single Solid Body</span>).</li>
+                    <li>اضغط على زر <span class="unit-ltr">💾 Export .STL</span> ليتم حفظ الملف القياسي <span class="unit-ltr">AK_Academy_3D_Model.stl</span> على جهازك.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: الاستيراد وضبط الوحدات -->
+        <div class="section-block">
+            <h2>2. مرحلة الاستيراد ومعايرة الوحدات في منصة SimScale</h2>
+            <div class="step-card">
+                <h3>الخطوة الثانية: رفع المجسم (<span class="unit-ltr">Import Geometry</span>)</h3>
+                <ul>
+                    <li>سجّل الدخول إلى حسابك الأكاديمي في منصة <strong><span class="unit-ltr">SimScale</span></strong> وأنشئ مشروعاً جديداً (<span class="unit-ltr">New Project</span>).</li>
+                    <li>من قائمة <span class="unit-ltr">Geometries</span> اضغط على علامة (<span class="unit-ltr">+</span>)، ثم اسحب ملف <span class="unit-ltr">.STL</span> إلى نافذة الرفع.</li>
+                </ul>
+            </div>
+
+            <div class="alert-box">
+                ⚠️ <strong>تنبيه هندسي حاسم (معايرة الوحدات):</strong> يصدّر استوديو الأكاديمية جميع الأبعاد الهندسية بوحدة <strong>المليمتر (<span class="unit-ltr">mm</span>)</strong>. عند ظهور نافذة تحديد الوحدات أثناء الاستيراد في <span class="unit-ltr">SimScale</span>، يجب اختيار <strong><span class="unit-ltr">Millimeter (mm)</span></strong> بدلاً من المتر (<span class="unit-ltr">m</span>)، وإلا ستتضخم أبعاد المجسم بمقدار 1000 ضعف مما يسبب أخطاءً جسيمة في سرعات الهواء والإجهادات.
+            </div>
+        </div>
+
+        <!-- القسم الثالث: إعداد الحجم الهوائي للمحاكاة -->
+        <div class="section-block">
+            <h2>3. استخراج الحجم الهوائي الداخلي (<span class="unit-ltr">Internal Flow Volume</span>) لمحاكاة التهوية (CFD)</h2>
+            <p class="desc">عند محاكاة جريان الهواء داخل حظيرة دواجن مغلقة أو سايلو أو مجرى هوائي، لا نحاكي الجدران الصلبة بل نحاكي <strong>الفراغ الهوائي المحصور بداخلها</strong>:</p>
+            <div class="step-card" style="border-right-color: #0284c7;">
+                <h3>الخطوة الثالثة: استخدام بيئة <span class="unit-ltr">CAD Mode</span> في SimScale</h3>
+                <ul>
+                    <li>بعد اكتمال رفع المجسم، اضغط على زر <strong><span class="unit-ltr">Edit in CAD Mode</span></strong>.</li>
+                    <li>من قائمة العمليات اختر <strong><span class="unit-ltr">Flow Volume &rarr; Internal</span></strong>.</li>
+                    <li>حدد وجهاً داخلياً (<span class="unit-ltr">Seed Face</span>) داخل الحظيرة أو الأنبوب، وحدد الأسطح المغلقة عند فتحات الدخول والخروج (<span class="unit-ltr">Boundary Faces</span>).</li>
+                    <li>اضغط <strong><span class="unit-ltr">Apply</span></strong> ثم <strong><span class="unit-ltr">Export</span></strong> ليتم توليد مجسم الهواء الداخلي الجاهز لتوليد الشبكة (<span class="unit-ltr">Mesh Generation</span>).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- القسم الرابع: جدول مقارنة إعدادات المحاكاة -->
+        <div class="section-block">
+            <h2>4. مرجع إعداد الشروط الحدية (<span class="unit-ltr">Boundary Conditions</span>) حسب نوع التحليل</h2>
+            <div class="table-responsive">
+                <table class="eng-table">
+                    <thead>
+                        <tr>
+                            <th>نوع التحليل الهندسي</th>
+                            <th>نوع المحاكاة في SimScale</th>
+                            <th>الشروط الحدية (<span class="unit-ltr" style="color:#fff;">Boundary Conditions</span>)</th>
+                            <th>المخرجات المستهدفة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>تهوية حظائر الدواجن والمجففات</strong></td>
+                            <td><span class="unit-ltr">Incompressible CFD / Convective Heat Transfer</span></td>
+                            <td>فتحة الدخول: <span class="unit-ltr">Velocity Inlet (m/s)</span><br>مراوح السحب: <span class="unit-ltr">Pressure Outlet (0 Pa)</span><br>الجدران: <span class="unit-ltr">No-Slip Wall</span></td>
+                            <td>توزيع سرعة الهواء، المناطق الميتة، والتدرج الحراري (<span class="unit-ltr">°C</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>تحليل متانة الأعمدة والهياكل</strong></td>
+                            <td><span class="unit-ltr">Static Structural Analysis (FEA)</span></td>
+                            <td>نقاط التثبيت: <span class="unit-ltr">Fixed Support</span><br>الأحمال: <span class="unit-ltr">Force (N) / Pressure (Pa)</span><br>المادة: <span class="unit-ltr">Structural Steel</span></td>
+                            <td>إجهاد فون ميزس (<span class="unit-ltr">Von Mises Stress</span>)، الإزاحة (<span class="unit-ltr">Displacement</span>)، ومعامل الأمان</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
