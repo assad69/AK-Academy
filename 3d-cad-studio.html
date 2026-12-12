@@ -15,7 +15,7 @@
         }
         .cad3d-workspace {
             display: grid;
-            grid-template-columns: 340px 1fr;
+            grid-template-columns: 350px 1fr;
             gap: 1.2rem;
             background: #ffffff;
             padding: 1.2rem;
@@ -37,7 +37,7 @@
         }
         .cad-sidebar h3 {
             color: #1e3a5f;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             margin: 0.85rem 0 0.45rem;
             padding-bottom: 4px;
             border-bottom: 1px solid #cbd5e1;
@@ -57,7 +57,7 @@
             padding: 7px 5px;
             border-radius: 6px;
             font-weight: bold;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -74,7 +74,7 @@
         }
         .prop-row label {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: #475569;
             margin-bottom: 2px;
         }
@@ -84,19 +84,19 @@
             border: 1px solid #cbd5e1;
             border-radius: 5px;
             font-family: monospace;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
         }
         .viewport-container {
             position: relative;
             background: #0f172a;
             border-radius: 10px;
             overflow: hidden;
-            min-height: 600px;
+            min-height: 640px;
             border: 1px solid #334155;
         }
         #cadViewport {
             width: 100%;
-            height: 600px;
+            height: 640px;
             display: block;
         }
         .viewport-hud {
@@ -118,14 +118,14 @@
             color: #1e3a8a;
             padding: 8px 10px;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             margin-top: 8px;
             line-height: 1.5;
             direction: rtl;
             text-align: right;
         }
         .objects-list {
-            max-height: 110px;
+            max-height: 115px;
             overflow-y: auto;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
@@ -138,12 +138,27 @@
             cursor: pointer;
             display: flex;
             justify-content: space-between;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
         }
         .obj-item.active {
             background: #dbeafe;
             color: #1e3a8a;
             font-weight: bold;
+        }
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .btn-exp {
+            border: none;
+            color: #ffffff;
+            padding: 8px 6px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.78rem;
+            cursor: pointer;
+            text-align: center;
         }
     </style>
 </head>
@@ -159,13 +174,14 @@
         <nav>
             <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
             <a href="cad-drafting.html">الرسم ثنائي الأبعاد (2D CAD)</a>
+            <a href="simscale-guide.html">دليل SimScale</a>
         </nav>
     </header>
 
     <section class="course-page-header">
         <span class="tag">بيئة التصميم الهندسي ثلاثية الأبعاد</span>
         <h1>استوديو النمذجة البارامترية ثلاثية الأبعاد (3D Parametric CAD Studio)</h1>
-        <p>قوالب هندسية جاهزة لمنشآت وآلات الإنتاج الحيواني مع التمييز التصميمي بين آلات القطع بالصدم وآلات القطع بالقص وتصدير ملفات STL.</p>
+        <p>قوالب هندسية جاهزة لمنشآت وآلات الإنتاج الحيواني مع تصدير متعدد الأجزاء (.OBJ) وتصدير الأجسام الصلبة (.SCAD) و (.STL).</p>
     </section>
 
     <main class="cad3d-wrapper" dir="ltr" style="text-align: left;">
@@ -231,11 +247,14 @@
                     <button type="button" onclick="clearScene()" class="btn-tool" style="flex: 1;">🧹 Clear</button>
                 </div>
 
-                <h3>5. CAD Export</h3>
-                <div style="display: flex; gap: 6px;">
-                    <button type="button" onclick="exportSTL()" class="btn-calc btn-green" style="padding: 8px; font-size: 0.84rem; flex: 1;">💾 Export .STL</button>
-                    <button type="button" onclick="exportSnapshot()" class="btn-calc" style="padding: 8px; font-size: 0.84rem; flex: 1;">📷 Save PNG</button>
+                <h3>5. Simulation &amp; CAD Export (SimScale / Onshape)</h3>
+                <div class="export-grid">
+                    <button type="button" onclick="exportOBJ()" class="btn-exp" style="background: #0284c7;" title="تصدير كل قطعة باسمها المستقل لسهولة التحديد في SimScale">🧩 Export .OBJ (Multi-Part)</button>
+                    <button type="button" onclick="exportSCAD()" class="btn-exp" style="background: #7c3aed;" title="تصدير كود هندسي صلب للتحويل إلى STEP في OpenSCAD">📐 Export .SCAD (Solid)</button>
+                    <button type="button" onclick="exportSTL(false)" class="btn-exp" style="background: #16a34a;">💾 Export All .STL</button>
+                    <button type="button" onclick="exportSTL(true)" class="btn-exp" style="background: #0f766e;">🎯 Selected Part .STL</button>
                 </div>
+                <button type="button" onclick="exportSnapshot()" class="btn-tool" style="width: 100%; margin-top: 6px;">📷 Save Viewport PNG</button>
             </div>
 
             <!-- 3D Viewport -->
@@ -283,7 +302,7 @@
             scene.add(new THREE.GridHelper(600, 30, 0x38bdf8, 0x1e293b));
             scene.add(new THREE.AxesHelper(120));
 
-            loadPreset('impact_chopper');
+            loadPreset('shear_chopper');
 
             window.addEventListener('resize', () => {
                 camera.aspect = container.clientWidth / container.clientHeight;
@@ -304,23 +323,32 @@
             let geom;
             let defaultY = 40;
             let namePrefix = 'Part';
+            let cadMeta = { type: type };
 
             if (type === 'box') {
-                geom = new THREE.BoxGeometry(customOpts.w || 80, customOpts.h || 80, customOpts.d || 80);
-                defaultY = (customOpts.h || 80) / 2;
+                const w = customOpts.w || 80, h = customOpts.h || 80, d = customOpts.d || 80;
+                geom = new THREE.BoxGeometry(w, h, d);
+                defaultY = h / 2;
                 namePrefix = 'Box';
+                cadMeta = { type: 'box', w, h, d };
             } else if (type === 'cylinder') {
-                geom = new THREE.CylinderGeometry(customOpts.rt || 40, customOpts.rb || 40, customOpts.h || 100, 32);
-                defaultY = (customOpts.h || 100) / 2;
+                const rt = customOpts.rt || 40, rb = customOpts.rb || 40, h = customOpts.h || 100;
+                geom = new THREE.CylinderGeometry(rt, rb, h, 36);
+                defaultY = h / 2;
                 namePrefix = 'Cylinder';
+                cadMeta = { type: 'cylinder', rt, rb, h };
             } else if (type === 'cone') {
-                geom = new THREE.ConeGeometry(customOpts.r || 45, customOpts.h || 80, 32);
-                defaultY = (customOpts.h || 80) / 2;
+                const r = customOpts.r || 45, h = customOpts.h || 80;
+                geom = new THREE.ConeGeometry(r, h, 36);
+                defaultY = h / 2;
                 namePrefix = 'Cone';
+                cadMeta = { type: 'cone', r, h };
             } else if (type === 'torus') {
-                geom = new THREE.TorusGeometry(customOpts.r || 45, customOpts.tube || 10, 16, 48);
+                const r = customOpts.r || 45, tube = customOpts.tube || 10;
+                geom = new THREE.TorusGeometry(r, tube, 16, 48);
                 defaultY = 60;
                 namePrefix = 'Disc';
+                cadMeta = { type: 'torus', r, tube };
             }
 
             const mat = new THREE.MeshStandardMaterial({
@@ -337,6 +365,8 @@
             if (customOpts.rz) mesh.rotation.z = THREE.MathUtils.degToRad(customOpts.rz);
 
             mesh.userData.cadName = customOpts.name || `${namePrefix}_${objCounter++}`;
+            mesh.userData.cadMeta = cadMeta;
+
             scene.add(mesh);
             cadObjects.push(mesh);
             selectObject(mesh);
@@ -487,35 +517,28 @@
                 addPrimitive('box', { name: 'Chassis_Frame', w: 110, h: 14, d: 95, y: 24, color: 0x1e3a5f });
                 addPrimitive('cylinder', { name: 'Wheel_L', rt: 20, rb: 20, h: 10, x: 15, y: 20, z: 54, rx: 90, color: 0x0f172a });
                 addPrimitive('cylinder', { name: 'Wheel_R', rt: 20, rb: 20, h: 10, x: 15, y: 20, z: -54, rx: 90, color: 0x0f172a });
-                // Wide Flail Rotor Drum & Free-Swinging Flail Hammers
                 addPrimitive('cylinder', { name: 'Flail_Rotor_Shaft', rt: 16, rb: 16, h: 86, x: -15, y: 46, rx: 90, color: 0xd97706 });
                 for (let fz = -30; fz <= 30; fz += 20) {
                     addPrimitive('box', { name: `Flail_Hammer_${fz}`, w: 28, h: 6, d: 8, x: -24, y: 46, z: fz, color: 0xef4444 });
                 }
-                // Curved Impact Hood & Discharge Chute
                 addPrimitive('cylinder', { name: 'Curved_Impact_Hood', rt: 42, rb: 42, h: 90, x: -10, y: 54, rx: 90, color: 0xf59e0b });
                 addPrimitive('box', { name: 'Curved_Discharge_Spout', w: 26, h: 65, d: 28, x: 10, y: 110, rz: -22, color: 0xd97706 });
 
             } else if (preset === 'shear_chopper') {
                 desc.innerHTML = '<strong>ثرامة علف بالقص (Shear-Bar Precision Chaff Cutter):</strong> بكرتا سحب وضغط أماميتان تدفعان السيقان نحو <strong>سكين ثابتة (Shear Bar)</strong> لتقصها شفرات أسطوانية بدقة وطول منتظم.';
                 addPrimitive('box', { name: 'Heavy_Stand', w: 115, h: 52, d: 68, y: 26, color: 0x1e3a5f });
-                // Feed Chute + Upper & Lower Feed Rollers + Fixed Shear Bar
                 addPrimitive('box', { name: 'Feed_Table', w: 85, h: 10, d: 44, x: -75, y: 74, color: 0x94a3b8 });
                 addPrimitive('cylinder', { name: 'Upper_Feed_Roller', rt: 11, rb: 11, h: 44, x: -34, y: 88, rx: 90, color: 0x0284c7 });
                 addPrimitive('cylinder', { name: 'Lower_Feed_Roller', rt: 11, rb: 11, h: 44, x: -34, y: 66, rx: 90, color: 0x0284c7 });
                 addPrimitive('box', { name: 'Fixed_Shear_Bar', w: 8, h: 12, d: 46, x: -20, y: 75, color: 0xdc2626 });
-                // Cutterhead Drum with Spiral Shear Knives
                 addPrimitive('cylinder', { name: 'Cutterhead_Drum', rt: 34, rb: 34, h: 46, x: 14, y: 78, rx: 90, color: 0x10b981 });
                 addPrimitive('box', { name: 'Discharge_Blower_Chute', w: 24, h: 60, d: 26, x: 26, y: 124, rz: -15, color: 0x059669 });
 
             } else if (preset === 'impact_mower') {
                 desc.innerHTML = '<strong>محشة صدمية قرصية (Rotary Disc Impact Mower):</strong> عارضة تروس سفلية تحمل 4 أقراص دوارة سريعة مزودة بسكاكين حرة تقطع الحشائش بالصدم والقصور الذاتي دون أصابع ثابتة.';
-                // 3-Point Hitch Frame & Gearbox
                 addPrimitive('box', { name: 'Hitch_Frame', w: 45, h: 65, d: 35, x: -95, y: 45, color: 0x1e3a5f });
                 addPrimitive('cylinder', { name: 'Main_Gearbox', rt: 16, rb: 16, h: 32, x: -75, y: 45, color: 0x64748b });
-                // Low-Profile Cutterbar Beam
                 addPrimitive('box', { name: 'Rotary_Gear_Beam', w: 185, h: 8, d: 28, x: 15, y: 12, color: 0xd97706 });
-                // 4 High-Speed Rotating Discs + Free Swing Blades
                 for (let dx = -55; dx <= 85; dx += 46) {
                     addPrimitive('cylinder', { name: `Rotary_Disc_${dx}`, rt: 20, rb: 20, h: 5, x: dx, y: 18, color: 0xfacc15 });
                     addPrimitive('box', { name: `Impact_Blade_${dx}`, w: 48, h: 2, d: 6, x: dx, y: 18, ry: 35, color: 0xef4444 });
@@ -523,11 +546,9 @@
 
             } else if (preset === 'shear_mower') {
                 desc.innerHTML = '<strong>محشة قص ترددية (Reciprocating Cutter-Bar Shear Mower):</strong> ذراع مرفق ترددي يحرك مشط شفرات مثلثة ذهاباً وإياباً داخل <strong>أصابع حماية ثابتة (Guards)</strong> لقص السيقان كالمقص.';
-                // Hitch & Crank Drive Mechanism
                 addPrimitive('box', { name: 'Tractor_Hitch_Frame', w: 48, h: 68, d: 38, x: -95, y: 46, color: 0x1e3a5f });
                 addPrimitive('cylinder', { name: 'Crank_Flywheel', rt: 18, rb: 18, h: 10, x: -72, y: 38, rx: 90, color: 0x0284c7 });
                 addPrimitive('box', { name: 'Pitman_Connecting_Rod', w: 45, h: 5, d: 5, x: -52, y: 24, rz: -28, color: 0x94a3b8 });
-                // Long Cutter Bar with Fixed Guard Fingers & Reciprocating Knife Bar
                 addPrimitive('box', { name: 'Main_Cutter_Bar', w: 195, h: 6, d: 16, x: 20, y: 12, color: 0x10b981 });
                 addPrimitive('box', { name: 'Reciprocating_Knife_Strip', w: 192, h: 3, d: 10, x: 22, y: 16, z: 6, color: 0xdc2626 });
                 for (let gx = -70; gx <= 110; gx += 18) {
@@ -536,13 +557,94 @@
             }
         }
 
-        function exportSTL() {
+        // 1. Multi-Part Wavefront .OBJ Export (Keeps every part separate in SimScale & Onshape)
+        function exportOBJ() {
             if (cadObjects.length === 0) { alert('No 3D objects to export.'); return; }
+            let objText = '# AK Academy Multi-Part 3D CAD Model (Units: mm)\n';
+            let vertexOffset = 1;
+            const vA = new THREE.Vector3(), nA = new THREE.Vector3();
+            const normalMatrix = new THREE.Matrix3();
+
+            cadObjects.forEach((mesh, idx) => {
+                mesh.updateMatrixWorld();
+                normalMatrix.getNormalMatrix(mesh.matrixWorld);
+                const partName = (mesh.userData.cadName || `Part_${idx + 1}`).replace(/\s+/g, '_');
+                objText += `\no ${partName}\ng ${partName}\n`;
+
+                const geom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+                const pos = geom.attributes.position;
+                const norm = geom.attributes.normal;
+
+                for (let i = 0; i < pos.count; i++) {
+                    vA.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+                    objText += `v ${vA.x.toFixed(4)} ${vA.y.toFixed(4)} ${vA.z.toFixed(4)}\n`;
+                }
+                for (let i = 0; i < norm.count; i++) {
+                    nA.fromBufferAttribute(norm, i).applyMatrix3(normalMatrix).normalize();
+                    objText += `vn ${nA.x.toFixed(4)} ${nA.y.toFixed(4)} ${nA.z.toFixed(4)}\n`;
+                }
+                for (let i = 0; i < pos.count; i += 3) {
+                    const i1 = vertexOffset + i;
+                    const i2 = vertexOffset + i + 1;
+                    const i3 = vertexOffset + i + 2;
+                    objText += `f ${i1}//${i1} ${i2}//${i2} ${i3}//${i3}\n`;
+                }
+                vertexOffset += pos.count;
+            });
+
+            downloadTextFile(objText, 'AK_Academy_MultiPart_Model.obj', 'text/plain');
+        }
+
+        // 2. Parametric Solid OpenSCAD (.SCAD) Export (Converts cleanly to Solid STEP/BREP)
+        function exportSCAD() {
+            if (cadObjects.length === 0) { alert('No 3D objects to export.'); return; }
+            let scad = '// AK Academy Parametric Solid CAD Script (Units: mm)\n';
+            scad += '// Open in Free OpenSCAD -> Press F6 (Render) -> File -> Export as STEP / CSG / BREP for Solid FEA\n';
+            scad += '$fn = 48;\n\n';
+
+            cadObjects.forEach(mesh => {
+                const meta = mesh.userData.cadMeta || { type: 'box', w: 50, h: 50, d: 50 };
+                const px = mesh.position.x.toFixed(2);
+                const py = mesh.position.y.toFixed(2);
+                const pz = mesh.position.z.toFixed(2);
+                const rx = THREE.MathUtils.radToDeg(mesh.rotation.x).toFixed(2);
+                const ry = THREE.MathUtils.radToDeg(mesh.rotation.y).toFixed(2);
+                const rz = THREE.MathUtils.radToDeg(mesh.rotation.z).toFixed(2);
+                const sx = mesh.scale.x.toFixed(2);
+                const sy = mesh.scale.y.toFixed(2);
+                const sz = mesh.scale.z.toFixed(2);
+
+                scad += `// Part: ${mesh.userData.cadName}\n`;
+                scad += `translate([${px}, ${py}, ${pz}]) rotate([${rx}, ${ry}, ${rz}]) scale([${sx}, ${sy}, ${sz}]) {\n`;
+
+                if (meta.type === 'box') {
+                    scad += `  cube([${meta.w}, ${meta.h}, ${meta.d}], center = true);\n`;
+                } else if (meta.type === 'cylinder') {
+                    // Three.js cylinder aligns along Y axis; OpenSCAD aligns along Z axis -> rotate X by 90
+                    scad += `  rotate([90, 0, 0]) cylinder(h = ${meta.h}, r1 = ${meta.rb}, r2 = ${meta.rt}, center = true);\n`;
+                } else if (meta.type === 'cone') {
+                    scad += `  rotate([90, 0, 0]) cylinder(h = ${meta.h}, r1 = ${meta.r}, r2 = 0.01, center = true);\n`;
+                } else if (meta.type === 'torus') {
+                    scad += `  rotate_extrude() translate([${meta.r}, 0, 0]) circle(r = ${meta.tube});\n`;
+                }
+                scad += `}\n\n`;
+            });
+
+            downloadTextFile(scad, 'AK_Academy_Solid_CAD.scad', 'text/plain');
+        }
+
+        // 3. Export All .STL or Selected Part Only .STL
+        function exportSTL(onlySelected = false) {
+            const targetList = onlySelected ? (selectedObj ? [selectedObj] : []) : cadObjects;
+            if (targetList.length === 0) {
+                alert(onlySelected ? 'Please select a part from the Model Tree first.' : 'No 3D objects to export.');
+                return;
+            }
             let stl = 'solid AK_Academy_3D_Model\n';
             const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
             const cb = new THREE.Vector3(), ab = new THREE.Vector3();
 
-            cadObjects.forEach(mesh => {
+            targetList.forEach(mesh => {
                 mesh.updateMatrixWorld();
                 const geom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
                 const pos = geom.attributes.position;
@@ -564,10 +666,18 @@
                 }
             });
             stl += 'endsolid AK_Academy_3D_Model\n';
-            const blob = new Blob([stl], { type: 'application/sla' });
+
+            const fileName = onlySelected && selectedObj
+                ? `${selectedObj.userData.cadName.replace(/\s+/g, '_')}.stl`
+                : 'AK_Academy_3D_Model.stl';
+            downloadTextFile(stl, fileName, 'application/sla');
+        }
+
+        function downloadTextFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = 'AK_Academy_3D_Model.stl';
+            link.download = filename;
             link.click();
         }
 
