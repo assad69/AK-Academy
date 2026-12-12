@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة التحليل المنخلي (ASAE S319.4) — متوسط القطر الهندسي والانحراف المعياري | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .calc-wrapper {
+            max-width: 1180px;
+            margin: 2rem auto;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .top-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.4rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .top-header-bar h1 {
+            color: #1e3a5f;
+            font-size: 1.55rem;
+            margin-bottom: 0.35rem;
+        }
+        .top-header-bar p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .toolbar-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .btn-action {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.25s, transform 0.1s;
+            color: #ffffff;
+        }
+        .btn-action:hover {
+            opacity: 0.92;
+        }
+        .btn-sample { background-color: #0284c7; }
+        .btn-calc   { background-color: #16a34a; }
+        .btn-clear  { background-color: #64748b; }
+        .btn-csv    { background-color: #0d9488; }
+        .btn-print  { background-color: #1e3a5f; }
+
+        .params-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.1rem 1.3rem;
+            border-radius: 10px;
+            margin-bottom: 1.6rem;
+        }
+        .param-item label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 0.35rem;
+        }
+        .param-item input, .param-item select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.94rem;
+            background: #ffffff;
+        }
+
+        .main-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.8rem;
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .main-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sieve-table-box {
+            overflow-x: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+        }
+        table.sieve-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        table.sieve-table thead {
+            background-color: #1e3a5f;
+            color: #ffffff;
+        }
+        table.sieve-table th, table.sieve-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            border-left: 1px solid #e2e8f0;
+        }
+        table.sieve-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        table.sieve-table input[type="number"] {
+            width: 82px;
+            padding: 5px 6px;
+            border: 1px solid #94a3b8;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: #0f172a;
+            direction: ltr;
+        }
+        table.sieve-table input[type="number"]:focus {
+            outline: none;
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+        .pan-row {
+            background-color: #fefce8 !important;
+            font-weight: bold;
+        }
+
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+        }
+        .kpi-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid #0284c7;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+        }
+        .kpi-card.highlight {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            border-right-color: #1d4ed8;
+        }
+        .kpi-card .kpi-label {
+            font-size: 0.82rem;
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+        .kpi-card .kpi-val {
+            font-size: 1.28rem;
+            font-weight: bold;
+            color: #0f172a;
+            direction: ltr;
+            text-align: right;
+        }
+        .kpi-card .kpi-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+
+        .eval-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-right: 5px solid #16a34a;
+            padding: 1rem 1.15rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #14532d;
+        }
+        .chart-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .chart-card h3 {
+            font-size: 0.98rem;
+            color: #1e3a5f;
+            margin-bottom: 0.6rem;
+            text-align: center;
+        }
+        canvas {
+            width: 100%;
+            height: 240px;
+            display: block;
+        }
+
+        .equations-section {
+            margin-top: 2.2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e2e8f0;
+        }
+        .equations-section h2 {
+            color: #1e3a5f;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            padding-right: 10px;
+            border-right: 4px solid #0284c7;
+        }
+        .eq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .eq-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .formula-ltr {
+            direction: ltr;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin: 0.45rem 0;
+            text-align: center;
+        }
+        .unit-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-weight: bold;
+        }
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body { background: #ffffff; }
+            .calc-wrapper {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .main-split {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="cad-sim.html">التصميم والمحاكاة</a>
+            <a href="3d-cad-studio.html">استوديو 3D CAD</a>
+        </nav>
+    </header>
+
+    <main class="calc-wrapper">
+        <div class="top-header-bar">
+            <div>
+                <span class="tag">حاسبة هندسية قياسية — معيار ASAE S319.4</span>
+                <h1>حاسبة التحليل المنخلي ومتوسط القطر الهندسي (<span class="unit-ltr">d<sub>gw</sub></span>) والانحراف المعياري (<span class="unit-ltr">S<sub>gw</sub></span>)</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — تقييم كفاءة الجرش والخلط وتوزيع أحجام جزيئات الأعلاف والحبوب والتربة</p>
+            </div>
+            <div class="toolbar-btns no-print">
+                <button type="button" class="btn-action btn-sample" onclick="loadSampleData()">📋 تعبئة مثال تجريبي (ذرة مجروشة)</button>
+                <button type="button" class="btn-action btn-calc" onclick="calculateSieve()">⚙️ احسب النتائج</button>
+                <button type="button" class="btn-action btn-clear" onclick="clearInputs()">🗑️ مسح القيم</button>
+                <button type="button" class="btn-action btn-csv" onclick="exportCSV()">📥 تصدير CSV</button>
+                <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ طباعة / PDF</button>
+            </div>
+        </div>
+
+        <!-- معاملات العينة -->
+        <div class="params-grid">
+            <div class="param-item">
+                <label>اسم العينة / الخامة المختبرة</label>
+                <input type="text" id="sampleName" value="علف ذرة صفراء مجروشة (مطحنة مطرقية)">
+            </div>
+            <div class="param-item">
+                <label>نوع الحيوان / التطبيق المستهدف</label>
+                <select id="targetApp" onchange="calculateSieve()">
+                    <option value="poultry_starter">دواجن — بادي (Starter 0–14 يوم)</option>
+                    <option value="poultry_grower" selected>دواجن — نامي / ناهي أو بياض</option>
+                    <option value="ruminant">مجترات — أبقار حلوب / تسمين</option>
+                    <option value="general">تحليل حبيبي عام (حبوب / تربة / أسمدة)</option>
+                </select>
+            </div>
+            <div class="param-item">
+                <label>الكثافة الحقيقية للجسيمات (<span class="unit-ltr">&rho;<sub>p</sub> , g/cm&sup3;</span>)</label>
+                <input type="number" id="particleDensity" value="1.34" step="0.01" min="0.1" onchange="calculateSieve()">
+            </div>
+            <div class="param-item">
+                <label>مجموع وزن العينة المسترجع (<span class="unit-ltr">g</span>)</label>
+                <input type="text" id="totalWeightDisplay" value="0.00 g" readonly style="background:#e2e8f0; font-weight:bold; direction:ltr;">
+            </div>
+        </div>
+
+        <div class="main-split">
+            <!-- جدول المناخل القياسية -->
+            <div>
+                <div class="sieve-table-box">
+                    <table class="sieve-table" id="sieveTable">
+                        <thead>
+                            <tr>
+                                <th>رقم المنخل<br><span class="unit-ltr">ASTM / Tyler</span></th>
+                                <th>فتحة المنخل (<span class="unit-ltr">d<sub>o</sub></span>)<br><span class="unit-ltr">(mm)</span></th>
+                                <th>الوزن المحتجز (<span class="unit-ltr">W<sub>i</sub></span>)<br><span class="unit-ltr">(g)</span></th>
+                                <th>النسبة المحتجزة<br><span class="unit-ltr">(%)</span></th>
+                                <th>النسبة المارة التراكمية<br><span class="unit-ltr">Passing (%)</span></th>
+                                <th>القطر الهندسي المتوسط<br><span class="unit-ltr">d<sub>i</sub> (mm)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="sieveBody">
+                            <!-- تُملأ تلقائياً عبر الجافاسكربت -->
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.83rem; color: #64748b; margin-top: 0.6rem;">
+                    * ملاحظة: يُحسب القطر الهندسي للمنخل العلوي الأول باستخدام <span class="unit-ltr">d<sub>u</sub> = &radic;2 &times; d<sub>o</sub></span>، ولإناء القاع (<span class="unit-ltr">Pan</span>) باستخدام <span class="unit-ltr">d<sub>pan</sub> = d<sub>last</sub> / &radic;2</span> وفق معيار <strong>ASAE S319.4</strong>.
+                </p>
+            </div>
+
+            <!-- لوحة النتائج والرسوم البيانية -->
+            <div class="results-panel">
+                <div class="kpi-grid">
+                    <div class="kpi-card highlight">
+                        <div class="kpi-label">متوسط القطر الهندسي (<span class="unit-ltr">d<sub>gw</sub></span>)</div>
+                        <div class="kpi-val" id="resDgwMm">0.000 mm</div>
+                        <div class="kpi-sub" id="resDgwMicron">0.0 &micro;m (ميكرون)</div>
+                    </div>
+                    <div class="kpi-card highlight">
+                        <div class="kpi-label">الانحراف المعياري الهندسي (<span class="unit-ltr">S<sub>gw</sub></span>)</div>
+                        <div class="kpi-val" id="resSgw">1.000</div>
+                        <div class="kpi-sub" id="resSgwMm">S<sub>log</sub> = 0.000</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">القطر الوسيط (<span class="unit-ltr">D<sub>50</sub></span>) / (<span class="unit-ltr">D<sub>10</sub> , D<sub>90</sub></span>)</div>
+                        <div class="kpi-val" id="resD50">0.000 mm</div>
+                        <div class="kpi-sub" id="resD10D90">D10: 0.00 | D90: 0.00 mm</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">المساحة السطحية النوعية (<span class="unit-ltr">A<sub>s</sub></span>)</div>
+                        <div class="kpi-val" id="resSurfaceArea">0.0 cm&sup2;/g</div>
+                        <div class="kpi-sub" id="resParticleCount">0 جسيم / غرام</div>
+                    </div>
+                </div>
+
+                <!-- التقييم الهندسي والتغذوي -->
+                <div class="eval-box" id="evaluationBox">
+                    أدخل أوزان العينة المحتجزة على المناخل (أو اضغط على زر <strong>تعبئة مثال تجريبي</strong>) لعرض التحليل الهندسي والتقييم التطبيقي.
+                </div>
+
+                <!-- الرسم البياني 1: منحنى التوزيع التراكمي -->
+                <div class="chart-card">
+                    <h3>منحنى التوزيع الحبيبي التراكمي (<span class="unit-ltr">Cumulative Passing % vs Sieve Size</span>)</h3>
+                    <canvas id="cumulativeChart" width="520" height="240"></canvas>
+                </div>
+
+                <!-- الرسم البياني 2: المدرج التكراري للنسب المحتجزة -->
+                <div class="chart-card">
+                    <h3>التوزيع التكراري للنسب المحتجزة على المناخل (<span class="unit-ltr">Mass Retained %</span>)</h3>
+                    <canvas id="histogramChart" width="520" height="240"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- المرجع الرياضي والمعادلات القياسية -->
+        <div class="equations-section">
+            <h2>الأساس الرياضي للحسابات وفق المعيار الأمريكي ASAE S319.4</h2>
+            <div class="eq-grid">
+                <div class="eq-card">
+                    <strong>1. القطر الهندسي المتوسط للمنخل الواحد (<span class="unit-ltr">d<sub>i</sub></span>):</strong>
+                    <div class="formula-ltr">d_i = &radic;(d_u &times; d_o)</div>
+                    حيث <span class="unit-ltr">d<sub>u</sub></span> فتحة المنخل العلوي (الذي مرت منه الجزيئات) و <span class="unit-ltr">d<sub>o</sub></span> فتحة المنخل المحتجزة عليه.
+                </div>
+                <div class="eq-card">
+                    <strong>2. متوسط القطر الهندسي للعينة (<span class="unit-ltr">d<sub>gw</sub></span>):</strong>
+                    <div class="formula-ltr">d_gw = log&sup1;&sup0;&sup1; [ &Sigma;(W_i &middot; log d_i) / &Sigma;W_i ]</div>
+                    يمثل المركز اللوغاريتمي لتوزيع أحجام جزيئات العينة بالمليمتر أو الميكرون.
+                </div>
+                <div class="eq-card">
+                    <strong>3. الانحراف المعياري الهندسي (<span class="unit-ltr">S<sub>gw</sub></span>):</strong>
+                    <div class="formula-ltr">S_gw = log&sup1;&sup0;&sup1; [ &radic;( &Sigma;W_i (log d_i - log d_gw)&sup2; / &Sigma;W_i ) ]</div>
+                    يقيس مدى تشتت أحجام الجزيئات؛ كلما اقتربت القيمة من <span class="unit-ltr">1.5 – 2.0</span> كان الطحن أكثر تجانساً.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+
+    <script>
+        // سلسلة المناخل القياسية ASTM E11 / Tyler
+        const standardSieves = [
+            { mesh: "No. 4",   opening: 4.750 },
+            { mesh: "No. 6",   opening: 3.350 },
+            { mesh: "No. 8",   opening: 2.360 },
+            { mesh: "No. 12",  opening: 1.700 },
+            { mesh: "No. 16",  opening: 1.180 },
+            { mesh: "No. 20",  opening: 0.850 },
+            { mesh: "No. 30",  opening: 0.600 },
+            { mesh: "No. 40",  opening: 0.425 },
+            { mesh: "No. 50",  opening: 0.300 },
+            { mesh: "No. 70",  opening: 0.212 },
+            { mesh: "No. 100", opening: 0.150 },
+            { mesh: "No. 140", opening: 0.106 },
+            { mesh: "No. 200", opening: 0.075 },
+            { mesh: "No. 270", opening: 0.053 },
+            { mesh: "Pan (القاع)", opening: 0.000, isPan: true }
+        ];
+
+        let lastComputedRows = [];
+
+        function buildTable() {
+            const tbody = document.getElementById("sieveBody");
+            tbody.innerHTML = "";
+            standardSieves.forEach((s, idx) => {
+                const tr = document.createElement("tr");
+                if (s.isPan) tr.className = "pan-row";
+                tr.innerHTML = `
+                    <td style="direction:ltr; font-weight:bold;">${s.mesh}</td>
+                    <td style="direction:ltr;">${s.isPan ? "Pan (< 0.053)" : s.opening.toFixed(3)}</td>
+                    <td><input type="number" id="wt_${idx}" min="0" step="0.01" placeholder="0.00" oninput="calculateSieve()"></td>
+                    <td id="pct_${idx}" style="direction:ltr;">0.00%</td>
+                    <td id="pass_${idx}" style="direction:ltr; font-weight:bold; color:#0284c7;">100.00%</td>
+                    <td id="di_${idx}" style="direction:ltr; color:#475569;">-</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function loadSampleData() {
+            // عينة ذرة صفراء مجروشة 100 غرام نموذجية
+            const sampleWeights = [0, 0.4, 2.1, 6.8, 15.4, 24.6, 21.3, 13.5, 7.8, 4.1, 2.2, 1.0, 0.5, 0.2, 0.1];
+            sampleWeights.forEach((w, idx) => {
+                const inp = document.getElementById(`wt_${idx}`);
+                if (inp) inp.value = w > 0 ? w.toFixed(2) : "";
+            });
+            calculateSieve();
+        }
+
+        function clearInputs() {
+            standardSieves.forEach((_, idx) => {
+                const inp = document.getElementById(`wt_${idx}`);
+                if (inp) inp.value = "";
+            });
+            calculateSieve();
+        }
+
+        function calculateSieve() {
+            let totalWeight = 0;
+            const weights = standardSieves.map((_, idx) => {
+                const val = parseFloat(document.getElementById(`wt_${idx}`).value);
+                const w = (!isNaN(val) && val > 0) ? val : 0;
+                totalWeight += w;
+                return w;
+            });
+
+            document.getElementById("totalWeightDisplay").value = `${totalWeight.toFixed(2)} g`;
+
+            // حساب القطر الهندسي المتوسط di لكل منخل وفق ASAE S319.4
+            const diList = standardSieves.map((s, idx) => {
+                if (s.isPan) {
+                    const lastOpening = standardSieves[idx - 1].opening;
+                    return lastOpening / Math.SQRT2;
+                } else if (idx === 0) {
+                    const upperOpening = s.opening * Math.SQRT2;
+                    return Math.sqrt(upperOpening * s.opening);
+                } else {
+                    const upperOpening = standardSieves[idx - 1].opening;
+                    return Math.sqrt(upperOpening * s.opening);
+                }
+            });
+
+            let cumRetainedPct = 0;
+            let sumWiLogDi = 0;
+            lastComputedRows = [];
+
+            standardSieves.forEach((s, idx) => {
+                const w = weights[idx];
+                const pct = totalWeight > 0 ? (w / totalWeight) * 100 : 0;
+                cumRetainedPct += pct;
+                const passingPct = totalWeight > 0 ? Math.max(0, 100 - cumRetainedPct) : 100;
+                const di = diList[idx];
+
+                document.getElementById(`pct_${idx}`).textContent = `${pct.toFixed(2)}%`;
+                document.getElementById(`pass_${idx}`).textContent = `${passingPct.toFixed(2)}%`;
+                document.getElementById(`di_${idx}`).textContent = di.toFixed(4);
+
+                if (w > 0) {
+                    sumWiLogDi += w * Math.log10(di);
+                }
+
+                lastComputedRows.push({
+                    mesh: s.mesh,
+                    opening: s.opening,
+                    isPan: !!s.isPan,
+                    weight: w,
+                    retainedPct: pct,
+                    passingPct: passingPct,
+                    di: di
+                });
+            });
+
+            if (totalWeight <= 0) {
+                document.getElementById("resDgwMm").textContent = "0.000 mm";
+                document.getElementById("resDgwMicron").textContent = "0.0 µm (ميكرون)";
+                document.getElementById("resSgw").textContent = "1.000";
+                document.getElementById("resSgwMm").textContent = "S_log = 0.000";
+                document.getElementById("resD50").textContent = "0.000 mm";
+                document.getElementById("resD10D90").textContent = "D10: 0.00 | D90: 0.00 mm";
+                document.getElementById("resSurfaceArea").textContent = "0.0 cm²/g";
+                document.getElementById("resParticleCount").textContent = "0 جسيم / غرام";
+                document.getElementById("evaluationBox").innerHTML = "أدخل أوزان العينة المحتجزة على المناخل (أو اضغط على زر <strong>تعبئة مثال تجريبي</strong>) لعرض التحليل الهندسي والتقييم التطبيقي.";
+                drawCharts([], 0);
+                return;
+            }
+
+            // حساب d_gw و S_gw
+            const logDgw = sumWiLogDi / totalWeight;
+            const dgwMm = Math.pow(10, logDgw);
+            const dgwMicron = dgwMm * 1000;
+
+            let sumWiDiffSq = 0;
+            standardSieves.forEach((_, idx) => {
+                const w = weights[idx];
+                if (w > 0) {
+                    const diff = Math.log10(diList[idx]) - logDgw;
+                    sumWiDiffSq += w * diff * diff;
+                }
+            });
+
+            const sLog = Math.sqrt(sumWiDiffSq / totalWeight);
+            const sgw = Math.pow(10, sLog);
+
+            // استيفاء لوغاريتمي لحساب D10, D50, D90
+            const d10 = interpolatePercentile(lastComputedRows, 10);
+            const d50 = interpolatePercentile(lastComputedRows, 50);
+            const d90 = interpolatePercentile(lastComputedRows, 90);
+
+            // حساب المساحة السطحية النوعية (ASAE S319.4) وعدد الجسيمات في الغرام
+            const rho = parseFloat(document.getElementById("particleDensity").value) || 1.34;
+            const dgwCm = dgwMm / 10.0;
+            const betaS = 6.0; // معامل الشكل الكروي/المكعبي القياسي
+            const betaV = 1.0;
+            // As (cm^2/g) = (beta_s / (beta_v * rho * d_gw_cm)) * exp(0.5 * (ln(S_gw))^2)
+            const lnSgw = Math.log(sgw);
+            const surfaceArea = (betaS / (betaV * rho * dgwCm)) * Math.exp(0.5 * lnSgw * lnSgw);
+            // عدد الجسيمات لكل غرام N = (1 / (beta_v * rho * d_gw_cm^3)) * exp(4.5 * (ln(S_gw))^2)
+            const particleCount = (1 / (betaV * rho * Math.pow(dgwCm, 3))) * Math.exp(4.5 * lnSgw * lnSgw);
+
+            document.getElementById("resDgwMm").textContent = `${dgwMm.toFixed(3)} mm`;
+            document.getElementById("resDgwMicron").textContent = `${dgwMicron.toFixed(1)} µm (ميكرون)`;
+            document.getElementById("resSgw").textContent = sgw.toFixed(3);
+            document.getElementById("resSgwMm").textContent = `S_log = ${sLog.toFixed(3)}`;
+            document.getElementById("resD50").textContent = `${d50.toFixed(3)} mm`;
+            document.getElementById("resD10D90").textContent = `D10: ${d10.toFixed(2)} | D90: ${d90.toFixed(2)} mm`;
+            document.getElementById("resSurfaceArea").textContent = `${surfaceArea.toFixed(1)} cm²/g`;
+            document.getElementById("resParticleCount").textContent = `${Math.round(particleCount).toLocaleString()} جسيم / غرام`;
+
+            updateEvaluation(dgwMicron, sgw);
+            drawCharts(lastComputedRows, dgwMm);
+        }
+
+        function interpolatePercentile(rows, targetPassing) {
+            const sieveRows = rows.filter(r => !r.isPan);
+            if (sieveRows.length === 0) return 0;
+            if (targetPassing >= sieveRows[0].passingPct) return sieveRows[0].opening;
+            if (targetPassing <= sieveRows[sieveRows.length - 1].passingPct) return sieveRows[sieveRows.length - 1].opening;
+
+            for (let i = 0; i < sieveRows.length - 1; i++) {
+                const p1 = sieveRows[i].passingPct;
+                const p2 = sieveRows[i + 1].passingPct;
+                if (p1 >= targetPassing && targetPassing >= p2) {
+                    const d1 = sieveRows[i].opening;
+                    const d2 = sieveRows[i + 1].opening;
+                    if (p1 === p2) return d1;
+                    const ratio = (targetPassing - p2) / (p1 - p2);
+                    const logD = Math.log10(d2) + ratio * (Math.log10(d1) - Math.log10(d2));
+                    return Math.pow(10, logD);
+                }
+            }
+            return 0;
+        }
+
+        function updateEvaluation(dgwMicron, sgw) {
+            const app = document.getElementById("targetApp").value;
+            let uniformityText = "";
+            if (sgw < 1.6) uniformityText = "تجانس عالٍ جداً (توزيع ضيق ومثالي للخلط).";
+            else if (sgw <= 2.2) uniformityText = "تجانس جيد ومقبول صناعياً وفق معايير مطاحن الأعلاف.";
+            else uniformityText = "تباين مرتفع في الأحجام (يُنصح بفحص غرابيل المطرقة أو سرعة الدوران لتقليل النواعم والخشونة الزائدة).";
+
+            let appAdvice = "";
+            if (app === "poultry_starter") {
+                if (dgwMicron >= 500 && dgwMicron <= 750) appAdvice = "✅ <strong>مثالي لعلف البادي (Starter):</strong> يقع ضمن المدى الموصى به (500–750 ميكرون) لتحفيز استهلاك العلف ونمو القانصة المبكر.";
+                else if (dgwMicron < 500) appAdvice = "⚠️ <strong>ناعم جداً لبادي الدواجن (< 500 µm):</strong> قد يسبب التصاق العلف بالمنقار وزيادة الهدر الغباري.";
+                else appAdvice = "⚠️ <strong>خشن نسبياً لبادي الدواجن (> 750 µm):</strong> قد يصعب على الكتاكيت الصغيرة التقاطه ويؤدي لانتقائية التغذية.";
+            } else if (app === "poultry_grower") {
+                if (dgwMicron >= 750 && dgwMicron <= 1100) appAdvice = "✅ <strong>مثالي لعلف النامي/الناهي والبياض:</strong> يقع ضمن المدى الأمثل (750–1100 ميكرون) لتعزيز كفاءة التحويل الغذائي وصحة الجهاز الهضمي.";
+                else if (dgwMicron < 750) appAdvice = "⚠️ <strong>أقرب للنعومة (< 750 µm):</strong> يرفع كفاءة التحبيب (Pelleting) لكنه يزيد استهلاك طاقة الجرش إذا قُدّم كعلف ناعم (Mash).";
+                else appAdvice = "⚠️ <strong>خشن (> 1100 µm):</strong> قد يقلل من تجانس الخلط مع الإضافات الدقيقة (الفيتامينات والأملاح).";
+            } else if (app === "ruminant") {
+                if (dgwMicron >= 1100 && dgwMicron <= 2200) appAdvice = "✅ <strong>ملائم لعلائق المجترات:</strong> يوفر توازناً جيداً بين هضم النشا في الكرش وتقليل مخاطر الحماض الكرشي.";
+                else if (dgwMicron < 1100) appAdvice = "⚠️ <strong>ناعم للمجترات (< 1100 µm):</strong> سرعة تخمر عالية في الكرش؛ يُفضل خلطه مع أعلاف مالئة خشنة كافية.";
+                else appAdvice = "ℹ️ <strong>جرش خشن (> 2200 µm):</strong> يبطئ معدل الهضم الكرشي وقد يمر جزء من الحبوب دون هضم كامل.";
+            } else {
+                appAdvice = `متوسط القطر الهندسي للعينة هو <strong>${dgwMicron.toFixed(1)} ميكرون</strong> (${(dgwMicron/1000).toFixed(3)} mm).`;
+            }
+
+            document.getElementById("evaluationBox").innerHTML = `
+                <div>${appAdvice}</div>
+                <div style="margin-top:0.4rem;">📊 <strong>تقييم التجانس (<span class="unit-ltr">S<sub>gw</sub> = ${sgw.toFixed(3)}</span>):</strong> ${uniformityText}</div>
+            `;
+        }
+
+        function drawCharts(rows, dgwMm) {
+            drawCumulativeChart(rows, dgwMm);
+            drawHistogramChart(rows);
+        }
+
+        function drawCumulativeChart(rows, dgwMm) {
+            const canvas = document.getElementById("cumulativeChart");
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            const padL = 48, padR = 20, padT = 18, padB = 38;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            // محاور وشبكة
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1;
+            for (let p = 0; p <= 100; p += 20) {
+                const y = padT + plotH - (p / 100) * plotH;
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(padL + plotW, y);
+                ctx.stroke();
+
+                ctx.fillStyle = "#475569";
+                ctx.font = "11px Arial";
+                ctx.textAlign = "right";
+                ctx.fillText(p + "%", padL - 6, y + 4);
+            }
+
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, padT + plotH);
+            ctx.lineTo(padL + plotW, padT + plotH);
+            ctx.stroke();
+
+            const sieveRows = rows.filter(r => !r.isPan);
+            if (sieveRows.length === 0) return;
+
+            const minLog = Math.log10(0.05);
+            const maxLog = Math.log10(5.0);
+            const xFromMm = (mm) => {
+                const lg = Math.log10(Math.max(0.05, Math.min(5.0, mm)));
+                return padL + ((lg - minLog) / (maxLog - minLog)) * plotW;
+            };
+
+            // تسميات المحور السيني اللوغاريتمي
+            const ticks = [0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.75];
+            ctx.fillStyle = "#475569";
+            ctx.font = "11px Arial";
+            ctx.textAlign = "center";
+            ticks.forEach(t => {
+                const x = xFromMm(t);
+                ctx.beginPath();
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.moveTo(x, padT + plotH);
+                ctx.lineTo(x, padT + plotH + 5);
+                ctx.stroke();
+                ctx.fillText(t.toString(), x, padT + plotH + 18);
+            });
+            ctx.fillText("فتحة المنخل بالمليمتر (مقياس لوغاريتمي mm)", padL + plotW / 2, H - 4);
+
+            // رسم المنحنى التراكمي
+            ctx.strokeStyle = "#0284c7";
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            sieveRows.forEach((r, idx) => {
+                const x = xFromMm(r.opening);
+                const y = padT + plotH - (r.passingPct / 100) * plotH;
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // نقاط القياس
+            ctx.fillStyle = "#1e3a5f";
+            sieveRows.forEach(r => {
+                const x = xFromMm(r.opening);
+                const y = padT + plotH - (r.passingPct / 100) * plotH;
+                ctx.beginPath();
+                ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // خط عمودي عند d_gw
+            if (dgwMm > 0) {
+                const xDgw = xFromMm(dgwMm);
+                ctx.strokeStyle = "#dc2626";
+                ctx.setLineDash([4, 4]);
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(xDgw, padT);
+                ctx.lineTo(xDgw, padT + plotH);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = "#dc2626";
+                ctx.font = "bold 11px Arial";
+                ctx.fillText(`d_gw = ${dgwMm.toFixed(2)} mm`, Math.min(padL + plotW - 45, Math.max(padL + 45, xDgw)), padT + 12);
+            }
+        }
+
+        function drawHistogramChart(rows) {
+            const canvas = document.getElementById("histogramChart");
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            const padL = 42, padR = 14, padT = 18, padB = 42;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, padT + plotH);
+            ctx.lineTo(padL + plotW, padT + plotH);
+            ctx.stroke();
+
+            if (rows.length === 0) return;
+
+            const maxPct = Math.max(30, Math.ceil(Math.max(...rows.map(r => r.retainedPct)) / 10) * 10);
+            ctx.fillStyle = "#475569";
+            ctx.font = "11px Arial";
+            ctx.textAlign = "right";
+            for (let p = 0; p <= maxPct; p += Math.max(5, Math.round(maxPct / 4))) {
+                const y = padT + plotH - (p / maxPct) * plotH;
+                ctx.fillText(p + "%", padL - 5, y + 4);
+            }
+
+            const barStep = plotW / rows.length;
+            const barW = Math.max(6, barStep * 0.68);
+
+            rows.forEach((r, idx) => {
+                const x = padL + idx * barStep + (barStep - barW) / 2;
+                const barH = (r.retainedPct / maxPct) * plotH;
+                const y = padT + plotH - barH;
+
+                ctx.fillStyle = r.isPan ? "#f59e0b" : "#16a34a";
+                ctx.fillRect(x, y, barW, barH);
+
+                // تسمية المنخل
+                ctx.save();
+                ctx.translate(x + barW / 2, padT + plotH + 8);
+                ctx.rotate(-Math.PI / 4);
+                ctx.fillStyle = "#334155";
+                ctx.font = "10px Arial";
+                ctx.textAlign = "right";
+                const lbl = r.isPan ? "Pan" : r.opening.toString();
+                ctx.fillText(lbl, 0, 0);
+                ctx.restore();
+            });
+        }
+
+        function exportCSV() {
+            if (lastComputedRows.length === 0) {
+                alert("يرجى إدخال بيانات العينة أولاً.");
+                return;
+            }
+            const sampleName = document.getElementById("sampleName").value || "Sieve_Sample";
+            const dgw = document.getElementById("resDgwMm").textContent;
+            const sgw = document.getElementById("resSgw").textContent;
+            const area = document.getElementById("resSurfaceArea").textContent;
+
+            let csv = "\uFEFF"; // BOM لدعم العربية في Excel
+            csv += `Sample Name,${sampleName}\n`;
+            csv += `Geometric Mean Diameter (dgw),${dgw}\n`;
+            csv += `Geometric Standard Deviation (Sgw),${sgw}\n`;
+            csv += `Specific Surface Area,${area}\n\n`;
+            csv += "Sieve Mesh,Opening (mm),Weight Retained (g),Retained (%),Cumulative Passing (%),Geometric Mean di (mm)\n";
+
+            lastComputedRows.forEach(r => {
+                csv += `"${r.mesh}",${r.isPan ? "Pan" : r.opening},${r.weight.toFixed(2)},${r.retainedPct.toFixed(2)},${r.passingPct.toFixed(2)},${r.di.toFixed(4)}\n`;
+            });
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "AK_Academy_Sieve_Analysis_ASAE_S319.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // تهيئة الجدول عند فتح الصفحة
+        buildTable();
+        drawCharts([], 0);
+    </script>
+</body>
+</html>
