@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الرسم الهندسي ثنائي الأبعاد (2D CAD Drafting) | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cad2d-wrapper {
+            max-width: 1200px;
+            margin: 1.8rem auto;
+            padding: 0 1rem;
+        }
+        .cad2d-board {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #0284c7;
+        }
+        .toolbar-2d {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .tool-btn {
+            padding: 8px 12px;
+            border: 1px solid #94a3b8;
+            background: #ffffff;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #0f172a;
+        }
+        .tool-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+        canvas#canvas2d {
+            width: 100%;
+            max-width: 1140px;
+            height: auto;
+            border: 2px solid #1e3a5f;
+            border-radius: 6px;
+            background: #ffffff;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto;
+        }
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
+            <a href="3d-cad-studio.html">استوديو ثلاثي الأبعاد (3D CAD)</a>
+        </nav>
+    </header>
+
+    <section class="course-page-header">
+        <span class="tag">الرسم الهندسي والتخطيط ثنائي الأبعاد</span>
+        <h1>استوديو الرسم الهندسي ثنائي الأبعاد (2D CAD Drafting Studio)</h1>
+        <p>رسم المساقط الهندسية ومخططات الحظائر والمصانع مع نظام الشبكة والالتقاط المغناطيسي وخطوط الأبعاد وتصدير ملفات المتجهات (SVG) والصور.</p>
+    </section>
+
+    <main class="cad2d-wrapper" dir="ltr" style="text-align: left;">
+        <div class="cad2d-board">
+            <div class="toolbar-2d">
+                <button type="button" class="tool-btn active" id="btn-line" onclick="setTool('line')">📏 Line</button>
+                <button type="button" class="tool-btn" id="btn-rect" onclick="setTool('rect')">▭ Rectangle</button>
+                <button type="button" class="tool-btn" id="btn-circle" onclick="setTool('circle')">⭕ Circle</button>
+                <button type="button" class="tool-btn" id="btn-dim" onclick="setTool('dim')">↔️ Dimension (mm)</button>
+                <button type="button" class="tool-btn" id="btn-text" onclick="setTool('text')">🔤 Label</button>
+
+                <label style="font-size: 0.85rem; font-weight: bold; margin-left: 8px;">
+                    <input type="checkbox" id="snapCheck" checked> Snap (20px)
+                </label>
+                <label style="font-size: 0.85rem; font-weight: bold;">
+                    <input type="checkbox" id="orthoCheck"> Ortho (90°)
+                </label>
+                <input type="color" id="strokeColor" value="#0f172a" style="height: 32px; width: 42px; border: none; cursor: pointer;">
+                <select id="scaleSelect" style="padding: 6px; border-radius: 5px; border: 1px solid #94a3b8;">
+                    <option value="10">Scale: 1 grid = 200 mm</option>
+                    <option value="50" selected>Scale: 1 grid = 1000 mm (1 m)</option>
+                </select>
+
+                <button type="button" class="tool-btn" onclick="undoShape()">↩️ Undo</button>
+                <button type="button" class="tool-btn" onclick="clearBoard()" style="color: #dc2626;">🧹 Clear</button>
+                <button type="button" class="tool-btn" onclick="exportPNG()" style="background: #16a34a; color: #fff; border-color: #16a34a;">📷 PNG</button>
+                <button type="button" class="tool-btn" onclick="exportSVG()" style="background: #1e3a5f; color: #fff; border-color: #1e3a5f;">📐 SVG</button>
+            </div>
+
+            <canvas id="canvas2d" width="1100" height="540"></canvas>
+
+            <div class="status-bar">
+                <span id="coordDisplay">Cursor: X = 0 mm, Y = 0 mm</span>
+                <span id="measureDisplay">Length / Radius: 0 mm</span>
+                <span>AK Academy 2D CAD Blueprint System</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('canvas2d');
+        const ctx = canvas.getContext('2d');
+        const GRID = 20;
+
+        let currentTool = 'line';
+        let shapes = [];
+        let isDrawing = false;
+        let startPt = null;
+        let currentPt = null;
+
+        function setTool(t) {
+            currentTool = t;
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + t);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        function getScaleFactor() {
+            return parseFloat(document.getElementById('scaleSelect').value) || 50; // mm per pixel
+        }
+
+        function getMousePos(e) {
+            const rect = canvas.getBoundingClientRect();
+            let x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            let y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+            if (document.getElementById('snapCheck').checked) {
+                x = Math.round(x / GRID) * GRID;
+                y = Math.round(y / GRID) * GRID;
+            }
+            if (isDrawing && startPt && document.getElementById('orthoCheck').checked) {
+                if (Math.abs(x - startPt.x) > Math.abs(y - startPt.y)) y = startPt.y;
+                else x = startPt.x;
+            }
+            return { x, y };
+        }
+
+        function drawGridAndTitleBlock() {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid lines
+            for (let x = 0; x <= canvas.width; x += GRID) {
+                ctx.strokeStyle = (x % 100 === 0) ? '#cbd5e1' : '#f1f5f9';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y <= canvas.height; y += GRID) {
+                ctx.strokeStyle = (y % 100 === 0) ? '#cbd5e1' : '#f1f5f9';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            // Blueprint Border & Title Block
+            ctx.strokeStyle = '#1e3a5f';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+            const tbW = 310, tbH = 54;
+            const tbX = canvas.width - 10 - tbW;
+            const tbY = canvas.height - 10 - tbH;
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(tbX, tbY, tbW, tbH);
+            ctx.strokeRect(tbX, tbY, tbW, tbH);
+
+            ctx.fillStyle = '#1e3a5f';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('AK ACADEMY - 2D ENGINEERING DRAWING', tbX + 10, tbY + 20);
+            ctx.font = '11px Arial';
+            ctx.fillText('Prof. Dr. Assad Y. Khudhair | Units: mm', tbX + 10, tbY + 40);
+        }
+
+        function renderShape(s) {
+            ctx.strokeStyle = s.color;
+            ctx.fillStyle = s.color;
+            ctx.lineWidth = 2.2;
+            const scale = getScaleFactor();
+
+            if (s.type === 'line') {
+                ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+            } else if (s.type === 'rect') {
+                ctx.strokeRect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
+            } else if (s.type === 'circle') {
+                const r = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+                ctx.beginPath(); ctx.arc(s.x1, s.y1, r, 0, Math.PI * 2); ctx.stroke();
+            } else if (s.type === 'dim') {
+                ctx.strokeStyle = '#dc2626';
+                ctx.fillStyle = '#dc2626';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+                const distMm = Math.round(Math.hypot(s.x2 - s.x1, s.y2 - s.y1) * scale);
+                const mx = (s.x1 + s.x2) / 2;
+                const my = (s.y1 + s.y2) / 2 - 6;
+                ctx.font = 'bold 12px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${distMm} mm`, mx, my);
+            } else if (s.type === 'text') {
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(s.label, s.x1, s.y1);
+            }
+        }
+
+        function redrawAll() {
+            drawGridAndTitleBlock();
+            shapes.forEach(renderShape);
+            if (isDrawing && startPt && currentPt) {
+                renderShape({
+                    type: currentTool,
+                    x1: startPt.x, y1: startPt.y,
+                    x2: currentPt.x, y2: currentPt.y,
+                    color: document.getElementById('strokeColor').value
+                });
+            }
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            const pt = getMousePos(e);
+            if (currentTool === 'text') {
+                const txt = prompt('Enter engineering annotation text:');
+                if (txt) {
+                    shapes.push({ type: 'text', x1: pt.x, y1: pt.y, label: txt, color: document.getElementById('strokeColor').value });
+                    redrawAll();
+                }
+                return;
+            }
+            isDrawing = true;
+            startPt = pt;
+            currentPt = pt;
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const pt = getMousePos(e);
+            const scale = getScaleFactor();
+            document.getElementById('coordDisplay').innerText = `Cursor: X = ${Math.round(pt.x * scale)} mm, Y = ${Math.round((canvas.height - pt.y) * scale)} mm`;
+
+            if (isDrawing && startPt) {
+                currentPt = pt;
+                const d = Math.round(Math.hypot(pt.x - startPt.x, pt.y - startPt.y) * scale);
+                document.getElementById('measureDisplay').innerText = `Length / Radius: ${d} mm`;
+                redrawAll();
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            if (!isDrawing) return;
+            isDrawing = false;
+            if (startPt && currentPt && (startPt.x !== currentPt.x || startPt.y !== currentPt.y)) {
+                shapes.push({
+                    type: currentTool,
+                    x1: startPt.x, y1: startPt.y,
+                    x2: currentPt.x, y2: currentPt.y,
+                    color: document.getElementById('strokeColor').value
+                });
+            }
+            startPt = null;
+            currentPt = null;
+            redrawAll();
+        });
+
+        function undoShape() {
+            shapes.pop();
+            redrawAll();
+        }
+
+        function clearBoard() {
+            shapes = [];
+            redrawAll();
+        }
+
+        function exportPNG() {
+            redrawAll();
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = 'AK_Academy_2D_Blueprint.png';
+            link.click();
+        }
+
+        function exportSVG() {
+            let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}">`;
+            svg += `<rect x="10" y="10" width="${canvas.width - 20}" height="${canvas.height - 20}" fill="none" stroke="#1e3a5f" stroke-width="2"/>`;
+            shapes.forEach(s => {
+                if (s.type === 'line' || s.type === 'dim') {
+                    svg += `<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke="${s.color}" stroke-width="2"/>`;
+                } else if (s.type === 'rect') {
+                    const x = Math.min(s.x1, s.x2), y = Math.min(s.y1, s.y2);
+                    svg += `<rect x="${x}" y="${y}" width="${Math.abs(s.x2 - s.x1)}" height="${Math.abs(s.y2 - s.y1)}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+                } else if (s.type === 'circle') {
+                    const r = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+                    svg += `<circle cx="${s.x1}" cy="${s.y1}" r="${r}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+                } else if (s.type === 'text') {
+                    svg += `<text x="${s.x1}" y="${s.y1}" fill="${s.color}" font-family="Arial" font-size="14">${s.label}</text>`;
+                }
+            });
+            svg += '</svg>';
+            const blob = new Blob([svg], { type: 'image/svg+xml' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'AK_Academy_2D_CAD.svg';
+            link.click();
+        }
+
+        redrawAll();
+    </script>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>

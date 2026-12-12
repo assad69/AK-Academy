@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو النمذجة الهندسية ثلاثية الأبعاد (3D CAD Studio) | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        .cad3d-wrapper {
+            max-width: 1240px;
+            margin: 1.8rem auto;
+            padding: 0 1rem;
+        }
+        .cad3d-workspace {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 1.2rem;
+            background: #ffffff;
+            padding: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #1e3a5f;
+        }
+        @media (max-width: 920px) {
+            .cad3d-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cad-sidebar {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1rem;
+            font-size: 0.88rem;
+        }
+        .cad-sidebar h3 {
+            color: #1e3a5f;
+            font-size: 0.96rem;
+            margin: 0.85rem 0 0.45rem;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .cad-sidebar h3:first-child {
+            margin-top: 0;
+        }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .btn-tool {
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            color: #0f172a;
+            padding: 7px 5px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-tool:hover {
+            background: #1e3a5f;
+            color: #ffffff;
+            border-color: #1e3a5f;
+        }
+        .prop-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .prop-row label {
+            display: block;
+            font-size: 0.76rem;
+            color: #475569;
+            margin-bottom: 2px;
+        }
+        .prop-row input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.83rem;
+        }
+        .viewport-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+            min-height: 600px;
+            border: 1px solid #334155;
+        }
+        #cadViewport {
+            width: 100%;
+            height: 600px;
+            display: block;
+        }
+        .viewport-hud {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.86);
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            border: 1px solid #334155;
+            max-width: 90%;
+        }
+        .machine-note {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            margin-top: 8px;
+            line-height: 1.5;
+            direction: rtl;
+            text-align: right;
+        }
+        .objects-list {
+            max-height: 110px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 4px;
+        }
+        .obj-item {
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+        }
+        .obj-item.active {
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="cad-sim.html">العودة لمسار التصميم والمحاكاة</a>
+            <a href="cad-drafting.html">الرسم ثنائي الأبعاد (2D CAD)</a>
+        </nav>
+    </header>
+
+    <section class="course-page-header">
+        <span class="tag">بيئة التصميم الهندسي ثلاثية الأبعاد</span>
+        <h1>استوديو النمذجة البارامترية ثلاثية الأبعاد (3D Parametric CAD Studio)</h1>
+        <p>قوالب هندسية جاهزة لمنشآت وآلات الإنتاج الحيواني مع التمييز التصميمي بين آلات القطع بالصدم وآلات القطع بالقص وتصدير ملفات STL.</p>
+    </section>
+
+    <main class="cad3d-wrapper" dir="ltr" style="text-align: left;">
+        <div class="cad3d-workspace">
+            <!-- Left CAD Control Panel -->
+            <div class="cad-sidebar">
+                <h3>1. Add 3D Parametric Solids</h3>
+                <div class="tool-grid">
+                    <button type="button" class="btn-tool" onclick="addPrimitive('box')">🧊 Box / Beam</button>
+                    <button type="button" class="btn-tool" onclick="addPrimitive('cylinder')">🛢️ Cylinder / Shaft</button>
+                    <button type="button" class="btn-tool" onclick="addPrimitive('cone')">📐 Cone / Hopper</button>
+                    <button type="button" class="btn-tool" onclick="addPrimitive('torus')">⭕ Ring / Disc</button>
+                </div>
+
+                <h3>2. Agricultural &amp; Livestock CAD Presets</h3>
+                <div class="tool-grid">
+                    <button type="button" class="btn-tool" onclick="loadPreset('silo')">🏭 سايلو علف</button>
+                    <button type="button" class="btn-tool" onclick="loadPreset('closed_house')">🏢 حظيرة دواجن مغلقة</button>
+                    <button type="button" class="btn-tool" onclick="loadPreset('open_house')">🏕️ حظيرة دواجن مفتوحة</button>
+                    <button type="button" class="btn-tool" onclick="loadPreset('ruminant_shed')">🐄 سقيفة مجترات</button>
+                    <button type="button" class="btn-tool" onclick="loadPreset('milking_machine')">🥛 آلة حلب</button>
+                    <button type="button" class="btn-tool" onclick="loadPreset('hammer_mill')">🔨 مجرشة مطرقية</button>
+                    <button type="button" class="btn-tool" style="background:#fef3c7;" onclick="loadPreset('impact_chopper')">💥 ثرامة صدمية (Flail)</button>
+                    <button type="button" class="btn-tool" style="background:#dcfce7;" onclick="loadPreset('shear_chopper')">✂️ ثرامة بالقص (Shear)</button>
+                    <button type="button" class="btn-tool" style="background:#fef3c7;" onclick="loadPreset('impact_mower')">💥 محشة صدمية (Disc)</button>
+                    <button type="button" class="btn-tool" style="background:#dcfce7;" onclick="loadPreset('shear_mower')">✂️ محشة قص (Cutter-Bar)</button>
+                </div>
+
+                <div id="presetDesc" class="machine-note">
+                    اختر أي قالب هندسي أعلاه لعرض مكوناته ثلاثية الأبعاد وشرح مبدأ عمله الميكانيكي.
+                </div>
+
+                <h3>3. Model Tree (Click Part to Edit)</h3>
+                <div id="objectsList" class="objects-list"></div>
+
+                <h3>4. Selected Part Transform (mm / °)</h3>
+                <div class="prop-row">
+                    <div><label>Pos X</label><input type="number" id="posX" step="10" oninput="updateSelectedTransform()"></div>
+                    <div><label>Pos Y</label><input type="number" id="posY" step="10" oninput="updateSelectedTransform()"></div>
+                    <div><label>Pos Z</label><input type="number" id="posZ" step="10" oninput="updateSelectedTransform()"></div>
+                </div>
+                <div class="prop-row">
+                    <div><label>Scale X</label><input type="number" id="scaleX" step="0.1" min="0.1" value="1" oninput="updateSelectedTransform()"></div>
+                    <div><label>Scale Y</label><input type="number" id="scaleY" step="0.1" min="0.1" value="1" oninput="updateSelectedTransform()"></div>
+                    <div><label>Scale Z</label><input type="number" id="scaleZ" step="0.1" min="0.1" value="1" oninput="updateSelectedTransform()"></div>
+                </div>
+                <div class="prop-row">
+                    <div><label>Rot X (°)</label><input type="number" id="rotX" step="15" value="0" oninput="updateSelectedTransform()"></div>
+                    <div><label>Rot Y (°)</label><input type="number" id="rotY" step="15" value="0" oninput="updateSelectedTransform()"></div>
+                    <div><label>Rot Z (°)</label><input type="number" id="rotZ" step="15" value="0" oninput="updateSelectedTransform()"></div>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center; margin: 6px 0;">
+                    <label style="font-size: 0.8rem;">Color:</label>
+                    <input type="color" id="partColor" value="#3b82f6" onchange="updateSelectedTransform()" style="height: 28px; width: 46px; border: none; cursor: pointer;">
+                    <label style="font-size: 0.8rem; display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                        <input type="checkbox" id="wireframeToggle" onchange="toggleWireframe()"> Wireframe
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 6px; margin-top: 6px;">
+                    <button type="button" onclick="deleteSelected()" class="btn-tool" style="flex: 1; background: #fee2e2; border-color: #ef4444; color: #991b1b;">🗑️ Delete</button>
+                    <button type="button" onclick="clearScene()" class="btn-tool" style="flex: 1;">🧹 Clear</button>
+                </div>
+
+                <h3>5. CAD Export</h3>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" onclick="exportSTL()" class="btn-calc btn-green" style="padding: 8px; font-size: 0.84rem; flex: 1;">💾 Export .STL</button>
+                    <button type="button" onclick="exportSnapshot()" class="btn-calc" style="padding: 8px; font-size: 0.84rem; flex: 1;">📷 Save PNG</button>
+                </div>
+            </div>
+
+            <!-- 3D Viewport -->
+            <div class="viewport-container">
+                <div class="viewport-hud">
+                    <strong>3D CAD Viewport</strong> | Left-Drag: Rotate 360° | Scroll: Zoom | Right-Drag: Pan
+                </div>
+                <div id="cadViewport"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let scene, camera, renderer, controls;
+        let cadObjects = [];
+        let selectedObj = null;
+        let objCounter = 1;
+
+        function init3D() {
+            const container = document.getElementById('cadViewport');
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0f172a);
+
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 5000);
+            camera.position.set(280, 220, 320);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.07;
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+            const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
+            dirLight1.position.set(300, 500, 300);
+            scene.add(dirLight1);
+
+            const dirLight2 = new THREE.DirectionalLight(0x93c5fd, 0.4);
+            dirLight2.position.set(-300, 200, -250);
+            scene.add(dirLight2);
+
+            scene.add(new THREE.GridHelper(600, 30, 0x38bdf8, 0x1e293b));
+            scene.add(new THREE.AxesHelper(120));
+
+            loadPreset('impact_chopper');
+
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function addPrimitive(type, customOpts = {}) {
+            let geom;
+            let defaultY = 40;
+            let namePrefix = 'Part';
+
+            if (type === 'box') {
+                geom = new THREE.BoxGeometry(customOpts.w || 80, customOpts.h || 80, customOpts.d || 80);
+                defaultY = (customOpts.h || 80) / 2;
+                namePrefix = 'Box';
+            } else if (type === 'cylinder') {
+                geom = new THREE.CylinderGeometry(customOpts.rt || 40, customOpts.rb || 40, customOpts.h || 100, 32);
+                defaultY = (customOpts.h || 100) / 2;
+                namePrefix = 'Cylinder';
+            } else if (type === 'cone') {
+                geom = new THREE.ConeGeometry(customOpts.r || 45, customOpts.h || 80, 32);
+                defaultY = (customOpts.h || 80) / 2;
+                namePrefix = 'Cone';
+            } else if (type === 'torus') {
+                geom = new THREE.TorusGeometry(customOpts.r || 45, customOpts.tube || 10, 16, 48);
+                defaultY = 60;
+                namePrefix = 'Disc';
+            }
+
+            const mat = new THREE.MeshStandardMaterial({
+                color: customOpts.color || 0x3b82f6,
+                metalness: 0.35,
+                roughness: 0.4,
+                wireframe: document.getElementById('wireframeToggle').checked
+            });
+
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.position.set(customOpts.x || 0, customOpts.y !== undefined ? customOpts.y : defaultY, customOpts.z || 0);
+            if (customOpts.rx) mesh.rotation.x = THREE.MathUtils.degToRad(customOpts.rx);
+            if (customOpts.ry) mesh.rotation.y = THREE.MathUtils.degToRad(customOpts.ry);
+            if (customOpts.rz) mesh.rotation.z = THREE.MathUtils.degToRad(customOpts.rz);
+
+            mesh.userData.cadName = customOpts.name || `${namePrefix}_${objCounter++}`;
+            scene.add(mesh);
+            cadObjects.push(mesh);
+            selectObject(mesh);
+            refreshModelTree();
+            return mesh;
+        }
+
+        function refreshModelTree() {
+            const list = document.getElementById('objectsList');
+            list.innerHTML = '';
+            cadObjects.forEach(obj => {
+                const div = document.createElement('div');
+                div.className = 'obj-item' + (obj === selectedObj ? ' active' : '');
+                div.innerHTML = `<span>${obj.userData.cadName}</span><span>●</span>`;
+                div.onclick = () => selectObject(obj);
+                list.appendChild(div);
+            });
+        }
+
+        function selectObject(obj) {
+            selectedObj = obj;
+            refreshModelTree();
+            if (!obj) return;
+            document.getElementById('posX').value = Math.round(obj.position.x);
+            document.getElementById('posY').value = Math.round(obj.position.y);
+            document.getElementById('posZ').value = Math.round(obj.position.z);
+            document.getElementById('scaleX').value = obj.scale.x.toFixed(1);
+            document.getElementById('scaleY').value = obj.scale.y.toFixed(1);
+            document.getElementById('scaleZ').value = obj.scale.z.toFixed(1);
+            document.getElementById('rotX').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.x));
+            document.getElementById('rotY').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.y));
+            document.getElementById('rotZ').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.z));
+            document.getElementById('partColor').value = '#' + obj.material.color.getHexString();
+        }
+
+        function updateSelectedTransform() {
+            if (!selectedObj) return;
+            selectedObj.position.set(
+                parseFloat(document.getElementById('posX').value) || 0,
+                parseFloat(document.getElementById('posY').value) || 0,
+                parseFloat(document.getElementById('posZ').value) || 0
+            );
+            selectedObj.scale.set(
+                parseFloat(document.getElementById('scaleX').value) || 1,
+                parseFloat(document.getElementById('scaleY').value) || 1,
+                parseFloat(document.getElementById('scaleZ').value) || 1
+            );
+            selectedObj.rotation.set(
+                THREE.MathUtils.degToRad(parseFloat(document.getElementById('rotX').value) || 0),
+                THREE.MathUtils.degToRad(parseFloat(document.getElementById('rotY').value) || 0),
+                THREE.MathUtils.degToRad(parseFloat(document.getElementById('rotZ').value) || 0)
+            );
+            selectedObj.material.color.set(document.getElementById('partColor').value);
+        }
+
+        function toggleWireframe() {
+            const wf = document.getElementById('wireframeToggle').checked;
+            cadObjects.forEach(obj => { obj.material.wireframe = wf; });
+        }
+
+        function deleteSelected() {
+            if (!selectedObj) return;
+            scene.remove(selectedObj);
+            cadObjects = cadObjects.filter(o => o !== selectedObj);
+            selectedObj = cadObjects.length > 0 ? cadObjects[cadObjects.length - 1] : null;
+            selectObject(selectedObj);
+            refreshModelTree();
+        }
+
+        function clearScene() {
+            cadObjects.forEach(obj => scene.remove(obj));
+            cadObjects = [];
+            selectedObj = null;
+            objCounter = 1;
+            refreshModelTree();
+        }
+
+        function loadPreset(preset) {
+            clearScene();
+            const desc = document.getElementById('presetDesc');
+
+            if (preset === 'silo') {
+                desc.innerHTML = '<strong>سايلو تخزين العلف:</strong> أسطوانة تخزين رئيسية، سقف مخروطي، وقادوس تفريغ سفلي بزاوية انسياب تمنع تقوس العلف.';
+                addPrimitive('cylinder', { name: 'Silo_Body', rt: 65, rb: 65, h: 120, y: 120, color: 0x94a3b8 });
+                addPrimitive('cone', { name: 'Silo_Roof', r: 68, h: 35, y: 197, color: 0x0284c7 });
+                addPrimitive('cone', { name: 'Discharge_Hopper', r: 65, h: 55, y: 33, rx: 180, color: 0x64748b });
+                addPrimitive('box', { name: 'Leg_1', w: 10, h: 80, d: 10, x: 52, y: 40, z: 52, color: 0x1e3a5f });
+                addPrimitive('box', { name: 'Leg_2', w: 10, h: 80, d: 10, x: -52, y: 40, z: 52, color: 0x1e3a5f });
+                addPrimitive('box', { name: 'Leg_3', w: 10, h: 80, d: 10, x: 52, y: 40, z: -52, color: 0x1e3a5f });
+                addPrimitive('box', { name: 'Leg_4', w: 10, h: 80, d: 10, x: -52, y: 40, z: -52, color: 0x1e3a5f });
+
+            } else if (preset === 'closed_house') {
+                desc.innerHTML = '<strong>حظيرة دواجن مغلقة:</strong> جدران وسقف معزول بالكامل، خلايا تبريد تبخيري في المقدمة، ومراوح سحب نفقية في المؤخرة.';
+                addPrimitive('box', { name: 'Concrete_Floor', w: 320, h: 6, d: 140, y: 3, color: 0x64748b });
+                addPrimitive('box', { name: 'Wall_Left', w: 310, h: 55, d: 6, z: 65, y: 33, color: 0xe2e8f0 });
+                addPrimitive('box', { name: 'Wall_Right', w: 310, h: 55, d: 6, z: -65, y: 33, color: 0xe2e8f0 });
+                addPrimitive('box', { name: 'Front_Wall', w: 6, h: 55, d: 136, x: -152, y: 33, color: 0xcbd5e1 });
+                addPrimitive('box', { name: 'Back_Wall', w: 6, h: 55, d: 136, x: 152, y: 33, color: 0xcbd5e1 });
+                addPrimitive('box', { name: 'Roof_L', w: 324, h: 5, d: 82, y: 74, z: 36, rx: 22, color: 0x0284c7 });
+                addPrimitive('box', { name: 'Roof_R', w: 324, h: 5, d: 82, y: 74, z: -36, rx: -22, color: 0x0284c7 });
+                addPrimitive('box', { name: 'Cooling_Pad_L', w: 45, h: 32, d: 8, x: -120, y: 32, z: 67, color: 0xd97706 });
+                addPrimitive('cylinder', { name: 'Exhaust_Fan_1', rt: 18, rb: 18, h: 10, x: 155, y: 30, z: -32, rz: 90, color: 0x1e293b });
+                addPrimitive('cylinder', { name: 'Exhaust_Fan_2', rt: 18, rb: 18, h: 10, x: 155, y: 30, z: 32, rz: 90, color: 0x1e293b });
+
+            } else if (preset === 'open_house') {
+                desc.innerHTML = '<strong>حظيرة دواجن مفتوحة:</strong> جدران سفلية قصيرة وأعمدة ارتكاز تسمح بالتهوية الطبيعية عبر الجوانب مع فتحة تهوية علوية في السقف.';
+                addPrimitive('box', { name: 'Floor_Slab', w: 320, h: 6, d: 130, y: 3, color: 0x94a3b8 });
+                addPrimitive('box', { name: 'Dwarf_Wall_L', w: 310, h: 18, d: 6, z: 60, y: 15, color: 0xcbd5e1 });
+                addPrimitive('box', { name: 'Dwarf_Wall_R', w: 310, h: 18, d: 6, z: -60, y: 15, color: 0xcbd5e1 });
+                for (let px = -140; px <= 140; px += 70) {
+                    addPrimitive('box', { name: `Col_L_${px}`, w: 7, h: 62, d: 7, x: px, y: 37, z: 60, color: 0x1e3a5f });
+                    addPrimitive('box', { name: `Col_R_${px}`, w: 7, h: 62, d: 7, x: px, y: 37, z: -60, color: 0x1e3a5f });
+                }
+                addPrimitive('box', { name: 'Roof_L', w: 330, h: 4, d: 76, y: 80, z: 36, rx: 20, color: 0x10b981 });
+                addPrimitive('box', { name: 'Roof_R', w: 330, h: 4, d: 76, y: 80, z: -36, rx: -20, color: 0x10b981 });
+                addPrimitive('box', { name: 'Ridge_Vent', w: 330, h: 3, d: 24, y: 98, z: 0, color: 0x047857 });
+
+            } else if (preset === 'ruminant_shed') {
+                desc.innerHTML = '<strong>سقيفة مجترات:</strong> مظلة معدنية عالية مائلة للتهوية وتصريف الأمطار مع معلف خرساني طولي وحوض شرب.';
+                addPrimitive('box', { name: 'Yard_Ground', w: 340, h: 5, d: 180, y: 2.5, color: 0x78716c });
+                for (let px = -140; px <= 140; px += 70) {
+                    addPrimitive('box', { name: `Pillar_N_${px}`, w: 9, h: 85, d: 9, x: px, y: 45, z: 75, color: 0x1e3a5f });
+                    addPrimitive('box', { name: `Pillar_S_${px}`, w: 9, h: 70, d: 9, x: px, y: 37.5, z: -75, color: 0x1e3a5f });
+                }
+                addPrimitive('box', { name: 'Canopy_Roof', w: 350, h: 5, d: 175, y: 82, rx: 6, color: 0x0284c7 });
+                addPrimitive('box', { name: 'Feed_Bunk', w: 310, h: 16, d: 24, y: 13, z: 45, color: 0xd6d3d1 });
+                addPrimitive('box', { name: 'Water_Trough', w: 60, h: 14, d: 20, x: -110, y: 12, z: -45, color: 0x38bdf8 });
+
+            } else if (preset === 'milking_machine') {
+                desc.innerHTML = '<strong>آلة حلب متنقلة:</strong> قسط حليب ستانلس ستيل، وحدة النبض، مضخة تفريغ هواء، وخزان توازن على عربة.';
+                addPrimitive('box', { name: 'Trolley_Base', w: 95, h: 8, d: 55, y: 18, color: 0x1e3a5f });
+                addPrimitive('cylinder', { name: 'Wheel_L', rt: 16, rb: 16, h: 8, x: -32, y: 16, z: 30, rx: 90, color: 0x0f172a });
+                addPrimitive('cylinder', { name: 'Wheel_R', rt: 16, rb: 16, h: 8, x: -32, y: 16, z: -30, rx: 90, color: 0x0f172a });
+                addPrimitive('cylinder', { name: 'Milk_Can', rt: 22, rb: 24, h: 68, x: 18, y: 56, color: 0xe2e8f0 });
+                addPrimitive('cylinder', { name: 'Pulsator_Lid', rt: 18, rb: 22, h: 14, x: 18, y: 95, color: 0x0284c7 });
+                addPrimitive('cylinder', { name: 'Vacuum_Motor', rt: 16, rb: 16, h: 42, x: -22, y: 38, rz: 90, color: 0x10b981 });
+                addPrimitive('cylinder', { name: 'Vacuum_Tank', rt: 12, rb: 12, h: 55, x: -22, y: 65, color: 0x64748b });
+
+            } else if (preset === 'hammer_mill') {
+                desc.innerHTML = '<strong>مجرشة مطرقية (Hammer Mill):</strong> جرش الحبوب الجافة بالصدم والاحتكاك عبر مطارق دوارة وغربال سفلي لتحديد نعومة الطحن.';
+                addPrimitive('box', { name: 'Base_Frame', w: 120, h: 45, d: 65, y: 22.5, color: 0x1e3a5f });
+                addPrimitive('cylinder', { name: 'Grinding_Chamber', rt: 42, rb: 42, h: 34, x: -18, y: 78, rx: 90, color: 0xd97706 });
+                addPrimitive('cone', { name: 'Grain_Hopper', r: 36, h: 48, x: -18, y: 132, rx: 180, color: 0x94a3b8 });
+                addPrimitive('cylinder', { name: 'Main_Motor', rt: 22, rb: 22, h: 56, x: 32, y: 66, rz: 90, color: 0x0284c7 });
+
+            } else if (preset === 'impact_chopper') {
+                desc.innerHTML = '<strong>ثرامة علف صدمية (Impact Flail Chopper):</strong> أسطوانة أفقية عريضة تحمل مضارب/مطارق مفصلية حرة تضرب العلف بالصدم العالي دون سكين ثابتة، وتقذفه مباشرة عبر الأنبوب العلوي.';
+                addPrimitive('box', { name: 'Chassis_Frame', w: 110, h: 14, d: 95, y: 24, color: 0x1e3a5f });
+                addPrimitive('cylinder', { name: 'Wheel_L', rt: 20, rb: 20, h: 10, x: 15, y: 20, z: 54, rx: 90, color: 0x0f172a });
+                addPrimitive('cylinder', { name: 'Wheel_R', rt: 20, rb: 20, h: 10, x: 15, y: 20, z: -54, rx: 90, color: 0x0f172a });
+                // Wide Flail Rotor Drum & Free-Swinging Flail Hammers
+                addPrimitive('cylinder', { name: 'Flail_Rotor_Shaft', rt: 16, rb: 16, h: 86, x: -15, y: 46, rx: 90, color: 0xd97706 });
+                for (let fz = -30; fz <= 30; fz += 20) {
+                    addPrimitive('box', { name: `Flail_Hammer_${fz}`, w: 28, h: 6, d: 8, x: -24, y: 46, z: fz, color: 0xef4444 });
+                }
+                // Curved Impact Hood & Discharge Chute
+                addPrimitive('cylinder', { name: 'Curved_Impact_Hood', rt: 42, rb: 42, h: 90, x: -10, y: 54, rx: 90, color: 0xf59e0b });
+                addPrimitive('box', { name: 'Curved_Discharge_Spout', w: 26, h: 65, d: 28, x: 10, y: 110, rz: -22, color: 0xd97706 });
+
+            } else if (preset === 'shear_chopper') {
+                desc.innerHTML = '<strong>ثرامة علف بالقص (Shear-Bar Precision Chaff Cutter):</strong> بكرتا سحب وضغط أماميتان تدفعان السيقان نحو <strong>سكين ثابتة (Shear Bar)</strong> لتقصها شفرات أسطوانية بدقة وطول منتظم.';
+                addPrimitive('box', { name: 'Heavy_Stand', w: 115, h: 52, d: 68, y: 26, color: 0x1e3a5f });
+                // Feed Chute + Upper & Lower Feed Rollers + Fixed Shear Bar
+                addPrimitive('box', { name: 'Feed_Table', w: 85, h: 10, d: 44, x: -75, y: 74, color: 0x94a3b8 });
+                addPrimitive('cylinder', { name: 'Upper_Feed_Roller', rt: 11, rb: 11, h: 44, x: -34, y: 88, rx: 90, color: 0x0284c7 });
+                addPrimitive('cylinder', { name: 'Lower_Feed_Roller', rt: 11, rb: 11, h: 44, x: -34, y: 66, rx: 90, color: 0x0284c7 });
+                addPrimitive('box', { name: 'Fixed_Shear_Bar', w: 8, h: 12, d: 46, x: -20, y: 75, color: 0xdc2626 });
+                // Cutterhead Drum with Spiral Shear Knives
+                addPrimitive('cylinder', { name: 'Cutterhead_Drum', rt: 34, rb: 34, h: 46, x: 14, y: 78, rx: 90, color: 0x10b981 });
+                addPrimitive('box', { name: 'Discharge_Blower_Chute', w: 24, h: 60, d: 26, x: 26, y: 124, rz: -15, color: 0x059669 });
+
+            } else if (preset === 'impact_mower') {
+                desc.innerHTML = '<strong>محشة صدمية قرصية (Rotary Disc Impact Mower):</strong> عارضة تروس سفلية تحمل 4 أقراص دوارة سريعة مزودة بسكاكين حرة تقطع الحشائش بالصدم والقصور الذاتي دون أصابع ثابتة.';
+                // 3-Point Hitch Frame & Gearbox
+                addPrimitive('box', { name: 'Hitch_Frame', w: 45, h: 65, d: 35, x: -95, y: 45, color: 0x1e3a5f });
+                addPrimitive('cylinder', { name: 'Main_Gearbox', rt: 16, rb: 16, h: 32, x: -75, y: 45, color: 0x64748b });
+                // Low-Profile Cutterbar Beam
+                addPrimitive('box', { name: 'Rotary_Gear_Beam', w: 185, h: 8, d: 28, x: 15, y: 12, color: 0xd97706 });
+                // 4 High-Speed Rotating Discs + Free Swing Blades
+                for (let dx = -55; dx <= 85; dx += 46) {
+                    addPrimitive('cylinder', { name: `Rotary_Disc_${dx}`, rt: 20, rb: 20, h: 5, x: dx, y: 18, color: 0xfacc15 });
+                    addPrimitive('box', { name: `Impact_Blade_${dx}`, w: 48, h: 2, d: 6, x: dx, y: 18, ry: 35, color: 0xef4444 });
+                }
+
+            } else if (preset === 'shear_mower') {
+                desc.innerHTML = '<strong>محشة قص ترددية (Reciprocating Cutter-Bar Shear Mower):</strong> ذراع مرفق ترددي يحرك مشط شفرات مثلثة ذهاباً وإياباً داخل <strong>أصابع حماية ثابتة (Guards)</strong> لقص السيقان كالمقص.';
+                // Hitch & Crank Drive Mechanism
+                addPrimitive('box', { name: 'Tractor_Hitch_Frame', w: 48, h: 68, d: 38, x: -95, y: 46, color: 0x1e3a5f });
+                addPrimitive('cylinder', { name: 'Crank_Flywheel', rt: 18, rb: 18, h: 10, x: -72, y: 38, rx: 90, color: 0x0284c7 });
+                addPrimitive('box', { name: 'Pitman_Connecting_Rod', w: 45, h: 5, d: 5, x: -52, y: 24, rz: -28, color: 0x94a3b8 });
+                // Long Cutter Bar with Fixed Guard Fingers & Reciprocating Knife Bar
+                addPrimitive('box', { name: 'Main_Cutter_Bar', w: 195, h: 6, d: 16, x: 20, y: 12, color: 0x10b981 });
+                addPrimitive('box', { name: 'Reciprocating_Knife_Strip', w: 192, h: 3, d: 10, x: 22, y: 16, z: 6, color: 0xdc2626 });
+                for (let gx = -70; gx <= 110; gx += 18) {
+                    addPrimitive('cone', { name: `Fixed_Guard_${gx}`, r: 4, h: 18, x: gx, y: 12, z: 14, rx: 90, color: 0x334155 });
+                }
+            }
+        }
+
+        function exportSTL() {
+            if (cadObjects.length === 0) { alert('No 3D objects to export.'); return; }
+            let stl = 'solid AK_Academy_3D_Model\n';
+            const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+            const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+
+            cadObjects.forEach(mesh => {
+                mesh.updateMatrixWorld();
+                const geom = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+                const pos = geom.attributes.position;
+                for (let i = 0; i < pos.count; i += 3) {
+                    vA.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+                    vB.fromBufferAttribute(pos, i + 1).applyMatrix4(mesh.matrixWorld);
+                    vC.fromBufferAttribute(pos, i + 2).applyMatrix4(mesh.matrixWorld);
+
+                    cb.subVectors(vC, vB);
+                    ab.subVectors(vA, vB);
+                    cb.cross(ab).normalize();
+
+                    stl += `  facet normal ${cb.x.toFixed(6)} ${cb.y.toFixed(6)} ${cb.z.toFixed(6)}\n`;
+                    stl += '    outer loop\n';
+                    stl += `      vertex ${vA.x.toFixed(4)} ${vA.y.toFixed(4)} ${vA.z.toFixed(4)}\n`;
+                    stl += `      vertex ${vB.x.toFixed(4)} ${vB.y.toFixed(4)} ${vB.z.toFixed(4)}\n`;
+                    stl += `      vertex ${vC.x.toFixed(4)} ${vC.y.toFixed(4)} ${vC.z.toFixed(4)}\n`;
+                    stl += '    endloop\n  endfacet\n';
+                }
+            });
+            stl += 'endsolid AK_Academy_3D_Model\n';
+            const blob = new Blob([stl], { type: 'application/sla' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'AK_Academy_3D_Model.stl';
+            link.click();
+        }
+
+        function exportSnapshot() {
+            renderer.render(scene, camera);
+            const link = document.createElement('a');
+            link.href = renderer.domElement.toDataURL('image/png');
+            link.download = 'AK_Academy_3D_CAD.png';
+            link.click();
+        }
+
+        window.addEventListener('DOMContentLoaded', init3D);
+    </script>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+</body>
+</html>
