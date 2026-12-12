@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الأكاديمية الهندسية والبحثية</title>
+    <title>أكاديمية المعرفة والتطبيق | أ.د. أسعد يوسف خضير</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- الهيدر العلوى -->
+    <!-- الهيدر العلوي مع الشعار والصورة الشخصية بحجم متناسق -->
     <header>
-        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 14px;">
             <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto; object-fit: contain;">
+            <div style="width: 1px; height: 38px; background: rgba(255, 255, 255, 0.25);"></div>
+            <img src="dr-assad.jpg" alt="أ.د. أسعد يوسف خضير" style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%; border: 2px solid #38bdf8; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
             <div class="site-titles" style="display: flex; flex-direction: column;">
-                <span class="site-name" style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span class="site-name" style="font-size: 1.3rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
                 <span class="site-sub" style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
             </div>
         </div>
@@ -23,6 +25,7 @@
             <a href="#contact">تواصل للاستشارة</a>
         </nav>
     </header>
+
     <!-- القسم الترحيبي -->
     <section class="hero">
         <h1>منصة متكاملة للتأهيل الأكاديمي والهندسي والتطبيقي</h1>
@@ -30,9 +33,9 @@
         <a href="#courses" class="btn">استكشف المسارات التدريبية</a>
     </section>
 
-    <!-- المسارات التعليمية الأربعة -->
+    <!-- المسارات التعليمية والأدوات الهندسية -->
     <section id="courses" class="courses">
-        <h2>المسارات التدريبية</h2>
+        <h2>المسارات التدريبية والأدوات الهندسية</h2>
         <div class="grid">
             <!-- 1. البحث العلمي -->
             <div class="card">
@@ -40,7 +43,6 @@
                 <h3>البحث العلمي والنشر الأكاديمي</h3>
                 <p>منهجية البحث العلمي، التحليل الإحصائي، واختيار المجلات العلمية المحكمة للنشر.</p>
                 <a href="research.html" class="btn-card">تصفح الدروس</a>
-        
             </div>
 
             <!-- 2. التصميم الهندسي والمحاكاة -->
@@ -66,7 +68,8 @@
                 <p>هندسة بيئة الحظائر المغلقة، التحكم في التهوية، والإدارة الفنية والاقتصادية للقطعان.</p>
                 <a href="poultry.html" class="btn-card">تصفح الدروس</a>
             </div>
-            <!-- حاسبة التحليل المنخلي -->
+
+            <!-- 5. حاسبة التحليل المنخلي -->
             <div class="card">
                 <span class="tag">حاسبة هندسية قياسية</span>
                 <h3>حاسبة التحليل المنخلي (ASAE S319.4)</h3>
@@ -75,12 +78,13 @@
             </div>
         </div>
     </section>
+
     <!-- قسم نبذة عني -->
     <section id="about" class="about-section">
         <div class="about-container">
             <div class="about-flex">
                 <div class="about-logo-box">
-                    <img src="logo.png" alt="شعار الأكاديمية" class="about-badge">
+                    <img src="dr-assad.jpg" alt="أ.د. أسعد يوسف خضير" style="width: 190px; height: 190px; object-fit: cover; border-radius: 50%; border: 4px solid #0284c7; box-shadow: 0 6px 18px rgba(0,0,0,0.12);">
                 </div>
                 <div class="about-text">
                     <span class="tag">المدرب والمشرف الأكاديمي</span>
@@ -112,13 +116,14 @@
             </div>
         </div>
     </section>
+
     <!-- قسم التواصل والتسجيل في الدورات -->
     <section id="contact" class="contact-section">
         <div class="contact-container">
             <div class="contact-header">
                 <span class="tag">التسجيل والاستشارات</span>
                 <h2>التسجيل في الدورات وطلب الاستشارات</h2>
-                <p>للتسجيل في أحد المسارات التدريبية الأربعة أو طلب استشارة أكاديمية وهندسية متخصصة، يرجى تعبئة البيانات أدناه أو التواصل المباشر.</p>
+                <p>للتسجيل في أحد المسارات التدريبية أو طلب استشارة أكاديمية وهندسية متخصصة، يرجى تعبئة البيانات أدناه أو التواصل المباشر.</p>
             </div>
 
             <div class="contact-grid">
@@ -144,11 +149,9 @@
                     </div>
 
                     <div class="direct-buttons">
-                        <!-- استبدل 9647XXXXXXXXX برقم الواتساب الخاص بك مع مفتاح الدولة بدون أصفار أو + -->
                         <a href="https://wa.me/9647705558378?text=السلام%20عليكم%20دكتور%20أسعد،%20أرغب%20في%20الاستفسار%20عن%20الدورات%20التدريبية" target="_blank" class="btn-whatsapp">
                             💬 تواصل مباشر عبر واتساب
                         </a>
-                        <!-- استبدل your-email@example.com ببريدك الإلكتروني -->
                         <a href="mailto:asadyousif60@gmail.com" class="btn-email">
                             ✉️ المراسلة عبر البريد الإلكتروني
                         </a>
@@ -193,12 +196,15 @@
         </div>
     </section>
 
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+
     <!-- كود برمجي لتحويل بيانات النموذج إلى رسالة واتساب منظمة تلقائياً -->
     <script>
         function sendToWhatsApp(event) {
             event.preventDefault();
             
-            // ضع رقم هاتفك هنا بصيغة دولية بدون + أو أصفار في البداية (مثال للعراق: 9647701234567)
             const doctorPhone = "9647705558378"; 
             
             const name = document.getElementById("fullName").value;
@@ -215,3 +221,5 @@
             window.open(`https://wa.me/${doctorPhone}?text=${message}`, '_blank');
         }
     </script>
+</body>
+</html>
