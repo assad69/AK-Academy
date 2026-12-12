@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع خطوات الباحث العلمي — من الفكرة والفجوة البحثية إلى النشر | أ.د. أسعد يوسف خضير</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tracker-wrapper {
+            max-width: 1120px;
+            margin: 2rem auto;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #1e293b;
+        }
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.4rem;
+            margin-bottom: 1.6rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .tracker-header h1 {
+            color: #1e3a5f;
+            font-size: 1.55rem;
+            margin-bottom: 0.35rem;
+        }
+        .tracker-header p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .btn-tool {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #ffffff;
+            transition: opacity 0.2s;
+        }
+        .btn-tool:hover { opacity: 0.9; }
+        .btn-demo  { background-color: #0284c7; }
+        .btn-reset { background-color: #64748b; }
+        .btn-csv   { background-color: #0d9488; }
+        .btn-print { background-color: #1e3a5f; }
+
+        /* بيانات مشروع البحث */
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.1rem 1.3rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .meta-field label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 0.3rem;
+        }
+        .meta-field input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            background: #ffffff;
+        }
+
+        /* لوحة التقدم الكلي */
+        .progress-dashboard {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 1.4rem 1.8rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        @media (max-width: 820px) {
+            .progress-dashboard { grid-template-columns: 1fr; }
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 18px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 0.7rem 0;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #22c55e);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+        .stats-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        .stat-pill {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-pill span {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+        .stat-pill small {
+            font-size: 0.8rem;
+            color: #e2e8f0;
+        }
+
+        /* بطاقات المراحل */
+        .stages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .stage-card {
+            border: 1px solid #cbd5e1;
+            border-right: 6px solid #0284c7;
+            border-radius: 10px;
+            background: #ffffff;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .stage-card.completed {
+            border-right-color: #16a34a;
+            background: #f0fdf4;
+        }
+        .stage-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 0.95rem 1.3rem;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .stage-card.completed .stage-head {
+            background: #dcfce7;
+        }
+        .stage-title {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .stage-num {
+            background: #1e3a5f;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+        .stage-card.completed .stage-num {
+            background: #16a34a;
+        }
+        .stage-title h3 {
+            color: #1e3a5f;
+            font-size: 1.08rem;
+            margin: 0;
+        }
+        .stage-badge {
+            font-size: 0.82rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .stage-card.completed .stage-badge {
+            background: #16a34a;
+            color: #ffffff;
+        }
+        .stage-body {
+            padding: 1.1rem 1.3rem;
+        }
+        .tip-banner {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 0.6rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            margin-bottom: 0.9rem;
+        }
+        .tasks-ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.9rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 0.55rem 1.2rem;
+        }
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            font-size: 0.93rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+        .task-item:hover {
+            background: #f1f5f9;
+        }
+        .task-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: #16a34a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .task-item.done span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+        .stage-notes {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            background: #ffffff;
+            color: #334155;
+            resize: vertical;
+            min-height: 44px;
+        }
+        .stage-notes:focus {
+            outline: none;
+            border-style: solid;
+            border-color: #0284c7;
+        }
+
+        @media print {
+            header, footer, .no-print { display: none !important; }
+            .tracker-wrapper { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+            .progress-dashboard { background: #1e3a5f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <header class="no-print">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img src="logo.png" alt="AK Academy Logo" style="height: 50px; width: auto;">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 1.35rem; font-weight: bold; color: #ffffff;">أكاديمية المعرفة والتطبيق</span>
+                <span style="font-size: 0.85rem; color: #a5d8ff;">أ.د. أسعد يوسف خضير</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="research.html">البحث العلمي</a>
+            <a href="sieve-analysis.html">حاسبة المناخل</a>
+        </nav>
+    </header>
+
+    <main class="tracker-wrapper">
+        <div class="tracker-header">
+            <div>
+                <span class="tag">أداة إدارة المشاريع البحثية — خارطة طريق النشر العلمي</span>
+                <h1>متتبع خطوات الباحث العلمي (من الفكرة والفجوة البحثية إلى النشر)</h1>
+                <p>إعداد: <strong>أ.د. أسعد يوسف خضير</strong> — نظّم مراحل بحثك، وثّق الفجوة المعرفية، وتابع نسبة إنجازك حتى القبول النهائي في المجلة</p>
+            </div>
+            <div class="action-bar no-print">
+                <button type="button" class="btn-tool btn-demo" onclick="loadSampleProgress()">📋 تعبئة نموذج تجريبي</button>
+                <button type="button" class="btn-tool btn-csv" onclick="exportTrackerCSV()">📥 تصدير التقرير (CSV)</button>
+                <button type="button" class="btn-tool btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+                <button type="button" class="btn-tool btn-reset" onclick="resetTracker()">🗑️ تصفير المتتبع</button>
+            </div>
+        </div>
+
+        <!-- بيانات البحث -->
+        <div class="project-meta">
+            <div class="meta-field">
+                <label>اسم الباحث / طالب الدراسات العليا</label>
+                <input type="text" id="researcherName" placeholder="اكتب اسمك الكامل..." oninput="saveState()">
+            </div>
+            <div class="meta-field">
+                <label>عنوان البحث المقترح أو الفكرة الأولية</label>
+                <input type="text" id="researchTitle" placeholder="مثال: تأثير حجم جزيئات العلف وسرعة المطرقة على..." oninput="saveState()">
+            </div>
+            <div class="meta-field">
+                <label>المجلة العلمية المستهدفة (Scopus / WoS)</label>
+                <input type="text" id="targetJournal" placeholder="مثال: Poultry Science / Biosystems Engineering" oninput="saveState()">
+            </div>
+            <div class="meta-field">
+                <label>تاريخ بدء المشروع البحثي</label>
+                <input type="date" id="startDate" oninput="saveState()">
+            </div>
+        </div>
+
+        <!-- لوحة التقدم -->
+        <div class="progress-dashboard">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:1.1rem;">نسبة الإنجاز الكلية للبحث</strong>
+                    <span id="overallPercentText" style="font-size:1.45rem; font-weight:bold; color:#22c55e;">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="overallProgressBar"></div>
+                </div>
+                <p id="currentPhaseHint" style="font-size:0.9rem; color:#cbd5e1; margin:0;">
+                    المرحلة النشطة الحالية: <strong>1. بلورة الفكرة وصياغة المشكلة البحثية</strong>
+                </p>
+            </div>
+            <div class="stats-mini-grid">
+                <div class="stat-pill">
+                    <span id="completedTasksCount">0 / 32</span>
+                    <small>الخطوات المنجزة</small>
+                </div>
+                <div class="stat-pill">
+                    <span id="completedStagesCount">0 / 8</span>
+                    <small>المراحل المكتملة</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة المراحل الثمانية -->
+        <div class="stages-list" id="stagesContainer"></div>
+    </main>
+
+    <footer class="no-print">
+        <p>جميع الحقوق محفوظة &copy; أ.د. أسعد يوسف خضير - أكاديمية المعرفة والتطبيق</p>
+    </footer>
+
+    <script>
+        const researchStages = [
+            {
+                id: "stage1",
+                num: 1,
+                title: "بلورة الفكرة وصياغة المشكلة البحثية",
+                tip: "نصيحة أكاديمية: الفكرة البحثية القوية هي التي تحل مشكلة تطبيقية حقيقية ويمكن قياسها كمياً ضمن الإمكانات المختبرية المتاحة.",
+                placeholder: "دوّن هنا: الفكرة الأساسية، المتغيرات المستقلة والتابعة، والفرضية الصفرية/البديلة...",
+                tasks: [
+                    "تحديد التخصص الدقيق ومجال المشكلة البحثية التطبيقية",
+                    "صياغة التساؤل البحثي الرئيسي والأهداف القابلة للقياس",
+                    "تحديد المتغيرات المستقلة (العوامل) والمتغيرات التابعة (القياسات)",
+                    "مناقشة الفكرة الأولية واعتمادها مبدئياً مع المشرف الأكاديمي"
+                ]
+            },
+            {
+                id: "stage2",
+                num: 2,
+                title: "مسح الأدبيات واستكشاف الفجوة البحثية (Research Gap)",
+                tip: "نصيحة أكاديمية: ركّز على الأبحاث المنشورة في آخر 5 سنوات في مجلات Q1 و Q2 لتحديد ما لم يدرسه الباحثون السابقون.",
+                placeholder: "دوّن هنا: الكلمات المفتاحية المستخدمة، أهم 5 مراجع حديثة، وصياغة الفجوة البحثية بدقة...",
+                tasks: [
+                    "البحث المنهجي في قواعد البيانات العالمية (Scopus, Web of Science, Google Scholar)",
+                    "فرز وتلخيص أحدث 20–30 دراسة مرتبطة بموضوع البحث",
+                    "تحديد الفجوة البحثية (ما الذي لم يُحل أو يتطلب تطويراً؟) وتوثيقها",
+                    "تنظيم مكتبة المراجع إلكترونياً باستخدام برنامج Zotero أو Mendeley"
+                ]
+            },
+            {
+                id: "stage3",
+                num: 3,
+                title: "تصميم التجربة والمنهجية العلمية (Experimental Design)",
+                tip: "نصيحة أكاديمية: اختيار التصميم الإحصائي الصحيح قبل بدء التجربة يمنع هدر الوقت ويضمن قوة الاستنتاجات الإحصائية.",
+                placeholder: "دوّن هنا: نوع التصميم الإحصائي (CRD, RCBD, Factorial)، عدد المعاملات والمكررات، والأجهزة المطلوبة...",
+                tasks: [
+                    "اختيار التصميم التجريبي المناسب وتحديد عدد المعاملات والمكررات",
+                    "تجهيز المواد الأولية ومعايرة أجهزة القياس المختبرية والميدانية",
+                    "إعداد بروتوكول جمع البيانات وجداول التسجيل القياسية",
+                    "إجراء تجربة استطلاعية مصغرة (Pilot Study) عند الحاجة للتأكد من دقة القياس"
+                ]
+            },
+            {
+                id: "stage4",
+                num: 4,
+                title: "تنفيذ التجربة وجمع البيانات الميدانية / المختبرية",
+                tip: "نصيحة أكاديمية: احتفظ بنسخة احتياطية سحابية فورية لبياناتك الخام بعد كل يوم عمل مختبري.",
+                placeholder: "دوّن هنا: تواريخ التنفيذ، الملاحظات التشغيلية، وأي ظروف بيئية أو مختبرية طارئة...",
+                tasks: [
+                    "تطبيق المعاملات التجريبية بدقة وفق الجدول الزمني المحدد",
+                    "قياس وتسجيل الصفات المدروسة دورياً مع توثيق الظروف المحيطة",
+                    "فحص البيانات الخام دورياً لاكتشاف أي قراءات شاذة أو أخطاء تسجيل",
+                    "أرشفة البيانات الخام في ملفات Excel منظمة مع نسخ احتياطية"
+                ]
+            },
+            {
+                id: "stage5",
+                num: 5,
+                title: "التحليل الإحصائي واستخراج النتائج",
+                tip: "نصيحة أكاديمية: تأكد من تحقق شروط التوزيع الطبيعي وتجانس التباين قبل اعتماد نتائج ANOVA.",
+                placeholder: "دوّن هنا: البرنامج الإحصائي المستخدم (SPSS, SAS, R)، مستوى المعنوية (P-value)، وأبرز النتائج...",
+                tasks: [
+                    "تنظيف البيانات والتحقق من التوزيع الطبيعي وتجانس التباين",
+                    "إجراء التحليل الإحصائي المناسب (ANOVA, Regression, Correlation)",
+                    "إجراء اختبارات المقارنة البعدية للمتوسطات (Duncan / Tukey / LSD)",
+                    "تلخيص النتائج في جداول علمية واضحة ورسوم بيانية عالية الدقة"
+                ]
+            },
+            {
+                id: "stage6",
+                num: 6,
+                title: "كتابة المسودة العلمية وفق هيكل (IMRaD)",
+                tip: "نصيحة أكاديمية: في قسم المناقشة، لا تكتفِ بتكرار الأرقام، بل فسّر الآلية العلمية (Mechanism) وقارنها بنتائج الباحثين السابقين.",
+                placeholder: "دوّن هنا: حالة إنجاز كل قسم (المقدمة، طرق العمل، النتائج والمناقشة، المستخلص)...",
+                tasks: [
+                    "كتابة قسم المواد وطرق العمل (Materials & Methods) بتفصيل قابل للتكرار",
+                    "صياغة قسم النتائج (Results) مدعوماً بالجداول والأشكال دون تكرار",
+                    "كتابة قسم المناقشة (Discussion) لتفسير النتائج وربطها بالدراسات السابقة",
+                    "صياغة المقدمة، الاستنتاجات، والمستخلص (Abstract) والكلمات المفتاحية"
+                ]
+            },
+            {
+                id: "stage7",
+                num: 7,
+                title: "اختيار المجلة المحكمة والتدقيق النهائي قبل الإرسال",
+                tip: "نصيحة أكاديمية: تأكد من أن المجلة مفهرسة فعلياً في Scopus أو Clarivate وليست ضمن المجلات المفترسة أو الموقوفة.",
+                placeholder: "دوّن هنا: اسم المجلة، معامل التأثير/CiteScore، نسبة الاستلال المسجلة، وتنسيق المراجع...",
+                tasks: [
+                    "التحقق من فهرسة المجلة في Scopus / WoS وملاءمتها لتخصص البحث",
+                    "تنسيق البحث والمراجع بالكامل حسب دليل المؤلفين (Author Guidelines) للمجلة",
+                    "فحص نسبة الاستلال (Plagiarism Check) والتأكد من أنها ضمن الحدود المقبولة (< 15%)",
+                    "إجراء التدقيق اللغوي والعلمي النهائي وإعداد خطاب التقديم (Cover Letter)"
+                ]
+            },
+            {
+                id: "stage8",
+                num: 8,
+                title: "الإرسال للمجلة ومتابعة التحكيم حتى النشر (Peer Review)",
+                tip: "نصيحة أكاديمية: عند الرد على المحكمين، كن موضوعياً ومهذباً وأجب عن كل نقطة بالتفصيل في جدول منفصل.",
+                placeholder: "دوّن هنا: رقم البحث في المجلة (Manuscript ID)، تاريخ الإرسال، وتواريخ المراجعات...",
+                tasks: [
+                    "رفع ملفات البحث كاملة عبر بوابة المجلة وتأكيد استلام رقم المخطوطة",
+                    "متابعة حالة التحكيم واستلام تقارير المحكمين (Minor / Major Revision)",
+                    "إعداد ملف الرد التفصيلي على ملاحظات المحكمين وإجراء التعديلات المطلوبة",
+                    "استلام خطاب القبول النهائي (Acceptance) ومراجعة البروفة الطباعية (Proof)"
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = "ak_academy_research_tracker_v1";
+
+        function renderStages() {
+            const container = document.getElementById("stagesContainer");
+            container.innerHTML = "";
+
+            researchStages.forEach((st) => {
+                const card = document.createElement("div");
+                card.className = "stage-card";
+                card.id = `card_${st.id}`;
+
+                const tasksHtml = st.tasks.map((taskText, tIdx) => {
+                    const cbId = `${st.id}_t${tIdx}`;
+                    return `
+                        <li>
+                            <label class="task-item" id="lbl_${cbId}">
+                                <input type="checkbox" id="${cbId}" onchange="onTaskToggle()">
+                                <span>${taskText}</span>
+                            </label>
+                        </li>
+                    `;
+                }).join("");
+
+                card.innerHTML = `
+                    <div class="stage-head">
+                        <div class="stage-title">
+                            <span class="stage-num">${st.num}</span>
+                            <h3>${st.title}</h3>
+                        </div>
+                        <span class="stage-badge" id="badge_${st.id}">0 / ${st.tasks.length} منجز</span>
+                    </div>
+                    <div class="stage-body">
+                        <div class="tip-banner">💡 ${st.tip}</div>
+                        <ul class="tasks-ul">${tasksHtml}</ul>
+                        <textarea class="stage-notes" id="note_${st.id}" placeholder="${st.placeholder}" oninput="saveState()"></textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function onTaskToggle() {
+            updateDashboard();
+            saveState();
+        }
+
+        function updateDashboard() {
+            let totalTasks = 0;
+            let completedTasks = 0;
+            let completedStages = 0;
+            let firstIncompleteStage = null;
+
+            researchStages.forEach((st) => {
+                let stageDone = 0;
+                st.tasks.forEach((_, tIdx) => {
+                    totalTasks++;
+                    const cbId = `${st.id}_t${tIdx}`;
+                    const cb = document.getElementById(cbId);
+                    const lbl = document.getElementById(`lbl_${cbId}`);
+                    if (cb && cb.checked) {
+                        completedTasks++;
+                        stageDone++;
+                        if (lbl) lbl.classList.add("done");
+                    } else {
+                        if (lbl) lbl.classList.remove("done");
+                    }
+                });
+
+                const badge = document.getElementById(`badge_${st.id}`);
+                const card = document.getElementById(`card_${st.id}`);
+                if (badge) badge.textContent = `${stageDone} / ${st.tasks.length} منجز`;
+
+                if (stageDone === st.tasks.length) {
+                    completedStages++;
+                    if (card) card.classList.add("completed");
+                } else {
+                    if (card) card.classList.remove("completed");
+                    if (!firstIncompleteStage) firstIncompleteStage = `${st.num}. ${st.title}`;
+                }
+            });
+
+            const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            document.getElementById("overallPercentText").textContent = `${pct}%`;
+            document.getElementById("overallProgressBar").style.width = `${pct}%`;
+            document.getElementById("completedTasksCount").textContent = `${completedTasks} / ${totalTasks}`;
+            document.getElementById("completedStagesCount").textContent = `${completedStages} / ${researchStages.length}`;
+
+            const hintEl = document.getElementById("currentPhaseHint");
+            if (pct === 100) {
+                hintEl.innerHTML = `🎉 <strong>تهانينا!</strong> تم إكمال جميع مراحل البحث العلمي بنجاح من الفكرة حتى النشر.`;
+            } else {
+                hintEl.innerHTML = `المرحلة النشطة الحالية: <strong>${firstIncompleteStage}</strong>`;
+            }
+        }
+
+        function saveState() {
+            const state = {
+                researcherName: document.getElementById("researcherName").value,
+                researchTitle: document.getElementById("researchTitle").value,
+                targetJournal: document.getElementById("targetJournal").value,
+                startDate: document.getElementById("startDate").value,
+                checks: {},
+                notes: {}
+            };
+
+            researchStages.forEach((st) => {
+                state.notes[st.id] = document.getElementById(`note_${st.id}`).value;
+                st.tasks.forEach((_, tIdx) => {
+                    const cbId = `${st.id}_t${tIdx}`;
+                    state.checks[cbId] = document.getElementById(cbId).checked;
+                });
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                updateDashboard();
+                return;
+            }
+            try {
+                const state = JSON.parse(raw);
+                document.getElementById("researcherName").value = state.researcherName || "";
+                document.getElementById("researchTitle").value = state.researchTitle || "";
+                document.getElementById("targetJournal").value = state.targetJournal || "";
+                document.getElementById("startDate").value = state.startDate || "";
+
+                researchStages.forEach((st) => {
+                    if (state.notes && state.notes[st.id] !== undefined) {
+                        document.getElementById(`note_${st.id}`).value = state.notes[st.id];
+                    }
+                    st.tasks.forEach((_, tIdx) => {
+                        const cbId = `${st.id}_t${tIdx}`;
+                        if (state.checks && state.checks[cbId] !== undefined) {
+                            document.getElementById(cbId).checked = !!state.checks[cbId];
+                        }
+                    });
+                });
+            } catch (e) {
+                console.error(e);
+            }
+            updateDashboard();
+        }
+
+        function loadSampleProgress() {
+            document.getElementById("researcherName").value = "م. أحمد محمد علي (طالب ماجستير)";
+            document.getElementById("researchTitle").value = "تأثير أقطار ثقوب غربال المطرقة وسرعة الدوران على متوسط القطر الهندسي للعلف وأداء دجاج اللحم";
+            document.getElementById("targetJournal").value = "Poultry Science (Q1 - Scopus)";
+            document.getElementById("startDate").value = new Date().toISOString().split("T")[0];
+
+            // تفعيل المرحلتين الأولى والثانية + خطوتين من الثالثة كمثال
+            researchStages.forEach((st, sIdx) => {
+                st.tasks.forEach((_, tIdx) => {
+                    const cb = document.getElementById(`${st.id}_t${tIdx}`);
+                    cb.checked = (sIdx < 2) || (sIdx === 2 && tIdx < 2);
+                });
+            });
+
+            document.getElementById("note_stage1").value = "المتغير المستقل: قطر ثقوب الغربال (3، 4.5، 6 مم) وسرعة الدوران (1500، 2200، 2900 rpm). المتغير التابع: d_gw، S_gw، ومعامل التحويل الغذائي FCR.";
+            document.getElementById("note_stage2").value = "الفجوة البحثية: ندرة الدراسات التي تربط التوزيع الحبيبي القياسي وفق ASAE S319.4 باستهلاك الطاقة النوعية للمطرقة في علائق البادي.";
+            document.getElementById("note_stage3").value = "التصميم الإحصائي: تجربة عاملية (3 × 3) وفق التصميم العشوائي الكامل (CRD) بواقع 4 مكررات لكل معاملة.";
+
+            updateDashboard();
+            saveState();
+        }
+
+        function resetTracker() {
+            if (!confirm("هل أنت متأكد من مسح جميع البيانات وإعادة ضبط متتبع البحث؟")) return;
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById("researcherName").value = "";
+            document.getElementById("researchTitle").value = "";
+            document.getElementById("targetJournal").value = "";
+            document.getElementById("startDate").value = "";
+            renderStages();
+            updateDashboard();
+        }
+
+        function exportTrackerCSV() {
+            const researcher = document.getElementById("researcherName").value || "باحث";
+            const title = document.getElementById("researchTitle").value || "غير محدد";
+            const journal = document.getElementById("targetJournal").value || "غير محددة";
+            const pct = document.getElementById("overallPercentText").textContent;
+
+            let csv = "\uFEFF";
+            csv += `اسم الباحث,${researcher}\n`;
+            csv += `عنوان البحث,${title}\n`;
+            csv += `المجلة المستهدفة,${journal}\n`;
+            csv += `نسبة الإنجاز الكلية,${pct}\n\n`;
+            csv += "رقم المرحلة,المرحلة البحثية,الخطوة / المهمة,الحالة,ملاحظات المرحلة\n";
+
+            researchStages.forEach((st) => {
+                const note = (document.getElementById(`note_${st.id}`).value || "").replace(/\n/g, " ");
+                st.tasks.forEach((taskText, tIdx) => {
+                    const done = document.getElementById(`${st.id}_t${tIdx}`).checked ? "منجز" : "قيد التنفيذ";
+                    csv += `${st.num},"${st.title}","${taskText}","${done}","${note}"\n`;
+                });
+            });
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "AK_Academy_Research_Tracker_Report.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        renderStages();
+        loadState();
+    </script>
+</body>
+</html>
